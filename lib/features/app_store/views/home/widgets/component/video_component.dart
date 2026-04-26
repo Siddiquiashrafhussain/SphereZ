@@ -29,7 +29,7 @@ class VideoComponent extends StatelessWidget {
                 width: double.infinity,
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                    image: NetworkImage('https://placehold.co/600x337/png'),
+                    image: NetworkImage('https://picsum.photos/seed/video1/600/337'),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -81,7 +81,7 @@ class VideoComponent extends StatelessWidget {
                           ),
                           clipBehavior: Clip.hardEdge,
                           child: Image.network(
-                            'https://placehold.co/36x36/png',
+                            'https://api.dicebear.com/7.x/avataaars/png?seed=TechDaily',
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -91,7 +91,7 @@ class VideoComponent extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'The ultimate 2024 minimalist\nworkstation setup guide',
+                                'The ultimate 2024 minimalist workstation setup guide',
                                 style: TextStyle(
                                   color: textColor,
                                   fontSize: 16,

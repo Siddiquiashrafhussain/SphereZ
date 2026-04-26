@@ -25,45 +25,15 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
       backgroundColor: bgColor,
       body: CustomScrollView(
         slivers: [
-          // Custom App Bar (Frosted Glass)
-          SliverToBoxAdapter(
-            child: Container(
-              height: 80, // Accounts for status bar
-              padding: EdgeInsets.only(
-                top: MediaQuery.of(context).padding.top > 0 ? MediaQuery.of(context).padding.top : 24,
-                left: 24,
-                right: 24,
-                bottom: 8,
-              ),
-              decoration: BoxDecoration(
-                color: surfaceColor.withOpacity(0.80),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  InkWell(
-                    onTap: () => Navigator.pop(context),
-                    child: Icon(Icons.arrow_back, color: textColor),
-                  ),
-                  Row(
-                    children: [
-                      Icon(CupertinoIcons.search, size: 20, color: textColor),
-                      const SizedBox(width: 16),
-                      Icon(CupertinoIcons.bell, size: 20, color: textColor),
-                      const SizedBox(width: 16),
-                      Icon(CupertinoIcons.chat_bubble_text, size: 20, color: textColor),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ),
-          
-          // Video Player (Pinned)
+          // Combined Header and Video Player (Pinned)
           SliverPersistentHeader(
             pinned: true,
-            delegate: _VideoPlayerDelegate(
-              child: Container(
+            delegate: _VideoDetailsHeaderDelegate(
+              topPadding: MediaQuery.of(context).padding.top,
+              surfaceColor: surfaceColor,
+              textColor: textColor,
+              onBack: () => Navigator.pop(context),
+              video: Container(
                 height: 220,
                 width: double.infinity,
                 color: Colors.black,
@@ -73,12 +43,12 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                     Opacity(
                       opacity: 0.60,
                       child: Image.network(
-                        'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
+                        'https://picsum.photos/seed/video1/600/337',
                         fit: BoxFit.cover,
                       ),
                     ),
                     Container(
-                      color: Colors.black.withOpacity(0.30), // Backdrop blur equivalent
+                      color: Colors.black.withOpacity(0.30),
                     ),
                     // Progress Bar
                     Positioned(
@@ -619,24 +589,84 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
   }
 }
 
-class _VideoPlayerDelegate extends SliverPersistentHeaderDelegate {
-  final Widget child;
+class _VideoDetailsHeaderDelegate extends SliverPersistentHeaderDelegate {
+  final double topPadding;
+  final Color surfaceColor;
+  final Color textColor;
+  final VoidCallback onBack;
+  final Widget video;
 
-  _VideoPlayerDelegate({required this.child});
+  _VideoDetailsHeaderDelegate({
+    required this.topPadding,
+    required this.surfaceColor,
+    required this.textColor,
+    required this.onBack,
+    required this.video,
+  });
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return child;
+    final double headerHeight = topPadding > 0 ? topPadding + 56 : 80;
+    
+    return ClipRect(
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Header
+                Container(
+                  height: headerHeight,
+                  padding: EdgeInsets.only(
+                    top: topPadding > 0 ? topPadding : 24,
+                    left: 24,
+                    right: 24,
+                    bottom: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: surfaceColor.withOpacity(0.80),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      InkWell(
+                        onTap: onBack,
+                        child: Icon(Icons.arrow_back, color: textColor),
+                      ),
+                      Row(
+                        children: [
+                          Icon(CupertinoIcons.search, size: 20, color: textColor),
+                          const SizedBox(width: 16),
+                          Icon(CupertinoIcons.bell, size: 20, color: textColor),
+                          const SizedBox(width: 16),
+                          Icon(CupertinoIcons.chat_bubble_text, size: 20, color: textColor),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+                // Video
+                video,
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
-  double get maxExtent => 220.0;
+  double get maxExtent => (topPadding > 0 ? topPadding + 56 : 80) + 220.0;
 
   @override
   double get minExtent => 220.0;
 
   @override
-  bool shouldRebuild(covariant _VideoPlayerDelegate oldDelegate) {
-    return oldDelegate.child != child;
+  bool shouldRebuild(covariant _VideoDetailsHeaderDelegate oldDelegate) {
+    return true;
   }
 }

@@ -16,12 +16,12 @@ class PostComponent extends StatelessWidget {
 
   const PostComponent({
     super.key,
-    this.profilePic = 'https://placehold.co/40x40/png',
+    this.profilePic = 'https://api.dicebear.com/7.x/avataaars/png?seed=TechEnthusiast',
     this.name = 'Tech Enthusiast',
     this.username = '@tech_guru',
     this.time = '2h',
-    this.content = 'Exploring the latest in AI and robotics. The\nfuture is closer than we think! Just saw some\nincredible advancements in neural networks\ntoday. 🤖✨ #AI #TechTrends #Future',
-    this.mediaUrl = 'https://placehold.co/600x337/png',
+    this.content = 'Exploring the latest in AI and robotics. The future is closer than we think! Just saw some incredible advancements in neural networks today. 🤖✨ #AI #TechTrends #Future',
+    this.mediaUrl = 'https://picsum.photos/seed/post1/600/337',
     this.views = '12.5K',
     this.likes = '1.2K',
     this.comments = '85',

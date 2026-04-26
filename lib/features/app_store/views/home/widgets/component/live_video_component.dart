@@ -35,7 +35,7 @@ class LiveVideoComponent extends StatelessWidget {
                 children: [
                   // Background Image
                   Image.network(
-                    'https://placehold.co/600x337/png',
+                    'https://picsum.photos/seed/live1/600/337',
                     fit: BoxFit.cover,
                   ),
                   // Gradient Overlay
@@ -144,7 +144,7 @@ class LiveVideoComponent extends StatelessWidget {
                           ),
                           clipBehavior: Clip.hardEdge,
                           child: Image.network(
-                            'https://placehold.co/40x40/png',
+                            'https://api.dicebear.com/7.x/avataaars/png?seed=LiveCoder',
                             fit: BoxFit.cover,
                           ),
                         ),

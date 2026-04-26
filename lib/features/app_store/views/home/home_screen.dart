@@ -11,6 +11,7 @@ import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/video_component.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/live_video_component.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/reels_component.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -87,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         Padding(
           padding: EdgeInsets.only(bottom: 8.0),
-          child: LiveVideoComponent(),
+          child: ReelsComponent(),
         ),
         Padding(
           padding: EdgeInsets.only(bottom: 8.0),

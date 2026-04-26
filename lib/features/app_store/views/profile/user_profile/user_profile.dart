@@ -110,7 +110,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           body: TabBarView(
             children: [
               _buildImageGrid(),
-              _buildImageGrid(), // Placeholder for videos
+              _buildVideoList(), // Placeholder for videos
               _buildImageGrid(), // Placeholder for reels
             ],
           ),
@@ -309,6 +309,181 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           child: Image.network(
             gridImages[index],
             fit: BoxFit.cover,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildVideoList() {
+    final List<Map<String, String>> videos = [
+      {
+        'title': 'The Future of Spatial Computing: A Deep Dive',
+        'author': 'Tech Nexus',
+        'views': '452K views',
+        'time': '3 days ago',
+        'duration': '12:04',
+        'image': 'https://picsum.photos/seed/video1/320/192'
+      },
+      {
+        'title': 'Building Next-Gen UIs with Modern CSS',
+        'author': 'Frontend Masters',
+        'views': '1.2M views',
+        'time': '1 week ago',
+        'duration': '8:45',
+        'image': 'https://picsum.photos/seed/video2/320/192'
+      },
+      {
+        'title': 'Cinematography Masterclass: Lighting Techniques',
+        'author': 'Lens Craft',
+        'views': '89K views',
+        'time': '2 weeks ago',
+        'duration': '24:15',
+        'image': 'https://picsum.photos/seed/video3/320/192'
+      },
+      {
+        'title': 'The Evolution of Indie Filmmaking',
+        'author': 'Reel Talk',
+        'views': '210K views',
+        'time': '1 month ago',
+        'duration': '45:00',
+        'image': 'https://picsum.photos/seed/video4/320/192'
+      },
+    ];
+
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      itemCount: videos.length,
+      itemBuilder: (context, index) {
+        final video = videos[index];
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final textColor = isDark ? Colors.white : const Color(0xFF2A3435);
+        final secondaryTextColor = isDark ? Colors.grey[400]! : const Color(0xFF566162);
+        
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 160,
+                height: 96,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE1EAEB),
+                  borderRadius: BorderRadius.circular(12),
+                  image: DecorationImage(
+                    image: NetworkImage(video['image']!),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      bottom: 8,
+                      right: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xCC0B0F0F),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          video['duration']!,
+                          style: const TextStyle(
+                            color: Color(0xFF9B9D9D),
+                            fontSize: 10,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            video['title']!,
+                            style: TextStyle(
+                              color: textColor,
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w600,
+                              height: 1.25,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(Icons.more_vert, size: 20, color: secondaryTextColor),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      video['author']!,
+                      style: TextStyle(
+                        color: secondaryTextColor,
+                        fontSize: 14,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w500,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            video['views']!,
+                            style: TextStyle(
+                              color: secondaryTextColor,
+                              fontSize: 12,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                          child: Container(
+                            width: 4,
+                            height: 4,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFA9B4B5),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
+                        Flexible(
+                          child: Text(
+                            video['time']!,
+                            style: TextStyle(
+                              color: secondaryTextColor,
+                              fontSize: 12,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w400,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         );
       },
