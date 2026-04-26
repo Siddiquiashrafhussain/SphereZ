@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:sphere/features/app_store/views/home/widgets/drawer/drawer.dart';
 import 'package:sphere/features/app_store/views/home/widgets/story_items.dart';
-
 import '../videos/data.dart';
 import '../videos/video_card.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/header_component.dart';
+import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
+import 'package:sphere/util/constants/colors.dart';
+import 'package:sphere/util/helpers/helper_functions.dart';
 
+import 'package:sphere/features/app_store/views/home/widgets/component/video_component.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/live_video_component.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,114 +25,94 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    isDarkMode = THelperFunctions.isDarkMode(context);
 
     return Scaffold(
       key: _scaffoldKey,
-
-      /// Drawer
       drawer: const DrawerScreen(),
-
-      /// AppBar
-      appBar: _buildAppBar(),
-
-      /// Body
-      body: CustomScrollView(
-        slivers: [
-          /// Story Section
-          const SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.all(16.0),
-              child: StoryScreen(),
+      appBar: const HeaderComponent(),
+      body: DefaultTabController(
+        length: 3,
+        child: NestedScrollView(
+          headerSliverBuilder: (_, __) => [
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 16.0, horizontal: 0.0),
+                child: StoryScreen(),
+              ),
             ),
-          ),
-
-          /// Video List Section
-          // SliverPadding(
-          //   padding: const EdgeInsets.only(bottom: 60.0),
-          //   sliver: SliverList(
-          //     delegate: SliverChildBuilderDelegate(
-          //           (context, index) {
-          //         final video = videos[index];
-          //         return VideoCard(video: video);
-          //       },
-          //       childCount: videos.length, // Number of videos in data
-          //     ),
-          //   ),
-          // ),
-        ],
-      ),
-    );
-  }
-
-  AppBar _buildAppBar() {
-    return AppBar(
-      automaticallyImplyLeading: false,
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildLogoAndTitle(), // Logo and title with sidebar toggle
-          _buildRightSideIcons(), // Right-side icons
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLogoAndTitle() {
-    return Row(
-      children: [
-        GestureDetector(
-          onTap: () {
-            _scaffoldKey.currentState?.openDrawer();
-          },
-          child: ClipOval(
-            child: Image.asset(
-              'assets/logos/Pink Cross Icon Band Logo (1).png',
-              height: 40,
-              width: 40,
-              fit: BoxFit.cover,
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: QSliverAppBarDelegate(
+                TabBar(
+                  indicatorColor: isDarkMode ? SColors.white : SColors.black,
+                  labelColor: isDarkMode ? SColors.white : SColors.black,
+                  unselectedLabelColor: SColors.grey,
+                  tabs: const [
+                    Tab(text: 'For You'),
+                    Tab(text: 'Following'),
+                    Tab(text: 'Trending'),
+                  ],
+                ),
+              ),
             ),
+          ],
+          body: TabBarView(
+            children: [
+              _buildFeedList(),
+              _buildFeedList(),
+              _buildFeedList(),
+            ],
           ),
         ),
-        const SizedBox(width: 8),
-        const Text('Sphere',
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+      ),
+    );
+  }
+
+  Widget _buildFeedList() {
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: const [
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: LiveVideoComponent(),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: VideoComponent(),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: PostComponent(),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: LiveVideoComponent(),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: VideoComponent(),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: LiveVideoComponent(),
+        ),
+        Padding(
+          padding: EdgeInsets.only(bottom: 8.0),
+          child: PostComponent(),
         ),
       ],
     );
   }
 
-  Widget _buildRightSideIcons() {
-    return Row(
-      children: [
-        IconButton(
-          icon: Image.asset(
-            'assets/icons/search-interface-symbol.png',
-            height: 24,
-            width: 24,
-            color: isDarkMode ? Colors.white : Colors.black,
-          ),
-          onPressed: () {},
-        ),
-        IconButton(
-          icon: Image.asset(
-            'assets/icons/bell (1).png',
-            height: 24,
-            width: 24,
-            color: isDarkMode ? Colors.white : Colors.black,
-          ),
-          onPressed: () {},
-        ),
-        IconButton(
-          icon: Image.asset(
-            'assets/icons/chat.png',
-            height: 24,
-            width: 24,
-            color: isDarkMode ? Colors.white : Colors.black,
-          ),
-          onPressed: () {},
-        ),
-      ],
+  Widget _buildFeed() {
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: videos.length,
+      itemBuilder: (context, index) {
+        final video = videos[index];
+        return VideoCard(video: video);
+      },
     );
   }
 }

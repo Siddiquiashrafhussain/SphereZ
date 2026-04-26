@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sphere/features/app_store/views/home/widgets/drawer/drawer.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/header_component.dart';
+import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
+import 'package:sphere/util/constants/colors.dart';
+import 'package:sphere/util/helpers/helper_functions.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
 
 class PostsScreen extends StatefulWidget {
   const PostsScreen({super.key});
@@ -9,231 +15,121 @@ class PostsScreen extends StatefulWidget {
 }
 
 class _PostsScreenState extends State<PostsScreen> {
-  // Sample backend-like logic
   final List<Map<String, dynamic>> posts = [
     {
       'id': 1,
-      'profilePic': 'https://via.placeholder.com/150',
-      'username': 'Squiddini',
-      'verified': true,
-      'content': "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now.",
-      'views':95000,
-      'likes':850,
-      'shares':5000,
-      'comments':4000,
-      'liked': false,
-      'media': 'assets/images/15429.jpeg',
+      'profilePic': 'https://placehold.co/150x150/png?text=TI',
+      'name': 'Tech Insights',
+      'username': '@techinsights12',
+      'content':
+          'India-based YouTube channel has become the world’s most-watched AI slop channel, with over 2.07 billion views.',
+      'views': '95K',
+      'likes': '50K',
+      'shares': '5K',
+      'comments': '85K',
+      'media': 'https://placehold.co/600x337/png?text=AI+News',
+      'time': '50m',
     },
     {
       'id': 2,
-      'profilePic': 'https://via.placeholder.com/150',
-      'username': 'Siddiqui',
-      'verified': true,
-      'content': "Tina's First Day With The Gada Family | Tapu Sena Special | Taarak Mehta Ka Ooltah Chashmah...",
-      'views': 405000,
-      'likes': 50,
-      'shares': 2,
-      'comments': 3002,
-      'liked': false,
-      'media': 'assets/images/15429.jpeg',
+      'profilePic': 'https://placehold.co/150x150/png?text=DD',
+      'name': 'Design Daily',
+      'username': '@ui_ux_daily',
+      'content':
+          'Just wrapped up a new concept for a minimal banking app. Clean lines and subtle gradients are the way to go! Thoughts? 🎨💳',
+      'views': '12.4K',
+      'likes': '2.1K',
+      'shares': '142',
+      'comments': '320',
+      'media': 'https://placehold.co/600x600/png?text=UI+Design',
+      'time': '2h',
     },
     {
       'id': 3,
-      'profilePic': 'https://via.placeholder.com/150',
-      'username': 'Squiddini',
-      'verified': true,
-      'content': "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now.",
-      'views': 95000,
-      'likes': 850,
-      'shares': 50,
-      'comments': 5000,
-      'liked': false,
-      'media': 'assets/images/15429.jpeg',
-    },
-    {
-      'id': 4,
-      'profilePic': 'https://via.placeholder.com/150',
-      'username': 'Squiddini',
-      'verified': true,
-      'content': "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now.",
-      'views': 95000,
-      'likes': 850,
-      'shares': 50,
-      'comments': 500,
-      'liked': false,
-      'media': 'assets/images/15429.jpeg',
-    },
-    {
-      'id': 5,
-      'profilePic': 'https://via.placeholder.com/150',
-      'username': 'Squiddini',
-      'verified': true,
-      'content': "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now.",
-      'views': 95000,
-      'likes': 850,
-      'shares': 50,
-      'comments': 500,
-      'liked': false,
-      // 'media': 'assets/images/15429.jpeg',
-    },
-    {
-      'id': 6,
-      'profilePic': 'https://via.placeholder.com/150',
-      'username': 'Squiddini',
-      'verified': true,
-      'content': "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now."
-          "If you're living in LA and safe, please share footage of what you're seeing in the comments here. Think it would be good to have a single, easy thread to read, to help people understand how bad it is right now.",
-      'views': 95000,
-      'likes': 850,
-      'shares': 50,
-      'comments': 500,
-      'liked': false,
+      'profilePic': 'https://placehold.co/150x150/png?text=CWC',
+      'name': 'Code With Chris',
+      'username': '@cwchris',
+      'content':
+          'Pro tip: When using Flutter, always try to use const constructors wherever possible. It significantly reduces memory usage and improves rendering performance. #FlutterDev #Dart',
+      'views': '45K',
+      'likes': '8.2K',
+      'shares': '1.1K',
+      'comments': '420',
       'media': '',
+      'time': '5h',
     },
   ];
 
-  void toggleLike(int postId) {
-    setState(() {
-      final post = posts.firstWhere((post) => post['id'] == postId);
-      if (post['liked']) {
-        post['likes']--;
-      } else {
-        post['likes']++;
-      }
-      post['liked'] = !post['liked'];
-    });
-  }
-
-  String formatNumber(int number) {
-    if (number >= 1000000) {
-      return '${(number / 1000000).toStringAsFixed(1)}m';
-    } else if (number >= 1000) {
-      return '${(number / 1000).toStringAsFixed(1)}k';
-    } else {
-      return '$number';
-    }
+  String formatNumber(int n) {
+    if (n >= 1000000) return '${(n / 1000000).toStringAsFixed(1)}M';
+    if (n >= 1000) return '${(n / 1000).toStringAsFixed(1)}K';
+    return n.toString();
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final isDark = THelperFunctions.isDarkMode(context);
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _buildLogoAndTitle(),
-            _buildRightSideIcons(isDarkMode),
-          ],
-        ),
-      ),
-      body: ListView.builder(
-        itemCount: posts.length,
-        itemBuilder: (context, index) {
-          final post = posts[index];
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
-            child: Card(
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(0),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildPostHeader(post),
-                    const SizedBox(height: 10),
-                    Text(
-                      post['content'],
-                      style: const TextStyle(fontSize: 14),
-                    ),
-                    const SizedBox(height: 10),
-                    if (post['media'] != null)
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: post['media'].startsWith('http')
-                            ? Image.network(
-                          post['media'],
-                          width: double.infinity,
-                          height: 200,
-                          fit: BoxFit.cover,
-                        )
-                            : Image.asset(
-                          post['media'],
-                          width: double.infinity,
-                          height: 200,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '${formatNumber(post['views'])} views',
-                          style: const TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                        Row(
-                          children: [
-                            _buildIconWithText(
-                              icon: post['liked'] ? Icons.favorite :
-                              Icons.favorite_border,
-                              text: formatNumber(post['likes']),
-                              onTap: () => toggleLike(post['id']),
-                            ),
-                            const SizedBox(width: 8),
-                            _buildIconWithText(
-                              icon: Icons.repeat,
-                              text: 'Repost',
-                              onTap: () => debugPrint('Repost clicked!'),
-                            ),
-                            const SizedBox(width: 8),
-                            _buildIconWithText(
-                              icon: Icons.share,
-                              text: formatNumber(post['shares']),
-                              onTap: () => debugPrint('Share clicked!'),
-                            ),
-                            const SizedBox(width: 8),
-                            _buildIconWithText(
-                              icon: Icons.comment,
-                              text: formatNumber(post['comments']),
-                              onTap: () => debugPrint('Comment clicked!'),
-                            ),
-                          ],
-                        ),
+      drawer: const DrawerScreen(),
+      appBar: const HeaderComponent(),
+      body: DefaultTabController(
+        length: 3,
+        child: NestedScrollView(
+          headerSliverBuilder:
+              (_, __) => [
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: QSliverAppBarDelegate(
+                    TabBar(
+                      indicatorColor: isDark ? SColors.white : SColors.black,
+                      labelColor: isDark ? SColors.white : SColors.black,
+                      unselectedLabelColor: SColors.grey,
+                      tabs: const [
+                        Tab(text: 'For You'),
+                        Tab(text: 'Following'),
+                        Tab(text: 'Trending'),
                       ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-          );
-        },
+              ],
+          body: TabBarView(children: [_postList(), _postList(), _postList()]),
+        ),
       ),
     );
   }
 
-  Widget _buildPostHeader(Map<String, dynamic> post) {
+  Widget _postList() {
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: posts.length,
+      itemBuilder: (_, i) {
+        final post = posts[i];
+        return PostComponent(
+          profilePic: post['profilePic'],
+          name: post['name'],
+          username: post['username'],
+          time: post['time'],
+          content: post['content'],
+          mediaUrl: post['media'] == '' ? null : post['media'],
+          views: post['views'],
+          likes: post['likes'],
+          comments: post['comments'],
+          shares: post['shares'],
+        );
+      },
+    );
+  }
+
+  Widget _header(Map<String, dynamic> post) {
     return Row(
       children: [
         CircleAvatar(
+          radius: 22,
           backgroundImage: NetworkImage(post['profilePic']),
-          radius: 24,
         ),
-        const SizedBox(width: 16),
+        const SizedBox(width: 10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,99 +139,55 @@ class _PostsScreenState extends State<PostsScreen> {
                   Text(
                     post['username'],
                     style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
                     ),
                   ),
                   if (post['verified'])
-                    const Icon(
-                      Icons.verified,
-                      color: Colors.blue,
-                      size: 16,
+                    const Padding(
+                      padding: EdgeInsets.only(left: 4),
+                      child: Icon(
+                        Icons.verified,
+                        color: Colors.green,
+                        size: 14,
+                      ),
                     ),
-                  const SizedBox(width: 16),
-                  const Text(
-                    'Follow',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
                 ],
               ),
-              const Text(
-                '4d ago',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+              Text(
+                post['handle'],
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
             ],
           ),
         ),
-        const Icon(Icons.more_vert),
-      ],
-    );
-  }
 
-  Widget _buildIconWithText({
-    required IconData icon,
-    required String text,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: Colors.grey),
-          const SizedBox(width: 4),
-          Text(text, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLogoAndTitle() {
-    return Row(
-      children: [
-        ClipOval(
-          child: Image.asset(
-            'assets/logos/Pink Cross Icon Band Logo (1).png',
-            height: 40,
-            width: 40,
-            fit: BoxFit.cover,
+        /// Follow Button (Outlined)
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.black),
+          ),
+          child: const Text(
+            'Follow',
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
           ),
         ),
         const SizedBox(width: 8),
-        const Text(
-          'Sphere',
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-        ),
+        const Icon(Icons.more_horiz),
       ],
     );
   }
 
-  Widget _buildRightSideIcons(bool isDarkMode) {
+  Widget _action(IconData icon, String text) {
     return Row(
       children: [
-        IconButton(
-          icon: Icon(
-            Icons.search,
-            color: isDarkMode ? Colors.white : Colors.black,
-          ),
-          onPressed: () {},
-        ),
-        IconButton(
-          icon: Icon(
-            Icons.notifications,
-            color: isDarkMode ? Colors.white : Colors.black,
-          ),
-          onPressed: () {},
-        ),
-        IconButton(
-          icon: Icon(
-            Icons.add_circle,
-            color: isDarkMode ? Colors.white : Colors.black,
-          ),
-          onPressed: () {},
+        Icon(icon, size: 20),
+        const SizedBox(width: 4),
+        Text(
+          text,
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
         ),
       ],
     );
@@ -345,9 +197,10 @@ class _PostsScreenState extends State<PostsScreen> {
 void main() {
   runApp(
     GetMaterialApp(
-      theme: ThemeData.light(), // Light theme
-      darkTheme: ThemeData.dark(), // Dark theme
-      themeMode: ThemeMode.system, // Automatically switches between light/dark
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: ThemeMode.system,
       home: const PostsScreen(),
     ),
   );

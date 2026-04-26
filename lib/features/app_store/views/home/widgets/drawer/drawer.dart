@@ -1,189 +1,242 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../../../../../util/constants/image_strings.dart';
+import 'package:get/get.dart';
+import 'package:sphere/features/app_store/views/videos/watch_screen.dart';
+import 'package:sphere/features/app_store/views/live/live_home_screen.dart';
 
-class DrawerScreen extends StatelessWidget {
+class DrawerScreen extends StatefulWidget {
   final bool collapsed;
 
   const DrawerScreen({super.key, this.collapsed = false});
 
   @override
+  State<DrawerScreen> createState() => _DrawerScreenState();
+}
+
+class _DrawerScreenState extends State<DrawerScreen> {
+  String? _selectedItem; // null initially so nothing is selected
+
+  void _handleItemTapped(String label) {
+    setState(() {
+      _selectedItem = label;
+    });
+
+    // Provide a small delay for the user to see the selection animation,
+    // then close the drawer (or navigate to a new screen).
+    Future.delayed(const Duration(milliseconds: 200), () {
+      if (mounted) {
+        Navigator.pop(context);
+        if (label == 'Video') {
+          Get.to(() => const WatchScreen());
+        } else if (label == 'Live') {
+          Get.to(() => const LiveHomeScreen());
+        }
+        // Add other navigation logic here based on 'label'
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDarkMode ? const Color(0xFF09090B) : Colors.white;
 
     return Drawer(
-      width: collapsed ? 80 : 280,
-      child: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 20),
+      width: 312,
+      backgroundColor: bgColor,
+      elevation: 0,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.zero,
+      ),
+      child: Column(
         children: [
-          _buildHeader(isDarkMode),
-          _buildSectionTitle("Main", collapsed),
-          ..._buildNavItems(context, mainNavItems, collapsed),
-
-          _buildSectionTitle("Discover", collapsed),
-          ..._buildNavItems(context, discoverItems, collapsed),
-
-          _buildSectionTitle("Library", collapsed),
-          ..._buildNavItems(context, libraryItems, collapsed),
-
-          _buildSectionTitle("Subscriptions", collapsed),
-          ..._buildChannelItems(context, collapsed),
-
-          _buildSectionTitle("Your Account", collapsed),
-          ..._buildNavItems(context, accountItems, collapsed),
-
-          const SizedBox(height: 24),
-          if (!collapsed) _buildFooter(context, isDarkMode),
+          _buildHeader(context, isDarkMode),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+              physics: const BouncingScrollPhysics(),
+              children: [
+                _buildMenuItem(context, icon: CupertinoIcons.play_circle, label: 'Video'),
+                _buildMenuItem(context, icon: CupertinoIcons.antenna_radiowaves_left_right, label: 'Streaming'),
+                _buildMenuItem(context, icon: CupertinoIcons.tv, label: 'Live'),
+                _buildMenuItem(context, icon: CupertinoIcons.music_note_2, label: 'Music'),
+                _buildMenuItem(context, icon: CupertinoIcons.graph_square, label: 'Trending'),
+                
+                const SizedBox(height: 12),
+                _buildDivider(isDarkMode),
+                const SizedBox(height: 12),
+                
+                _buildSectionTitle('DISCOVER', isDarkMode),
+                _buildMenuItem(context, icon: CupertinoIcons.person_2, label: 'Friends', showArrow: true),
+                _buildMenuItem(context, icon: CupertinoIcons.chat_bubble_2, label: 'Messages', showArrow: true),
+                _buildMenuItem(context, icon: CupertinoIcons.shuffle, label: 'Random Chat', showArrow: true),
+                _buildMenuItem(context, icon: CupertinoIcons.briefcase, label: 'Meetings', showArrow: true),
+                _buildMenuItem(context, icon: CupertinoIcons.book, label: 'Courses', showArrow: true),
+                
+                const SizedBox(height: 12),
+                _buildDivider(isDarkMode),
+                const SizedBox(height: 12),
+                
+                _buildSectionTitle('LIBRARY', isDarkMode),
+                _buildMenuItem(context, icon: CupertinoIcons.clock, label: 'History'),
+                _buildMenuItem(context, icon: CupertinoIcons.bookmark, label: 'Saved'),
+                _buildMenuItem(context, icon: CupertinoIcons.cloud_download, label: 'Downloads'),
+                _buildMenuItem(context, icon: CupertinoIcons.play_rectangle, label: 'My Courses'),
+                
+                const SizedBox(height: 12),
+                _buildDivider(isDarkMode),
+                const SizedBox(height: 12),
+                
+                _buildSectionTitle('YOUR ACCOUNT', isDarkMode),
+                _buildMenuItem(context, icon: CupertinoIcons.bell, label: 'Notifications'),
+                _buildMenuItem(context, icon: CupertinoIcons.settings, label: 'Settings'),
+                _buildMenuItem(context, icon: CupertinoIcons.question_circle, label: 'Help'),
+                
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildHeader(bool isDarkMode) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        children: [
-          ClipOval(
-            child: Image.asset(
-              TImages.appLogo,
-              height: 40,
-              width: 40,
-              fit: BoxFit.cover,
-            ),
+  Widget _buildHeader(BuildContext context, bool isDarkMode) {
+    return Container(
+      padding: const EdgeInsets.only(left: 24, right: 16, top: 24, bottom: 20),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.05),
           ),
-          if (!collapsed) ...[
-            const SizedBox(width: 12),
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
             Text(
-              'Sphere',
+              'Menu',
               style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
                 color: isDarkMode ? Colors.white : Colors.black,
+                fontSize: 22,
+                fontFamily: 'Inter',
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.5,
+              ),
+            ),
+            InkWell(
+              onTap: () => Navigator.pop(context),
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding: const EdgeInsets.all(8.0),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.03),
+                ),
+                child: Icon(
+                  CupertinoIcons.xmark,
+                  color: isDarkMode ? Colors.white70 : Colors.black87,
+                  size: 16,
+                ),
               ),
             ),
           ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSectionTitle(String title, bool collapsed) {
-    return collapsed
-        ? const SizedBox.shrink()
-        : Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Text(
-        title.toUpperCase(),
-        style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          color: Colors.grey,
         ),
       ),
     );
   }
 
-  List<Widget> _buildNavItems(
-      BuildContext context,
-      List<Map<String, dynamic>> items,
-      bool collapsed,
-      ) {
-    return items
-        .map(
-          (item) => ListTile(
-        leading: Icon(item['icon'], size: 22),
-        title: collapsed ? null : Text(item['label']),
-        onTap: () => Navigator.pushNamed(context, item['route']),
-      ),
-    )
-        .toList();
-  }
-
-  List<Widget> _buildChannelItems(BuildContext context, bool collapsed) {
-    final List<String> channels = [
-      "Tech Insights",
-      "Gaming World",
-      "Music Vibes",
-      "Food Channel",
-      "Travel Explorers",
-    ];
-
-    return channels.asMap().entries.map((entry) {
-      final index = entry.key;
-      final label = entry.value;
-      return ListTile(
-        leading: CircleAvatar(child: Text(label[0])),
-        title: collapsed ? null : Text(label),
-        onTap: () => Navigator.pushNamed(context, '/profile/channel$index'),
-      );
-    }).toList();
-  }
-
-  Widget _buildFooter(BuildContext context, bool isDarkMode) {
+  Widget _buildSectionTitle(String title, bool isDarkMode) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text("© 2025 Sphere",
-              style: TextStyle(fontSize: 12, color: Colors.grey[600])),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 12,
+      padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12, top: 8),
+      child: Text(
+        title,
+        style: TextStyle(
+          color: isDarkMode ? Colors.white54 : Colors.black54,
+          fontSize: 11,
+          fontFamily: 'Inter',
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.2,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDivider(bool isDarkMode) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Divider(
+        color: isDarkMode ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.05),
+        height: 1,
+      ),
+    );
+  }
+
+  Widget _buildMenuItem(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    bool showArrow = false,
+  }) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final isSelected = _selectedItem == label;
+    
+    // Premium Monochrome Palette
+    final activeTextColor = isDarkMode ? Colors.black : Colors.white;
+    final inactiveTextColor = isDarkMode ? Colors.white.withOpacity(0.85) : Colors.black.withOpacity(0.75);
+    final activeBgColor = isDarkMode ? Colors.white : Colors.black;
+    final hoverBgColor = isDarkMode ? Colors.white.withOpacity(0.05) : Colors.black.withOpacity(0.03);
+
+    final color = isSelected ? activeTextColor : inactiveTextColor;
+    final bgColor = isSelected ? activeBgColor : Colors.transparent;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 4),
+      child: InkWell(
+        onTap: () => _handleItemTapped(label),
+        borderRadius: BorderRadius.circular(12),
+        hoverColor: hoverBgColor,
+        splashColor: hoverBgColor,
+        highlightColor: hoverBgColor,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              GestureDetector(
-                child: const Text("Terms",
-                    style: TextStyle(decoration: TextDecoration.underline)),
-                onTap: () => Navigator.pushNamed(context, "/terms"),
+              Row(
+                children: [
+                  Icon(icon, color: color, size: 22),
+                  const SizedBox(width: 16),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 15,
+                      fontFamily: 'Inter',
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                ],
               ),
-              GestureDetector(
-                child: const Text("Privacy",
-                    style: TextStyle(decoration: TextDecoration.underline)),
-                onTap: () => Navigator.pushNamed(context, "/privacy"),
-              ),
-              GestureDetector(
-                child: const Text("Cookies",
-                    style: TextStyle(decoration: TextDecoration.underline)),
-                onTap: () => Navigator.pushNamed(context, "/cookies"),
-              ),
+              if (showArrow)
+                Icon(
+                  CupertinoIcons.chevron_right,
+                  color: isSelected ? activeTextColor.withOpacity(0.5) : inactiveTextColor.withOpacity(0.3),
+                  size: 16,
+                ),
             ],
-          )
-        ],
+          ),
+        ),
       ),
     );
   }
 }
 
-// Navigation data
-final List<Map<String, dynamic>> mainNavItems = [
-  {'label': 'Home', 'icon': Icons.home, 'route': '/'},
-  {'label': 'Reels', 'icon': Icons.video_library, 'route': '/reels'},
-  {'label': 'Posts', 'icon': Icons.article, 'route': '/posts'},
-  {'label': 'Music', 'icon': Icons.music_note, 'route': '/music'},
-  {'label': 'Watch', 'icon': Icons.tv, 'route': '/watch'},
-  {'label': 'Live', 'icon': Icons.live_tv, 'route': '/live'},
-  {'label': 'Streaming', 'icon': Icons.play_circle_fill, 'route': '/streaming'},
-];
-
-final List<Map<String, dynamic>> discoverItems = [
-  {'label': 'Friends', 'icon': Icons.group, 'route': '/friends'},
-  {'label': 'Messages', 'icon': Icons.message, 'route': '/messages'},
-  {'label': 'Random Chat', 'icon': Icons.flash_on, 'route': '/random-chat'},
-  {'label': 'Events', 'icon': Icons.event, 'route': '/events'},
-  {'label': 'Meetings', 'icon': Icons.business, 'route': '/marketplace'},
-  {'label': 'Trending', 'icon': Icons.local_fire_department, 'route': '/trending'},
-];
-
-final List<Map<String, dynamic>> libraryItems = [
-  {'label': 'History', 'icon': Icons.history, 'route': '/history'},
-  {'label': 'Liked', 'icon': Icons.thumb_up, 'route': '/liked'},
-  {'label': 'Watch Later', 'icon': Icons.watch_later, 'route': '/watch-later'},
-  {'label': 'Saved', 'icon': Icons.bookmark, 'route': '/saved'},
-];
-
-final List<Map<String, dynamic>> accountItems = [
-  {'label': 'Your Profile', 'icon': Icons.person, 'route': '/profile/me'},
-  {'label': 'Notifications', 'icon': Icons.notifications, 'route': '/notifications'},
-  {'label': 'Settings', 'icon': Icons.settings, 'route': '/settings'},
-  {'label': 'Help', 'icon': Icons.help_outline, 'route': '/help'},
-];

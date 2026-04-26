@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../util/constants/colors.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../util/helpers/helper_functions.dart';
 
 class TFormDivider extends StatelessWidget {
@@ -14,9 +14,7 @@ class TFormDivider extends StatelessWidget {
     return Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Flexible(child: Divider(color: dark? SColors.darkGrey: SColors.grey, thickness: 0.5, indent: 60, endIndent: 5)),
-          Text(dividerText, style: Theme.of(context).textTheme.labelMedium),
-          Flexible(child: Divider(color: dark? SColors.darkGrey: SColors.grey, thickness: 0.5, indent: 5, endIndent: 60)),
+          Text(dividerText, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w200, color: dark ? Colors.white : Colors.black)),
         ]
     );
   }

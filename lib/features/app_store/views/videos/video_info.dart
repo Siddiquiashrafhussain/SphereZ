@@ -24,7 +24,7 @@ class VideoInfo extends StatelessWidget {
           ),
           const SizedBox(height: 8.0),
           Text(
-            '${video.viewCount} views • ${timeago.format(video.timestamp)}',
+            '${video.viewCount} views • ${video.timeAgo}',
             style:
             Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 14.0),
           ),
@@ -52,8 +52,8 @@ class _ActionsRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        _buildAction(context, Icons.thumb_up_outlined, video.likes),
-        _buildAction(context, Icons.thumb_down_outlined, video.dislikes),
+        _buildAction(context, Icons.thumb_up_outlined, '10K'),
+        _buildAction(context, Icons.thumb_down_outlined, '1K'),
         _buildAction(context, Icons.reply_outlined, 'Share'),
         _buildAction(context, Icons.download_outlined, 'Download'),
         _buildAction(context, Icons.library_add_outlined, 'Save'),
@@ -118,7 +118,7 @@ class _AuthorInfo extends StatelessWidget {
                 ),
                 Flexible(
                   child: Text(
-                    '${user.subscribers} subscribers',
+                    '1M subscribers',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)

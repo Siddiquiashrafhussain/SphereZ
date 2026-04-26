@@ -19,13 +19,15 @@ class TFullScreenLoader {
               color:THelperFunctions.isDarkMode(Get.context!)? SColors.dark: SColors.white,
               width: double.infinity,
               height: double.infinity,
+            child: SingleChildScrollView(
               child: Column(
                 children: [
                   const SizedBox(height: 250),
                   TAnimationLoaderWidget(text:text, animation: animation, ),
                 ],
               ),
-            )
+            ),
+          ),
         ),
     );
 

@@ -1,93 +1,144 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
 
 class StoryScreen extends StatelessWidget {
-  const StoryScreen ({Key? key}) : super(key: key);
+  const StoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return SizedBox(
+      height: 100, // Reduced height to fit UI closer
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
-          _buildStoryItem('Your Story', isAdd: true),
-          _buildStoryItem('Username1'),
-          _buildStoryItem('Username2'),
-          _buildStoryItem('Username3'),
-          _buildStoryItem('Username4'),
-          _buildStoryItem('Username5'),
-          _buildStoryItem('Username6'),
-          _buildStoryItem('Username7'),
-          _buildStoryItem('Username8'),
+          _storyItem(
+            name: 'You',
+            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=You&backgroundColor=f5f5dc',
+            isYou: true,
+            isDark: isDark,
+          ),
+          _storyItem(
+            name: 'Alex_Cooks',
+            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Alex_Cooks&backgroundColor=ffdfbf',
+            isGradient: true,
+            isDark: isDark,
+          ),
+          _storyItem(
+            name: 'TechDaily',
+            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=TechDaily&backgroundColor=ffdfbf',
+            isGradient: true,
+            isDark: isDark,
+          ),
+          _storyItem(
+            name: 'YogaFlow',
+            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=YogaFlow&backgroundColor=f5f5dc',
+            isGradient: true,
+            isDark: isDark,
+          ),
+          _storyItem(
+            name: 'Sarah_J',
+            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Sarah_J&backgroundColor=f5f5dc',
+            isDark: isDark,
+          ),
+          _storyItem(
+            name: 'M_Travels',
+            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=M_Travels&backgroundColor=f5f5dc',
+            isDark: isDark,
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildStoryItem(String name, {bool isAdd = false}) {
+  Widget _storyItem({
+    required String name,
+    required String imageUrl,
+    bool isYou = false,
+    bool isGradient = false,
+    required bool isDark,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(right: 16),
-      child: Column(
-        children: [
+      child: GestureDetector(
+        onTap: () => Get.to(() => const UserProfileScreen()),
+        child: Column(
+          children: [
           Stack(
             children: [
               Container(
-                width: 72,
-                height: 72,
                 padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  gradient: isAdd
-                      ? null
-                      : const LinearGradient(
-                    colors: [
-                      Colors.purple,
-                      Colors.blueAccent,
-                      Colors.pinkAccent,
-                      Colors.yellow,
-                      Colors.pink,
-                      Colors.orange,
-                      Colors.greenAccent,
-                      Colors.red,
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(20),
+                  color: isGradient ? null : (isDark ? Colors.grey[800] : const Color(0xFFE2E8F0)),
+                  gradient: isGradient
+                      ? const LinearGradient(
+                          colors: [Color(0xFF0FF038), Color(0xFF93FDED)],
+                          begin: Alignment.bottomLeft,
+                          end: Alignment.topRight,
+                        )
+                      : null,
                 ),
                 child: Container(
+                  width: 64,
+                  height: 64,
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 2),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: isDark ? Colors.black : Colors.white, width: 2),
+                    image: DecorationImage(
+                      image: NetworkImage(imageUrl),
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                  child: isAdd
-                      ? const Icon(Icons.add, color: Colors.black)
-                      : const SizedBox(),
                 ),
               ),
-              if (isAdd)
+
+              if (isYou)
                 Positioned(
-                  right: 0,
-                  bottom: 0,
+                  right: 2,
+                  bottom: 2,
                   child: Container(
-                    padding: const EdgeInsets.all(2),
+                    width: 20,
+                    height: 20,
                     decoration: BoxDecoration(
-                      color: Colors.black,
+                      color: isDark ? Colors.white : const Color(0xFF0F172A),
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 2),
+                      border: Border.all(color: isDark ? Colors.black : Colors.white, width: 2),
                     ),
-                    child: const Icon(
-                      Icons.add,
-                      size: 12,
-                      color: Colors.white,
+                    child: Center(
+                      child: Text(
+                        '+',
+                        style: TextStyle(
+                          color: isDark ? Colors.black : Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          height: 1.0,
+                        ),
+                      ),
                     ),
                   ),
                 ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(name, style: const TextStyle(fontSize: 12)),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: 72,
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: isDark ? Colors.white : const Color(0xFF0F172A),
+              ),
+            ),
+          ),
         ],
+      ),
       ),
     );
   }

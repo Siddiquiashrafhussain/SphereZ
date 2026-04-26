@@ -1,14 +1,317 @@
 import 'package:flutter/material.dart';
-class userProfileScreen extends StatefulWidget {
-  const userProfileScreen({super.key});
+import 'package:get/get.dart';
+import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
+import 'package:sphere/util/helpers/helper_functions.dart';
+
+class UserProfileScreen extends StatefulWidget {
+  const UserProfileScreen({super.key});
 
   @override
-  State<userProfileScreen> createState() => _userProfileScreenState();
+  State<UserProfileScreen> createState() => _UserProfileScreenState();
 }
 
-class _userProfileScreenState extends State<userProfileScreen> {
+class _UserProfileScreenState extends State<UserProfileScreen> {
+  final List<String> gridImages = [
+    'https://placehold.co/400x400/png?text=Nature',
+    'https://placehold.co/400x400/png?text=Lake',
+    'https://placehold.co/400x400/png?text=Forest',
+    'https://placehold.co/400x400/png?text=Mountain',
+    'https://placehold.co/400x400/png?text=Sunset',
+    'https://placehold.co/400x400/png?text=Leaves',
+    'https://placehold.co/400x400/png?text=Bridge',
+    'https://placehold.co/400x400/png?text=Canyon',
+    'https://placehold.co/400x400/png?text=Park',
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final isDark = THelperFunctions.isDarkMode(context);
+    final bgColor = isDark ? const Color(0xFF09090B) : Colors.white;
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+
+    return Scaffold(
+      backgroundColor: bgColor,
+      appBar: AppBar(
+        backgroundColor: bgColor,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: textColor),
+          onPressed: () => Get.back(),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.more_vert, color: textColor),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: DefaultTabController(
+        length: 3,
+        child: NestedScrollView(
+          headerSliverBuilder: (_, __) => [
+            SliverToBoxAdapter(
+              child: _buildProfileHeader(isDark),
+            ),
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: QSliverAppBarDelegate(
+                TabBar(
+                  indicatorColor: isDark ? Colors.white : Colors.black,
+                  indicatorWeight: 2,
+                  labelColor: isDark ? Colors.white : Colors.black,
+                  unselectedLabelColor: const Color(0xFF64748B),
+                  labelStyle: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                  unselectedLabelStyle: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                  ),
+                  tabs: const [
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.grid_view, size: 18),
+                          SizedBox(width: 8),
+                          Text('Home'),
+                        ],
+                      ),
+                    ),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.videocam_outlined, size: 20),
+                          SizedBox(width: 8),
+                          Text('Videos'),
+                        ],
+                      ),
+                    ),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.movie_outlined, size: 18),
+                          SizedBox(width: 8),
+                          Text('Reels'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          body: TabBarView(
+            children: [
+              _buildImageGrid(),
+              _buildImageGrid(), // Placeholder for videos
+              _buildImageGrid(), // Placeholder for reels
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileHeader(bool isDark) {
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final secondaryTextColor = const Color(0xFF64748B);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Banner and Avatar
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              height: 192,
+              width: double.infinity,
+              color: const Color(0xFFE2E8F0),
+              child: Image.network(
+                'https://placehold.co/800x400/png?text=Cover',
+                fit: BoxFit.cover,
+              ),
+            ),
+            Positioned(
+              left: 16,
+              bottom: -48,
+              child: Container(
+                width: 96,
+                height: 96,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: isDark ? const Color(0xFF09090B) : Colors.white,
+                    width: 4,
+                  ),
+                  color: const Color(0xFFE2E8F0),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.network(
+                    'https://placehold.co/200x200/png?text=Avatar',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
+            // Follow button
+            Positioned(
+              right: 16,
+              bottom: -20,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.white : Colors.black,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 2,
+                      offset: const Offset(0, 1),
+                    )
+                  ],
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Center(
+                  child: Text(
+                    'Follow',
+                    style: TextStyle(
+                      color: isDark ? Colors.black : Colors.white,
+                      fontSize: 14,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 56), // Space for overlapping avatar
+
+        // Profile Details
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    'Alex Rivera',
+                    style: TextStyle(
+                      color: textColor,
+                      fontSize: 24,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.verified,
+                    color: Color(0xFF0F6DF0),
+                    size: 20,
+                  ),
+                ],
+              ),
+              Text(
+                '@alex_explorer',
+                style: TextStyle(
+                  color: secondaryTextColor,
+                  fontSize: 14,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w500,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Digital Nomad & Photographer 📸 | Exploring the\nhidden gems of the world. 🌍',
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 14,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w400,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 24),
+              // Stats
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  _buildStatItem('142', 'POSTS', textColor, secondaryTextColor),
+                  const SizedBox(width: 32),
+                  _buildStatItem('52.8K', 'FOLLOWERS', textColor, secondaryTextColor),
+                  const SizedBox(width: 32),
+                  _buildStatItem('842', 'FOLLOWING', textColor, secondaryTextColor),
+                ],
+              ),
+              const SizedBox(height: 24),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStatItem(String value, String label, Color valueColor, Color labelColor) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            color: valueColor,
+            fontSize: 18,
+            fontFamily: 'Inter',
+            fontWeight: FontWeight.w700,
+            height: 1.5,
+          ),
+        ),
+        Text(
+          label,
+          style: TextStyle(
+            color: labelColor,
+            fontSize: 12,
+            fontFamily: 'Inter',
+            fontWeight: FontWeight.w400,
+            letterSpacing: 0.6,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildImageGrid() {
+    return GridView.builder(
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(), // Since it's inside NestedScrollView
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 2,
+        mainAxisSpacing: 2,
+        childAspectRatio: 1,
+      ),
+      itemCount: gridImages.length,
+      itemBuilder: (context, index) {
+        return Container(
+          color: const Color(0xFFE2E8F0),
+          child: Image.network(
+            gridImages[index],
+            fit: BoxFit.cover,
+          ),
+        );
+      },
+    );
   }
 }

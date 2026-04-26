@@ -15,7 +15,17 @@ class TSocialButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          decoration: BoxDecoration(border: Border.all(color:SColors.grey), borderRadius: BorderRadius.circular(100)),
+          decoration: BoxDecoration(
+            color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF1E293B) : Colors.white,
+            borderRadius: BorderRadius.circular(100),
+            boxShadow: [
+              BoxShadow(
+                color: Theme.of(context).brightness == Brightness.dark ? Colors.black.withOpacity(0.5) : Colors.grey.withOpacity(0.15),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: IconButton(
             onPressed: (){},
             icon: const Image(
@@ -27,7 +37,17 @@ class TSocialButton extends StatelessWidget {
         ),
         const SizedBox(width: TSizes.spaceBtwItems),
         Container(
-          decoration: BoxDecoration(border: Border.all(color:SColors.grey), borderRadius: BorderRadius.circular(100)),
+          decoration: BoxDecoration(
+            color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF1E293B) : Colors.white,
+            borderRadius: BorderRadius.circular(100),
+            boxShadow: [
+              BoxShadow(
+                color: Theme.of(context).brightness == Brightness.dark ? Colors.black.withOpacity(0.5) : Colors.grey.withOpacity(0.15),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
           child: IconButton(
             onPressed: (){},
             icon: const Image(

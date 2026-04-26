@@ -1,453 +1,295 @@
 import 'package:flutter/material.dart';
+import 'package:sphere/features/app_store/views/home/widgets/drawer/drawer.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/header_component.dart';
+import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
+import 'package:sphere/util/helpers/helper_functions.dart';
+
 import 'package:get/get.dart';
-import 'package:sphere/features/app_store/views/profile/widgets/profile%20munu/setting_and_activity/setting_and_activity.dart';
+import 'package:sphere/features/app_store/views/profile/widgets/profile munu/setting_and_activity/setting_and_activity.dart';
 
-import '../../../../app.dart';
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
 
-// Model classes
-class Video {
-  final String thumbnailUrl;
-  final String title;
-  final String views;
-  final String timestamp;
-
-  Video({required this.thumbnailUrl, required this.title, required this.views, required this.timestamp});
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class ShortVideo {
-  final String thumbnailUrl;
-  final String views;
-
-  ShortVideo({required this.thumbnailUrl, required this.views});
-}
-
-void main() {
-  runApp(App());
-}
-
-
-class ProfileScreen extends StatelessWidget {
-  ProfileScreen({Key? key}) : super(key: key);
-
-  // Mock data
-  final List<Video> videos = [
-    Video(
-        thumbnailUrl: 'https://youtu.be/-2RAq5o5pwc?si=JDlhqH0Uqc4dJJFT',
-        title: 'Exploring Flutter Widgets',
-        views: '1.2M views',
-        timestamp: '2 days ago'),
-    Video(
-        thumbnailUrl: 'https://picsum.photos/400/225?image=20',
-        title: 'Building a Chat App UI',
-        views: '980K views',
-        timestamp: '1 week ago'),
-    Video(
-        thumbnailUrl: 'https://picsum.photos/400/225?image=30',
-        title: 'State Management with GetX',
-        views: '500K views',
-        timestamp: '3 weeks ago'),
-  ];
-
-  final List<ShortVideo> shorts = [
-    ShortVideo(
-        thumbnailUrl: 'https://youtu.be/-2RAq5o5pwc?si=JDlhqH0Uqc4dJJFT',
-        views: '10K'),
-    ShortVideo(
-        thumbnailUrl: 'https://picsum.photos/200/300?image=50',
-        views: '8.5K'),
-    ShortVideo(
-        thumbnailUrl: 'https://picsum.photos/200/300?image=60',
-        views: '12K'),
-    ShortVideo(
-        thumbnailUrl: 'https://picsum.photos/200/300?image=70',
-        views: '15K'),
-    ShortVideo(
-        thumbnailUrl: 'https://picsum.photos/200/300?image=80',
-        views: '20K'),
-    ShortVideo(
-        thumbnailUrl: 'https://picsum.photos/200/300?image=90',
-        views: '3.4K'),
+class _ProfileScreenState extends State<ProfileScreen> {
+  final List<String> gridImages = [
+    'https://placehold.co/400x400/png?text=Nature',
+    'https://placehold.co/400x400/png?text=Lake',
+    'https://placehold.co/400x400/png?text=Forest',
+    'https://placehold.co/400x400/png?text=Mountain',
+    'https://placehold.co/400x400/png?text=Sunset',
+    'https://placehold.co/400x400/png?text=Leaves',
+    'https://placehold.co/400x400/png?text=Bridge',
+    'https://placehold.co/400x400/png?text=Canyon',
+    'https://placehold.co/400x400/png?text=Park',
   ];
 
   @override
   Widget build(BuildContext context) {
+    final isDark = THelperFunctions.isDarkMode(context);
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(''),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: [
-          IconButton(
-            icon: Icon(Icons.search),
-            onPressed: () {
-              // Search action
-            },
-          ),
-          IconButton(
-            icon: Icon(Icons.notifications),
-            onPressed: () {
-              // Notifications action
-            },
-          ),
-          IconButton(
-            icon: Icon(Icons.chat),
-            onPressed: () {
-              // Chat action
-            },
-          ),
-          IconButton(
-            icon: Icon(Icons.menu),
-            onPressed: () {
-              // Navigate to Settings and Activity
-              Get.to(() => SettingsAndActivityScreen());
-            },
-          ),
-        ],
+      drawer: const DrawerScreen(),
+      appBar: HeaderComponent(
+        showMenuIcon: true,
+        onMenuTap: () {
+          Get.to(() => const SettingsAndActivityScreen());
+        },
       ),
       body: DefaultTabController(
-        length: 4,
+        length: 3,
         child: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) {
-            return [
-              // Banner
-              SliverToBoxAdapter(
-                child: Container(
-                  height: 180,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Colors.deepPurple, Colors.purpleAccent],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+          headerSliverBuilder: (_, __) => [
+            SliverToBoxAdapter(
+              child: _buildProfileHeader(isDark),
+            ),
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: QSliverAppBarDelegate(
+                TabBar(
+                  indicatorColor: isDark ? Colors.white : Colors.black,
+                  indicatorWeight: 2,
+                  labelColor: isDark ? Colors.white : Colors.black,
+                  unselectedLabelColor: const Color(0xFF64748B),
+                  labelStyle: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                  unselectedLabelStyle: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                  ),
+                  tabs: const [
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.grid_view, size: 18),
+                          SizedBox(width: 8),
+                          Text('Home'),
+                        ],
+                      ),
                     ),
-                  ),
-                  child: Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Text(
-                        'Banner Area',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.videocam_outlined, size: 20),
+                          SizedBox(width: 8),
+                          Text('Videos'),
+                        ],
                       ),
                     ),
-                  ),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.movie_outlined, size: 18),
+                          SizedBox(width: 8),
+                          Text('Reels'),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              // Profile Info
-              SliverToBoxAdapter(
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Avatar and name
-                      Row(
-                        children: [
-                          Stack(
-                            children: [
-                              CircleAvatar(
-                                radius: 40,
-                                backgroundImage: NetworkImage(
-                                    'https://picsum.photos/100?image=100'),
-                              ),
-                              Positioned(
-                                bottom:0,
-                                right: 0,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.white,
-                                  ),
-                                  child: Icon(
-                                    Icons.check_circle,
-                                    color: Colors.blueAccent,
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Text(
-                                      'John Doe',
-                                      style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                    SizedBox(width: 4),
-                                    Icon(Icons.check_circle,
-                                        color: Colors.blueAccent, size: 20),
-                                  ],
-                                ),
-                                Text(
-                                  '@john_doe',
-                                  style: TextStyle(color: Colors.grey[600]),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      // Bio
-                      Text(
-                        'Flutter enthusiast, blogger, and tech YouTuber. Building beautiful UIs.',
-                        style: TextStyle(fontSize: 16),
-                      ),
-                      SizedBox(height: 8),
-                      // Additional info
-                      Row(
-                        children: [
-                          Icon(Icons.location_on, size: 16, color: Colors.grey),
-                          SizedBox(width: 4),
-                          Text(
-                            'San Francisco, CA',
-                            style: TextStyle(color: Colors.grey[600]),
-                          ),
-                          SizedBox(width: 16),
-                          Icon(Icons.link, size: 16, color: Colors.grey),
-                          SizedBox(width: 4),
-                          Text(
-                            'www.johndoe.com',
-                            style: TextStyle(
-                                color: Colors.blue,
-                                decoration: TextDecoration.underline),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(Icons.calendar_today,
-                              size: 16, color: Colors.grey),
-                          SizedBox(width: 4),
-                          Text(
-                            'Joined January 2020',
-                            style: TextStyle(color: Colors.grey[600]),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      // Followers and Following
-                      Row(
-                        children: [
-                          Text('10.5K ', style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text('Followers'),
-                          SizedBox(width: 16),
-                          Text('500 ', style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text('Following'),
-                          SizedBox(width: 16),
-                          Text('35 ', style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text('Posts'),
-                        ],
-                      ),
-
-                    ],
-                  ),
-                ),
-              ),
-              // Tab Bar
-              SliverPersistentHeader(
-                pinned: true,
-                delegate: _SliverAppBarDelegate(
-                  TabBar(
-                    labelColor: Theme.of(context).textTheme.bodyLarge!.color,
-                    unselectedLabelColor: Theme.of(context).textTheme.bodySmall!.color,
-                    indicatorColor: Colors.blue,
-                    tabs: [
-                      Tab(text: 'Videos'),
-                      Tab(text: 'Shorts'),
-                      Tab(text: 'Playlists'),
-                      Tab(text: 'Saved'),
-                    ],
-                  ),
-                ),
-              ),
-            ];
-          },
+            ),
+          ],
           body: TabBarView(
             children: [
-              // Videos Tab
-              ListView.builder(
-                padding: EdgeInsets.all(16),
-                itemCount: videos.length,
-                itemBuilder: (context, index) {
-                  final video = videos[index];
-                  return GestureDetector(
-                    onTap: () {
-                      // Navigate to video detail (not implemented)
-                      Get.to(() => VideoDetailScreen(video: video));
-                    },
-                    child: Container(
-                      margin: EdgeInsets.only(bottom: 16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AspectRatio(
-                            aspectRatio: 16 / 9,
-                            child: Image.network(
-                              video.thumbnailUrl,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          SizedBox(height: 8),
-                          Text(
-                            video.title,
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
-                          SizedBox(height: 4),
-                          Text(
-                            '${video.views} • ${video.timestamp}',
-                            style: TextStyle(color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-              // Shorts Tab
-              GridView.builder(
-                padding: EdgeInsets.all(16),
-                itemCount: shorts.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                  childAspectRatio: 9 / 16,
-                ),
-                itemBuilder: (context, index) {
-                  final short = shorts[index];
-                  return GestureDetector(
-                    onTap: () {
-                      // Navigate to short video detail (not implemented)
-                    },
-                    child: Stack(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            image: DecorationImage(
-                              image: NetworkImage(short.thumbnailUrl),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 4,
-                          left: 4,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: Colors.black54,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(Icons.remove_red_eye,
-                                    color: Colors.white, size: 12),
-                                SizedBox(width: 4),
-                                Text(
-                                  short.views,
-                                  style: TextStyle(color: Colors.white),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              // Playlists Tab (Empty State)
-              ListView(
-                padding: EdgeInsets.all(16),
-                children: [
-                  Center(
-                    child: Text(
-                      'No playlists yet.',
-                      style: TextStyle(fontSize: 16, color: Colors.grey),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-              // Saved Tab (Empty State)
-              ListView(
-                padding: EdgeInsets.all(16),
-                children: [
-                  Center(
-                    child: Text(
-                      'No saved videos.',
-                      style: TextStyle(fontSize: 16, color: Colors.grey),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
+              _buildImageGrid(),
+              _buildImageGrid(), // Placeholder for videos
+              _buildImageGrid(), // Placeholder for reels
             ],
           ),
         ),
       ),
     );
   }
-}
 
-// SliverPersistentHeaderDelegate for the TabBar
-class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
-  final TabBar _tabBar;
-  _SliverAppBarDelegate(this._tabBar);
+  Widget _buildProfileHeader(bool isDark) {
+    final textColor = isDark ? Colors.white : const Color(0xFF0F172A);
+    final secondaryTextColor = const Color(0xFF64748B);
 
-  @override
-  double get minExtent => _tabBar.preferredSize.height;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Banner and Avatar
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              height: 192,
+              width: double.infinity,
+              color: const Color(0xFFE2E8F0),
+              child: Image.network(
+                'https://placehold.co/800x400/png?text=Cover',
+                fit: BoxFit.cover,
+              ),
+            ),
+            Positioned(
+              left: 16,
+              bottom: -48,
+              child: Container(
+                width: 96,
+                height: 96,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: isDark ? const Color(0xFF09090B) : Colors.white,
+                    width: 4,
+                  ),
+                  color: const Color(0xFFE2E8F0),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.network(
+                    'https://placehold.co/200x200/png?text=Avatar',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
+            // Edit icon button
+            Positioned(
+              right: 16,
+              bottom: -24,
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFE2E8F0),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.edit_outlined,
+                  size: 20,
+                  color: Color(0xFF1E1E1E),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 56), // Space for overlapping avatar
 
-  @override
-  double get maxExtent => _tabBar.preferredSize.height;
-
-  @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: Theme.of(context).scaffoldBackgroundColor,
-      child: _tabBar,
+        // Profile Details
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    'Alex Rivera',
+                    style: TextStyle(
+                      color: textColor,
+                      fontSize: 24,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.verified,
+                    color: Color(0xFF0F6DF0),
+                    size: 20,
+                  ),
+                ],
+              ),
+              Text(
+                '@alex_explorer',
+                style: TextStyle(
+                  color: secondaryTextColor,
+                  fontSize: 14,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w500,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Digital Nomad & Photographer 📸 | Exploring the\nhidden gems of the world. 🌍',
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 14,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w400,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 24),
+              // Stats
+              Row(
+                children: [
+                  _buildStatItem('142', 'POSTS', textColor, secondaryTextColor),
+                  const SizedBox(width: 32),
+                  _buildStatItem('52.8K', 'FOLLOWERS', textColor, secondaryTextColor),
+                  const SizedBox(width: 32),
+                  _buildStatItem('842', 'FOLLOWING', textColor, secondaryTextColor),
+                ],
+              ),
+              const SizedBox(height: 24),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
-  @override
-  bool shouldRebuild(_SliverAppBarDelegate oldDelegate) {
-    return false;
-  }
-}
-
-
-
-class VideoDetailScreen extends StatelessWidget {
-  final Video video;
-  VideoDetailScreen({required this.video});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(video.title),
-      ),
-      body: Center(
-        child: Text(
-          'Video Detail Page\n${video.title}',
-          textAlign: TextAlign.center,
+  Widget _buildStatItem(String value, String label, Color valueColor, Color labelColor) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            color: valueColor,
+            fontSize: 18,
+            fontFamily: 'Inter',
+            fontWeight: FontWeight.w700,
+            height: 1.5,
+          ),
         ),
+        Text(
+          label,
+          style: TextStyle(
+            color: labelColor,
+            fontSize: 12,
+            fontFamily: 'Inter',
+            fontWeight: FontWeight.w400,
+            letterSpacing: 0.6,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildImageGrid() {
+    return GridView.builder(
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(), // Since it's inside NestedScrollView
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 2,
+        mainAxisSpacing: 2,
+        childAspectRatio: 1,
       ),
+      itemCount: gridImages.length,
+      itemBuilder: (context, index) {
+        return Container(
+          color: const Color(0xFFE2E8F0),
+          child: Image.network(
+            gridImages[index],
+            fit: BoxFit.cover,
+          ),
+        );
+      },
     );
   }
 }

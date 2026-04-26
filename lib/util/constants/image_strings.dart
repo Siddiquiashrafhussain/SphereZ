@@ -1,9 +1,9 @@
 class TImages {
 
   // -- App Logos
-  static const String darkAppLogo = "assets/logos/Yellow Modern Gadget Store Logo (2) (1).png";
-  static const String lightAppLogo = "assets/logos/Yellow Modern Gadget Store Logo (3) (1).png";
-  static const String appLogo = "assets/logos/eL752LhtQFWMDUH1MZWy0g.jpeg";
+  static const String darkAppLogo = "assets/logos/sphere dark theam logo.png";
+  static const String lightAppLogo = "assets/logos/sphere light theam logo.png";
+  static const String appLogo = "assets/logos/sphere light theam logo.png";
 
 
   //-- App icon

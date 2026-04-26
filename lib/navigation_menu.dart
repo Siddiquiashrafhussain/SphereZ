@@ -19,69 +19,127 @@ class NavigationMenu extends StatelessWidget {
 
     return Scaffold(
       bottomNavigationBar: Obx(
-            () => BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          selectedFontSize: 12,
-          unselectedFontSize: 12,
-          selectedItemColor: darkMode ? SColors.white : SColors.primary,
-          unselectedItemColor: darkMode ? SColors.grey : SColors.black,
-          backgroundColor: darkMode ? SColors.black : Colors.white,
-          elevation: 5,
-          currentIndex: controller.selectedIndex.value,
-          onTap: (index) => controller.updateIndex(index),
-          items: [
-            _buildNavBarItem(
-              TImages.home1,
-              "Home",
-              controller.selectedIndex.value == 0,
-              darkMode,
+        () => Container(
+          height: 68,
+          decoration: BoxDecoration(
+            color: darkMode ? SColors.black : Colors.white,
+            border: Border(
+              top: BorderSide(color: darkMode ? SColors.grey : const Color(0xFFE2E8F0), width: 1),
             ),
-            _buildNavBarItem(
-              TImages.reels,
-              "Reels",
-              controller.selectedIndex.value == 1,
-              darkMode,
-            ),
-            _buildNavBarItem(
-              TImages.create,
-              "Create",
-              controller.selectedIndex.value == 2,
-              darkMode,
-            ),
-            _buildNavBarItem(
-              TImages.following,
-              "Posts",
-              controller.selectedIndex.value == 3,
-              darkMode,
-            ),
-            _buildNavBarItem(
-              TImages.profile,
-              "Profile",
-              controller.selectedIndex.value == 4,
-              darkMode,
-            ),
-          ],
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.06),
+                offset: const Offset(0, -4),
+                blurRadius: 12,
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _buildCustomNavItem(
+                icon: Icons.home_rounded,
+                label: "Home",
+                isSelected: controller.selectedIndex.value == 0,
+                darkMode: darkMode,
+                onTap: () => controller.updateIndex(0),
+              ),
+              _buildCustomNavItem(
+                icon: Icons.play_circle_outline_rounded,
+                label: "Reels",
+                isSelected: controller.selectedIndex.value == 1,
+                darkMode: darkMode,
+                onTap: () => controller.updateIndex(1),
+              ),
+              GestureDetector(
+                onTap: () => controller.updateIndex(2),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: controller.selectedIndex.value == 2
+                        ? (darkMode ? Colors.white : const Color(0xFF0F172A))
+                        : const Color(0xFF475569),
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.15),
+                        offset: const Offset(0, 4),
+                        blurRadius: 8,
+                      )
+                    ],
+                  ),
+                  child: Center(
+                    child: Icon(
+                      Icons.add_rounded, 
+                      color: controller.selectedIndex.value == 2 && darkMode
+                          ? Colors.black
+                          : Colors.white, 
+                      size: 22,
+                    ),
+                  ),
+                ),
+              ),
+              _buildCustomNavItem(
+                icon: Icons.grid_on_rounded,
+                label: "Posts",
+                isSelected: controller.selectedIndex.value == 3,
+                darkMode: darkMode,
+                onTap: () => controller.updateIndex(3),
+              ),
+              _buildCustomNavItem(
+                icon: Icons.account_circle_rounded,
+                label: "Profile",
+                isSelected: controller.selectedIndex.value == 4,
+                darkMode: darkMode,
+                onTap: () => controller.updateIndex(4),
+              ),
+            ],
+          ),
         ),
       ),
       body: Obx(() => controller.screens[controller.selectedIndex.value]),
     );
   }
 
-  BottomNavigationBarItem _buildNavBarItem(
-      String imagePath,
-      String label,
-      bool isSelected,
-      bool darkMode,
-      ) {
-    return BottomNavigationBarItem(
-      icon: ImageIcon(
-        AssetImage(imagePath),
-        size: 24,
-        color: isSelected
-            ? (darkMode ? SColors.white : SColors.primary)
-            : (darkMode ? SColors.grey : SColors.black),
+  Widget _buildCustomNavItem({
+    required IconData icon,
+    required String label,
+    required bool isSelected,
+    required bool darkMode,
+    required VoidCallback onTap,
+  }) {
+    final color = isSelected
+        ? (darkMode ? Colors.white : const Color(0xFF0F172A))
+        : (darkMode ? SColors.grey : const Color(0xFF64748B));
+    
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox(
+        width: 60,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              size: 22,
+              color: color,
+            ),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 10,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                color: color,
+                height: 1.5,
+              ),
+            ),
+          ],
+        ),
       ),
-      label: label,
     );
   }
 }
@@ -89,7 +147,6 @@ class NavigationMenu extends StatelessWidget {
 class NavigationController extends GetxController {
   final Rx<int> selectedIndex = 0.obs;
 
-  // List of screens to navigate between
   final screens = [
     const HomeScreen(),
     const ReelsScreen(),
@@ -98,7 +155,6 @@ class NavigationController extends GetxController {
     ProfileScreen(),
   ];
 
-  // Method to update selected index
   void updateIndex(int index) {
     selectedIndex.value = index;
   }

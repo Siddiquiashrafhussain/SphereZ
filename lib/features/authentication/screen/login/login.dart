@@ -18,28 +18,38 @@ class LoginScreen extends StatelessWidget {
     final dark = THelperFunctions.isDarkMode(context);
 
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: TSpacingStyle.paddingWithAppBarHeight,
-          child: Column(
-            children: [
-              /// Logo, Title & Sub-Title
-              TLoginHeader(dark: dark),
-
-              ///Form
-              const TLoginForm(),
-              const SizedBox(height : TSizes.spaceBtwSections),
-
-              /// Divider
-              TFormDivider(dividerText: TTexts.orSignInWith.capitalize!),
-              const SizedBox(height : TSizes.spaceBtwSections),
-
-              /// Footer
-              const TSocialButton(),
-            ],
-
+      body: Container(
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: dark
+                ? [const Color(0xFF0F172A), const Color(0xFF000000)] // Dark sleek gradient
+                : [const Color(0xFFF8FAFC), const Color(0xFFFFFFFF)], // Soft light premium gradient
           ),
+        ),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: TSpacingStyle.paddingWithAppBarHeight,
+            child: Column(
+              children: [
+                /// Logo, Title & Sub-Title
+                TLoginHeader(dark: dark),
 
+                ///Form
+                const TLoginForm(),
+                const SizedBox(height : TSizes.spaceBtwSections),
+
+                /// Divider
+                TFormDivider(dividerText: TTexts.orSignInWith.capitalize!),
+                const SizedBox(height : TSizes.spaceBtwSections),
+
+                /// Footer
+                const TSocialButton(),
+              ],
+            ),
+          ),
         ),
       ),
     );

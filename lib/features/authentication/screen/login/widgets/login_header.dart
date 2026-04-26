@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:sphere/util/constants/image_strings.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class TLoginHeader extends StatelessWidget {
   final bool dark;
@@ -8,27 +10,39 @@ class TLoginHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text('Sphere',
-          style: TextStyle(
-            fontSize: 64,
-            fontFamily: 'Cursive', // Ensure to add this font in pubspec.yaml
-            color: dark ? Colors.white : Colors.black,
-          ),
-        ),
-        const SizedBox(height: 24),
-
-        const CircleAvatar(
-          radius: 45,
-          backgroundImage: AssetImage('assets/logos/eL752LhtQFWMDUH1MZWy0g.jpeg'), // Replace with your logo asset
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 80,
+              height: 80,
+              decoration: const BoxDecoration(shape: BoxShape.circle),
+              clipBehavior: Clip.hardEdge,
+              child: Image.asset(
+                dark ? TImages.darkAppLogo : TImages.lightAppLogo,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text('Sphere',
+              style: GoogleFonts.luxuriousScript(
+                fontSize: 64,
+                color: dark ? Colors.white : Colors.black,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 40),
-        const Align(
+        Align(
           alignment: Alignment.centerLeft,
           child: Text(
             'English(us)',
-            style: TextStyle(color: Colors.grey),
+            style: GoogleFonts.inter(
+              color: const Color(0xFF929191),
+              fontSize: 16,
+              fontWeight: FontWeight.w300,
+            ),
           ),
-
         ),
       ],
     );
