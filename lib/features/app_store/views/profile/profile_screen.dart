@@ -104,7 +104,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               _buildImageGrid(),
               _buildVideoList(),
-              _buildImageGrid(), // Placeholder for reels
+              _buildReelsGrid(),
             ],
           ),
         ),
@@ -446,6 +446,89 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+
+  Widget _buildReelsGrid() {
+    final List<Map<String, String>> reels = [
+      {'image': 'https://picsum.photos/seed/reel1/400/700', 'views': '42.1k'},
+      {'image': 'https://picsum.photos/seed/reel2/400/700', 'views': '18.5k'},
+      {'image': 'https://picsum.photos/seed/reel3/400/700', 'views': '9.2k'},
+      {'image': 'https://picsum.photos/seed/reel4/400/700', 'views': '115k'},
+      {'image': 'https://picsum.photos/seed/reel5/400/700', 'views': '3.4k'},
+      {'image': 'https://picsum.photos/seed/reel6/400/700', 'views': '22.8k'},
+      {'image': 'https://picsum.photos/seed/reel7/400/700', 'views': '1.2M'},
+      {'image': 'https://picsum.photos/seed/reel8/400/700', 'views': '854k'},
+      {'image': 'https://picsum.photos/seed/reel9/400/700', 'views': '12k'},
+    ];
+
+    return GridView.builder(
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(), // Since it's inside NestedScrollView
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 2,
+        mainAxisSpacing: 2,
+        childAspectRatio: 0.5625, // 9:16 aspect ratio
+      ),
+      itemCount: reels.length,
+      itemBuilder: (context, index) {
+        final reel = reels[index];
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Container(
+              color: const Color(0xFFE2E8F0),
+              child: Image.network(
+                reel['image']!,
+                fit: BoxFit.cover,
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 48,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                      Colors.black.withOpacity(0.6),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 8,
+              bottom: 8,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.play_arrow,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    reel['views']!,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         );
       },
     );

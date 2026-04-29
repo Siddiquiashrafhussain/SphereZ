@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/videos/watch_screen.dart';
 import 'package:sphere/features/app_store/views/live/live_home_screen.dart';
+import 'package:sphere/features/app_store/views/music/music_discovery_screen.dart';
+import 'package:sphere/features/app_store/views/streaming/streaming_home_screen.dart';
 
 class DrawerScreen extends StatefulWidget {
   final bool collapsed;
@@ -30,6 +32,10 @@ class _DrawerScreenState extends State<DrawerScreen> {
           Get.to(() => const WatchScreen());
         } else if (label == 'Live') {
           Get.to(() => const LiveHomeScreen());
+        } else if (label == 'Music') {
+          Get.to(() => const MusicDiscoveryScreen());
+        } else if (label == 'Streaming') {
+          Get.to(() => const StreamingHomeScreen());
         }
         // Add other navigation logic here based on 'label'
       }
