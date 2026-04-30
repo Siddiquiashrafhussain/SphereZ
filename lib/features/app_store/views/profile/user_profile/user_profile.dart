@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
 import 'package:sphere/util/helpers/helper_functions.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class UserProfileScreen extends StatefulWidget {
   const UserProfileScreen({super.key});
@@ -12,15 +14,15 @@ class UserProfileScreen extends StatefulWidget {
 
 class _UserProfileScreenState extends State<UserProfileScreen> {
   final List<String> gridImages = [
-    'https://placehold.co/400x400/png?text=Nature',
-    'https://placehold.co/400x400/png?text=Lake',
-    'https://placehold.co/400x400/png?text=Forest',
-    'https://placehold.co/400x400/png?text=Mountain',
-    'https://placehold.co/400x400/png?text=Sunset',
-    'https://placehold.co/400x400/png?text=Leaves',
-    'https://placehold.co/400x400/png?text=Bridge',
-    'https://placehold.co/400x400/png?text=Canyon',
-    'https://placehold.co/400x400/png?text=Park',
+    'https://picsum.photos/seed/nature1/400/400',
+    'https://picsum.photos/seed/lake1/400/400',
+    'https://picsum.photos/seed/forest1/400/400',
+    'https://picsum.photos/seed/mountain1/400/400',
+    'https://picsum.photos/seed/sunset1/400/400',
+    'https://picsum.photos/seed/leaves1/400/400',
+    'https://picsum.photos/seed/bridge1/400/400',
+    'https://picsum.photos/seed/canyon1/400/400',
+    'https://picsum.photos/seed/park1/400/400',
   ];
 
   @override
@@ -47,7 +49,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
         ],
       ),
       body: DefaultTabController(
-        length: 3,
+        length: 4,
         child: NestedScrollView(
           headerSliverBuilder: (_, __) => [
             SliverToBoxAdapter(
@@ -57,6 +59,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               pinned: true,
               delegate: QSliverAppBarDelegate(
                 TabBar(
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
                   indicatorColor: isDark ? Colors.white : Colors.black,
                   indicatorWeight: 2,
                   labelColor: isDark ? Colors.white : Colors.black,
@@ -79,6 +83,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           Icon(Icons.grid_view, size: 18),
                           SizedBox(width: 8),
                           Text('Home'),
+                        ],
+                      ),
+                    ),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.photo_library_outlined, size: 18),
+                          SizedBox(width: 4),
+                          Text('Posts'),
                         ],
                       ),
                     ),
@@ -110,6 +124,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           body: TabBarView(
             children: [
               _buildImageGrid(),
+              _buildPostsList(),
               _buildVideoList(), // Placeholder for videos
               _buildReelsGrid(),
             ],
@@ -135,7 +150,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               width: double.infinity,
               color: const Color(0xFFE2E8F0),
               child: Image.network(
-                'https://placehold.co/800x400/png?text=Cover',
+                'https://picsum.photos/seed/user_cover/800/400',
                 fit: BoxFit.cover,
               ),
             ),
@@ -156,7 +171,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
                   child: Image.network(
-                    'https://placehold.co/200x200/png?text=Avatar',
+                    'https://i.pravatar.cc/150?img=11',
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -166,28 +181,32 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             Positioned(
               right: 16,
               bottom: -20,
-              child: Container(
+              child: FollowButton(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                decoration: BoxDecoration(
-                  color: isDark ? Colors.white : Colors.black,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 2,
-                      offset: const Offset(0, 1),
-                    )
-                  ],
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Center(
-                  child: Text(
-                    'Follow',
-                    style: TextStyle(
-                      color: isDark ? Colors.black : Colors.white,
-                      fontSize: 14,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      height: 1.4,
+                borderRadius: 16.0,
+                customFollowWidget: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isDark ? Colors.white : Colors.black,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 2,
+                        offset: const Offset(0, 1),
+                      )
+                    ],
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Center(
+                    child: Text(
+                      'Follow',
+                      style: TextStyle(
+                        color: isDark ? Colors.black : Colors.white,
+                        fontSize: 14,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w700,
+                        height: 1.4,
+                      ),
                     ),
                   ),
                 ),
@@ -568,6 +587,74 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               ),
             ),
           ],
+        );
+      },
+    );
+  }
+
+  Widget _buildPostsList() {
+    final List<Map<String, dynamic>> posts = [
+      {
+        'id': 1,
+        'profilePic': 'https://i.pravatar.cc/150?img=11',
+        'name': 'Alex Rivera',
+        'username': '@alex_explorer',
+        'content':
+            'Just visited the most amazing hidden lake today! The reflections were unreal. 🌊✨',
+        'views': '12K',
+        'likes': '2.4K',
+        'shares': '150',
+        'comments': '320',
+        'media': 'https://picsum.photos/seed/hidden_lake/600/400',
+        'time': '2h',
+      },
+      {
+        'id': 2,
+        'profilePic': 'https://i.pravatar.cc/150?img=11',
+        'name': 'Alex Rivera',
+        'username': '@alex_explorer',
+        'content':
+            'Editing some new vlog footage. Can\'t wait to share this journey with you all! 🎥💻',
+        'views': '8.5K',
+        'likes': '1.2K',
+        'shares': '45',
+        'comments': '128',
+        'media': '',
+        'time': '5h',
+      },
+      {
+        'id': 3,
+        'profilePic': 'https://i.pravatar.cc/150?img=11',
+        'name': 'Alex Rivera',
+        'username': '@alex_explorer',
+        'content':
+            'Sunrise coffee hits different when you\'re in the mountains. ☕⛰️',
+        'views': '25K',
+        'likes': '4.8K',
+        'shares': '320',
+        'comments': '540',
+        'media': 'https://picsum.photos/seed/mountain_coffee/600/600',
+        'time': '1d',
+      },
+    ];
+
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: posts.length,
+      itemBuilder: (_, i) {
+        final post = posts[i];
+        return PostComponent(
+          profilePic: post['profilePic'],
+          name: post['name'],
+          username: post['username'],
+          time: post['time'],
+          content: post['content'],
+          mediaUrl: post['media'] == '' ? null : post['media'],
+          views: post['views'],
+          likes: post['likes'],
+          comments: post['comments'],
+          shares: post['shares'],
+          showFollowButton: false,
         );
       },
     );

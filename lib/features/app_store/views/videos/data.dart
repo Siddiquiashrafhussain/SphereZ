@@ -12,7 +12,7 @@ class User {
 
 const User currentUser = User(
   username: 'Marcus Ng',
-  profileImageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Avatars&backgroundColor=f5f5dc',
+  profileImageUrl: 'https://i.pravatar.cc/150?img=11',
 );
 
 class Video {
@@ -44,7 +44,7 @@ class Video {
 final List<Video> videos = [
   Video(
     id: '1',
-    author: const User(username: 'TechDaily', profileImageUrl: 'https://placehold.co/36x36/png'),
+    author: const User(username: 'TechDaily', profileImageUrl: 'https://i.pravatar.cc/150?img=12'),
     title: 'The ultimate 2024 minimalist\nworkstation setup guide',
     thumbnailUrl: 'https://picsum.photos/400/220?random=1',
     duration: '12:45',
@@ -53,7 +53,7 @@ final List<Video> videos = [
   ),
   Video(
     id: '2',
-    author: const User(username: 'Code With Me', profileImageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Avatars&backgroundColor=ffdfbf', isVerified: true),
+    author: const User(username: 'Code With Me', profileImageUrl: 'https://i.pravatar.cc/150?img=13', isVerified: true),
     title: 'Live Coding: Building a Twitter...',
     thumbnailUrl: 'https://picsum.photos/id/11/400/220',
     duration: '',
@@ -65,7 +65,7 @@ final List<Video> videos = [
   ),
   Video(
     id: '3',
-    author: const User(username: 'M_Travels', profileImageUrl: 'https://placehold.co/36x36/png'),
+    author: const User(username: 'M_Travels', profileImageUrl: 'https://i.pravatar.cc/150?img=14'),
     title: 'Hidden Gems: Traveling across\nSwitzerland on a budget',
     thumbnailUrl: 'https://picsum.photos/400/220?random=1',
     duration: '08:22',
@@ -74,7 +74,7 @@ final List<Video> videos = [
   ),
   Video(
     id: '4',
-    author: const User(username: 'Alex_Cooks', profileImageUrl: 'https://placehold.co/36x36/png'),
+    author: const User(username: 'Alex_Cooks', profileImageUrl: 'https://i.pravatar.cc/150?img=15'),
     title: 'Sourdough Mastery: The only\nrecipe you\'ll ever need',
     thumbnailUrl: 'https://picsum.photos/400/220?random=1',
     duration: '15:10',

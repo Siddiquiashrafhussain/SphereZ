@@ -89,7 +89,7 @@ class ReelsComponent extends StatelessWidget {
         color: const Color(0xFFE9EFF0),
         borderRadius: BorderRadius.circular(24),
         image: DecorationImage(
-          image: NetworkImage('https://api.dicebear.com/7.x/photos/png?seed=$seed'), // Placeholder image
+          image: NetworkImage('https://picsum.photos/seed/$seed/400/700'), // Placeholder image
           fit: BoxFit.cover,
         ),
       ),

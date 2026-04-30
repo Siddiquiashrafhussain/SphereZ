@@ -179,10 +179,10 @@ class VideoComponent extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: Center(
-                      child: Container(
-                        width: 4,
-                        height: 16,
+                      child: Icon(
+                        Icons.more_vert,
                         color: moreIconColor,
+                        size: 20,
                       ),
                     ),
                   ),

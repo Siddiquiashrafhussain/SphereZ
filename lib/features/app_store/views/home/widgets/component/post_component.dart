@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class PostComponent extends StatelessWidget {
   final String profilePic;
@@ -13,6 +14,7 @@ class PostComponent extends StatelessWidget {
   final String likes;
   final String comments;
   final String shares;
+  final bool showFollowButton;
 
   const PostComponent({
     super.key,
@@ -26,6 +28,7 @@ class PostComponent extends StatelessWidget {
     this.likes = '1.2K',
     this.comments = '85',
     this.shares = '42',
+    this.showFollowButton = true,
   });
 
   @override
@@ -103,27 +106,28 @@ class PostComponent extends StatelessWidget {
                   ],
                 ),
               ),
-              InkWell(
-                onTap: () {},
-                borderRadius: BorderRadius.circular(9999),
-                child: Container(
+              if (showFollowButton)
+                FollowButton(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: buttonBgColor,
-                    borderRadius: BorderRadius.circular(9999),
-                  ),
-                  child: Text(
-                    'Follow',
-                    style: TextStyle(
-                      color: buttonTextColor,
-                      fontSize: 12,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w600,
-                      height: 16 / 12,
+                  borderRadius: 9999.0,
+                  customFollowWidget: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: buttonBgColor,
+                      borderRadius: BorderRadius.circular(9999),
+                    ),
+                    child: Text(
+                      'Follow',
+                      style: TextStyle(
+                        color: buttonTextColor,
+                        fontSize: 12,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600,
+                        height: 16 / 12,
+                      ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
           const SizedBox(height: 12),

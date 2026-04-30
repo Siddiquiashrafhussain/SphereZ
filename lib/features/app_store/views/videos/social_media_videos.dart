@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class SocialMediaPost extends StatelessWidget {
   const SocialMediaPost({super.key});
@@ -54,12 +55,29 @@ class SocialMediaPost extends StatelessWidget {
                             ],
                           ),
                           SizedBox(height: 2),
-                          Text(
-                            "Follow",
-                            style: TextStyle(
-                              color: Colors.green,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
+                          FollowButton(
+                            padding: EdgeInsets.zero,
+                            customFollowWidget: Text(
+                              "Follow",
+                              style: TextStyle(
+                                color: Colors.green,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            customFollowingWidget: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  "Following",
+                                  style: TextStyle(
+                                    color: Colors.green,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.green),
+                              ],
                             ),
                           ),
                         ],

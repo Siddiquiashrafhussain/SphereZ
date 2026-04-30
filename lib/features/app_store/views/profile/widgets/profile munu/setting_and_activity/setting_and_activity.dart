@@ -133,7 +133,7 @@ class SettingsAndActivityScreen extends StatelessWidget {
                                     color: const Color(0xFF0F6DF0).withOpacity(0.10),
                                     shape: BoxShape.circle,
                                     image: const DecorationImage(
-                                      image: NetworkImage('https://placehold.co/48x48/png?text=A'),
+                                      image: NetworkImage('https://i.pravatar.cc/150?img=12'),
                                       fit: BoxFit.cover,
                                     ),
                                   ),

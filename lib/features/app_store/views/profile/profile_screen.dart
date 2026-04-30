@@ -3,6 +3,7 @@ import 'package:sphere/features/app_store/views/home/widgets/drawer/drawer.dart'
 import 'package:sphere/features/app_store/views/home/widgets/component/header_component.dart';
 import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
 import 'package:sphere/util/helpers/helper_functions.dart';
+import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
 
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/widgets/profile munu/setting_and_activity/setting_and_activity.dart';
@@ -16,15 +17,15 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final List<String> gridImages = [
-    'https://placehold.co/400x400/png?text=Nature',
-    'https://placehold.co/400x400/png?text=Lake',
-    'https://placehold.co/400x400/png?text=Forest',
-    'https://placehold.co/400x400/png?text=Mountain',
-    'https://placehold.co/400x400/png?text=Sunset',
-    'https://placehold.co/400x400/png?text=Leaves',
-    'https://placehold.co/400x400/png?text=Bridge',
-    'https://placehold.co/400x400/png?text=Canyon',
-    'https://placehold.co/400x400/png?text=Park',
+    'https://picsum.photos/seed/my_nature1/400/400',
+    'https://picsum.photos/seed/my_lake1/400/400',
+    'https://picsum.photos/seed/my_forest1/400/400',
+    'https://picsum.photos/seed/my_mountain1/400/400',
+    'https://picsum.photos/seed/my_sunset1/400/400',
+    'https://picsum.photos/seed/my_leaves1/400/400',
+    'https://picsum.photos/seed/my_bridge1/400/400',
+    'https://picsum.photos/seed/my_canyon1/400/400',
+    'https://picsum.photos/seed/my_park1/400/400',
   ];
 
   @override
@@ -40,7 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         },
       ),
       body: DefaultTabController(
-        length: 3,
+        length: 4,
         child: NestedScrollView(
           headerSliverBuilder: (_, __) => [
             SliverToBoxAdapter(
@@ -50,6 +51,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               pinned: true,
               delegate: QSliverAppBarDelegate(
                 TabBar(
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
                   indicatorColor: isDark ? Colors.white : Colors.black,
                   indicatorWeight: 2,
                   labelColor: isDark ? Colors.white : Colors.black,
@@ -72,6 +75,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Icon(Icons.grid_view, size: 18),
                           SizedBox(width: 8),
                           Text('Home'),
+                        ],
+                      ),
+                    ),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.photo_library_outlined, size: 18),
+                          SizedBox(width: 4),
+                          Text('Posts'),
                         ],
                       ),
                     ),
@@ -103,6 +116,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           body: TabBarView(
             children: [
               _buildImageGrid(),
+              _buildPostsList(),
               _buildVideoList(),
               _buildReelsGrid(),
             ],
@@ -128,7 +142,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               width: double.infinity,
               color: const Color(0xFFE2E8F0),
               child: Image.network(
-                'https://placehold.co/800x400/png?text=Cover',
+                'https://picsum.photos/seed/my_cover/800/400',
                 fit: BoxFit.cover,
               ),
             ),
@@ -149,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
                   child: Image.network(
-                    'https://placehold.co/200x200/png?text=Avatar',
+                    'https://i.pravatar.cc/150?img=12',
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -529,6 +543,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ],
+        );
+      },
+    );
+  }
+
+  Widget _buildPostsList() {
+    final List<Map<String, dynamic>> posts = [
+      {
+        'id': 1,
+        'profilePic': 'https://i.pravatar.cc/150?img=12',
+        'name': 'Alex Rivera',
+        'username': '@alex_explorer',
+        'content':
+            'Just visited the most amazing hidden lake today! The reflections were unreal. 🌊✨',
+        'views': '12K',
+        'likes': '2.4K',
+        'shares': '150',
+        'comments': '320',
+        'media': 'https://picsum.photos/seed/my_hidden_lake/600/400',
+        'time': '2h',
+      },
+      {
+        'id': 2,
+        'profilePic': 'https://i.pravatar.cc/150?img=12',
+        'name': 'Alex Rivera',
+        'username': '@alex_explorer',
+        'content':
+            'Editing some new vlog footage. Can\'t wait to share this journey with you all! 🎥💻',
+        'views': '8.5K',
+        'likes': '1.2K',
+        'shares': '45',
+        'comments': '128',
+        'media': '',
+        'time': '5h',
+      },
+      {
+        'id': 3,
+        'profilePic': 'https://i.pravatar.cc/150?img=12',
+        'name': 'Alex Rivera',
+        'username': '@alex_explorer',
+        'content':
+            'Sunrise coffee hits different when you\'re in the mountains. ☕⛰️',
+        'views': '25K',
+        'likes': '4.8K',
+        'shares': '320',
+        'comments': '540',
+        'media': 'https://picsum.photos/seed/my_mountain_coffee/600/600',
+        'time': '1d',
+      },
+    ];
+
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: posts.length,
+      itemBuilder: (_, i) {
+        final post = posts[i];
+        return PostComponent(
+          profilePic: post['profilePic'],
+          name: post['name'],
+          username: post['username'],
+          time: post['time'],
+          content: post['content'],
+          mediaUrl: post['media'] == '' ? null : post['media'],
+          views: post['views'],
+          likes: post['likes'],
+          comments: post['comments'],
+          shares: post['shares'],
+          showFollowButton: false,
         );
       },
     );

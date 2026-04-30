@@ -1,9 +1,57 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
+import 'package:sphere/features/app_store/views/story/story_view_screen.dart';
 
 class StoryScreen extends StatelessWidget {
   const StoryScreen({super.key});
+
+  static const List<StoryUser> _mockUsers = [
+    StoryUser(
+      username: 'You',
+      avatarUrl: 'https://i.pravatar.cc/150?img=12',
+      stories: [
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=1', duration: const Duration(seconds: 5), timeAgo: '1h'),
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=2', duration: const Duration(seconds: 3), timeAgo: '2h'),
+      ],
+    ),
+    StoryUser(
+      username: 'Alex_Cooks',
+      avatarUrl: 'https://i.pravatar.cc/150?img=14',
+      stories: [
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=3', duration: const Duration(seconds: 4), timeAgo: '3h'),
+      ],
+    ),
+    StoryUser(
+      username: 'TechDaily',
+      avatarUrl: 'https://i.pravatar.cc/150?img=15',
+      stories: [
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=4', duration: const Duration(seconds: 5), timeAgo: '4h'),
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=5', duration: const Duration(seconds: 5), timeAgo: '4h'),
+      ],
+    ),
+    StoryUser(
+      username: 'YogaFlow',
+      avatarUrl: 'https://i.pravatar.cc/150?img=16',
+      stories: [
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=6', duration: const Duration(seconds: 6), timeAgo: '5h'),
+      ],
+    ),
+    StoryUser(
+      username: 'Sarah_J',
+      avatarUrl: 'https://i.pravatar.cc/150?img=17',
+      stories: [
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=7', duration: const Duration(seconds: 5), timeAgo: '6h'),
+      ],
+    ),
+    StoryUser(
+      username: 'M_Travels',
+      avatarUrl: 'https://i.pravatar.cc/150?img=18',
+      stories: [
+        StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=8', duration: const Duration(seconds: 4), timeAgo: '8h'),
+      ],
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -14,46 +62,22 @@ class StoryScreen extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
-          _storyItem(
-            name: 'You',
-            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=You&backgroundColor=f5f5dc',
-            isYou: true,
-            isDark: isDark,
-          ),
-          _storyItem(
-            name: 'Alex_Cooks',
-            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Alex_Cooks&backgroundColor=ffdfbf',
-            isGradient: true,
-            isDark: isDark,
-          ),
-          _storyItem(
-            name: 'TechDaily',
-            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=TechDaily&backgroundColor=ffdfbf',
-            isGradient: true,
-            isDark: isDark,
-          ),
-          _storyItem(
-            name: 'YogaFlow',
-            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=YogaFlow&backgroundColor=f5f5dc',
-            isGradient: true,
-            isDark: isDark,
-          ),
-          _storyItem(
-            name: 'Sarah_J',
-            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Sarah_J&backgroundColor=f5f5dc',
-            isDark: isDark,
-          ),
-          _storyItem(
-            name: 'M_Travels',
-            imageUrl: 'https://api.dicebear.com/7.x/micah/png?seed=M_Travels&backgroundColor=f5f5dc',
-            isDark: isDark,
-          ),
+          for (int i = 0; i < _mockUsers.length; i++)
+            _storyItem(
+              userIndex: i,
+              name: _mockUsers[i].username,
+              imageUrl: _mockUsers[i].avatarUrl,
+              isYou: i == 0,
+              isGradient: i > 0 && i < 4, // Just a visual example
+              isDark: isDark,
+            ),
         ],
       ),
     );
   }
 
   Widget _storyItem({
+    required int userIndex,
     required String name,
     required String imageUrl,
     bool isYou = false,
@@ -63,7 +87,10 @@ class StoryScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 16),
       child: GestureDetector(
-        onTap: () => Get.to(() => const UserProfileScreen()),
+        onTap: () => Get.to(() => StoryViewScreen(
+              users: _mockUsers,
+              initialUserIndex: userIndex,
+            ), transition: Transition.fadeIn),
         child: Column(
           children: [
           Stack(

@@ -111,7 +111,7 @@ class WatchScreen extends StatelessWidget {
         const WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
           duration: '15:49',
-          profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=TechInsights',
+          profileUrl: 'https://i.pravatar.cc/150?img=11',
           creatorName: 'Tech Insights',
           isVerified: true,
           title: 'How to build a Modern Website\nWith Next.js & Tailwind',
@@ -121,7 +121,7 @@ class WatchScreen extends StatelessWidget {
         const WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
           duration: '10:20',
-          profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=FutureTech',
+          profileUrl: 'https://i.pravatar.cc/150?img=12',
           creatorName: 'Future Tech',
           isVerified: false,
           title: 'Top 10 Gadgets of 2024: The\nUltimate Guide',
@@ -131,7 +131,7 @@ class WatchScreen extends StatelessWidget {
         const WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b',
           duration: '05:15',
-          profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=Wanderlust',
+          profileUrl: 'https://i.pravatar.cc/150?img=13',
           creatorName: 'Wanderlust Vlogs',
           isVerified: true,
           title: 'Hidden Gems: Travel the Swiss\nAlps on a Budget',

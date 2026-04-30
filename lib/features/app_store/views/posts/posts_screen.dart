@@ -6,6 +6,7 @@ import 'package:sphere/common/widgets/sliver_app_bar_delegate.dart';
 import 'package:sphere/util/constants/colors.dart';
 import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class PostsScreen extends StatefulWidget {
   const PostsScreen({super.key});
@@ -18,7 +19,7 @@ class _PostsScreenState extends State<PostsScreen> {
   final List<Map<String, dynamic>> posts = [
     {
       'id': 1,
-      'profilePic': 'https://placehold.co/150x150/png?text=TI',
+      'profilePic': 'https://i.pravatar.cc/150?img=3',
       'name': 'Tech Insights',
       'username': '@techinsights12',
       'content':
@@ -27,12 +28,12 @@ class _PostsScreenState extends State<PostsScreen> {
       'likes': '50K',
       'shares': '5K',
       'comments': '85K',
-      'media': 'https://placehold.co/600x337/png?text=AI+News',
+      'media': 'https://picsum.photos/seed/ai_news/600/337',
       'time': '50m',
     },
     {
       'id': 2,
-      'profilePic': 'https://placehold.co/150x150/png?text=DD',
+      'profilePic': 'https://i.pravatar.cc/150?img=5',
       'name': 'Design Daily',
       'username': '@ui_ux_daily',
       'content':
@@ -41,12 +42,12 @@ class _PostsScreenState extends State<PostsScreen> {
       'likes': '2.1K',
       'shares': '142',
       'comments': '320',
-      'media': 'https://placehold.co/600x600/png?text=UI+Design',
+      'media': 'https://picsum.photos/seed/ui_design/600/600',
       'time': '2h',
     },
     {
       'id': 3,
-      'profilePic': 'https://placehold.co/150x150/png?text=CWC',
+      'profilePic': 'https://i.pravatar.cc/150?img=8',
       'name': 'Code With Chris',
       'username': '@cwchris',
       'content':
@@ -163,15 +164,18 @@ class _PostsScreenState extends State<PostsScreen> {
         ),
 
         /// Follow Button (Outlined)
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.black),
-          ),
-          child: const Text(
-            'Follow',
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        FollowButton(
+          borderRadius: 20.0,
+          customFollowWidget: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.black),
+            ),
+            child: const Text(
+              'Follow',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            ),
           ),
         ),
         const SizedBox(width: 8),

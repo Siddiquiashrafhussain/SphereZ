@@ -232,12 +232,12 @@ class LiveVideoComponent extends StatelessWidget {
                 // More Icon (Vertical Line)
                 InkWell(
                   onTap: () {},
-                  child: Container(
+                  child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
-                    child: Container(
-                      width: 4,
-                      height: 16,
+                    child: Icon(
+                      Icons.more_vert,
                       color: moreIconColor,
+                      size: 20,
                     ),
                   ),
                 ),

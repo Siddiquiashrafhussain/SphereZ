@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:sphere/util/helpers/helper_functions.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class ReelsScreen extends StatefulWidget {
   const ReelsScreen({super.key});
@@ -13,48 +15,46 @@ class ReelsScreen extends StatefulWidget {
 class _ReelsScreenState extends State<ReelsScreen> {
   final List<ReelData> reels = [
     ReelData(
-      videoPath:
-          'assets/videos/AQMh3K6HOyLL4QfmHLxrJ4rSXLg2896NLKu0UEZk7EMvmeejlUa_DhJIyV4gyeocNG0zjJIvALAABEpBdfF1iHyd9wCtdsuR8ofm3Xs.mp4',
-      username: '@creators_handle',
-      userAvatar: 'https://i.pravatar.cc/150?img=1',
+      videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4',
+      username: '@nature_lover',
+      userAvatar: 'https://i.pravatar.cc/150?img=12',
       caption: 'Capturing the magic of the golden hour in\nthe mountains. This is one of my favorite…',
       likes: 1200000,
       comments: 45000,
       isFollowing: false,
     ),
     ReelData(
-      videoPath:
-          'assets/videos/SaveVid.Net_AQPH4vh-Hvi2DUL-7NBXF4Dg_2UmaF9QUF_CeZK6uEJpod6NwS-dFQjN2xr4mqMqUYWgZb0BYS1IqSHgX7XcgU9Q7vpEG-NxwDnnbNY.mp4',
-      username: '@dancer_pro',
-      userAvatar: 'https://i.pravatar.cc/150?img=2',
-      caption: 'Check out my dance moves! 💃',
+      videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-mother-with-her-little-daughter-eating-a-marshmallow-in-nature-39764-large.mp4',
+      username: '@family_time',
+      userAvatar: 'https://i.pravatar.cc/150?img=22',
+      caption: 'Sweet moments in nature! 🏕️🍡',
       likes: 3456,
       comments: 512,
       isFollowing: true,
     ),
     ReelData(
-      videoPath: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-      username: '@google_demos',
-      userAvatar: 'https://i.pravatar.cc/150?img=1',
-      caption: 'Google Sample Video: For Bigger Blazes 🔥',
+      videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-taking-photos-from-different-angles-of-a-model-34421-large.mp4',
+      username: '@photo_pro',
+      userAvatar: 'https://i.pravatar.cc/150?img=32',
+      caption: 'Behind the scenes of today\'s photoshoot 📸',
       likes: 98765,
       comments: 1234,
       isFollowing: false,
     ),
     ReelData(
-      videoPath: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-      username: '@tech_reviews',
-      userAvatar: 'https://i.pravatar.cc/150?img=2',
-      caption: 'Taking a joyride with the latest tech! 🚗💨',
+      videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-1232-large.mp4',
+      username: '@city_vibes',
+      userAvatar: 'https://i.pravatar.cc/150?img=42',
+      caption: 'Neon lights and city nights 🌃✨',
       likes: 45678,
       comments: 890,
       isFollowing: true,
     ),
     ReelData(
-      videoPath: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-      username: '@animation_studio',
-      userAvatar: 'https://i.pravatar.cc/150?img=1',
-      caption: 'A classic animation sample: Elephants Dream 🐘',
+      videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-winter-fashion-cold-season-1615-large.mp4',
+      username: '@fashion_daily',
+      userAvatar: 'https://i.pravatar.cc/150?img=52',
+      caption: 'Winter fashion essentials ❄️🧣',
       likes: 234567,
       comments: 5678,
       isFollowing: false,
@@ -80,39 +80,37 @@ class _ReelsScreenState extends State<ReelsScreen> {
     setState(() {
       reels.addAll([
         ReelData(
-          videoPath:
-              'assets/videos/AQMh3K6HOyLL4QfmHLxrJ4rSXLg2896NLKu0UEZk7EMvmeejlUa_DhJIyV4gyeocNG0zjJIvALAABEpBdfF1iHyd9wCtdsuR8ofm3Xs.mp4',
-          username: '@creators_handle',
-          userAvatar: 'https://i.pravatar.cc/150?img=1',
+          videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4',
+          username: '@nature_lover',
+          userAvatar: 'https://i.pravatar.cc/150?img=12',
           caption: 'Capturing the magic of the golden hour in\nthe mountains. This is one of my favorite…',
           likes: 1200000,
           comments: 45000,
           isFollowing: false,
         ),
         ReelData(
-          videoPath:
-              'assets/videos/SaveVid.Net_AQPH4vh-Hvi2DUL-7NBXF4Dg_2UmaF9QUF_CeZK6uEJpod6NwS-dFQjN2xr4mqMqUYWgZb0BYS1IqSHgX7XcgU9Q7vpEG-NxwDnnbNY.mp4',
-          username: '@dancer_pro',
-          userAvatar: 'https://i.pravatar.cc/150?img=2',
-          caption: 'Check out my dance moves! 💃',
+          videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-mother-with-her-little-daughter-eating-a-marshmallow-in-nature-39764-large.mp4',
+          username: '@family_time',
+          userAvatar: 'https://i.pravatar.cc/150?img=22',
+          caption: 'Sweet moments in nature! 🏕️🍡',
           likes: 3456,
           comments: 512,
           isFollowing: true,
         ),
         ReelData(
-          videoPath: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-          username: '@google_demos',
-          userAvatar: 'https://i.pravatar.cc/150?img=1',
-          caption: 'Google Sample Video: For Bigger Blazes 🔥',
+          videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-taking-photos-from-different-angles-of-a-model-34421-large.mp4',
+          username: '@photo_pro',
+          userAvatar: 'https://i.pravatar.cc/150?img=32',
+          caption: 'Behind the scenes of today\'s photoshoot 📸',
           likes: 98765,
           comments: 1234,
           isFollowing: false,
         ),
         ReelData(
-          videoPath: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-          username: '@tech_reviews',
-          userAvatar: 'https://i.pravatar.cc/150?img=2',
-          caption: 'Taking a joyride with the latest tech! 🚗💨',
+          videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-1232-large.mp4',
+          username: '@city_vibes',
+          userAvatar: 'https://i.pravatar.cc/150?img=42',
+          caption: 'Neon lights and city nights 🌃✨',
           likes: 45678,
           comments: 890,
           isFollowing: true,
@@ -347,28 +345,49 @@ class _BottomSection extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (!reel.isFollowing) ...[
-              const SizedBox(width: 8),
-              GestureDetector(
-                onTap: () {},
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: const Text(
-                    'Follow',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'Inter',
-                    ),
+            const SizedBox(width: 8),
+            FollowButton(
+              initialIsFollowing: reel.isFollowing,
+              customFollowWidget: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Text(
+                  'Follow',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'Inter',
                   ),
                 ),
               ),
-            ],
+              customFollowingWidget: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Following',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'Inter',
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.keyboard_arrow_down, size: 14, color: Colors.white),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 12),

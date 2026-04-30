@@ -80,7 +80,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
                 // ─── Up Next ───────────────────────────
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: SectionHeader(
+                  child: SectionHeader( 
                     title: 'Up Next',
                     showSeeAll: true,
                     onSeeAll: () {},

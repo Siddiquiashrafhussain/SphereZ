@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:sphere/features/app_store/views/videos/widgets/up_next_video_card.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class VideoDetailsScreen extends StatefulWidget {
   const VideoDetailsScreen({super.key});
@@ -292,19 +293,22 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                         const SizedBox(width: 16),
                         Row(
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: isDark ? Colors.white : const Color(0xFF2D3435),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Text(
-                                'Follow',
-                                style: TextStyle(
-                                  color: isDark ? Colors.black : const Color(0xFFF9F9F9),
-                                  fontSize: 12,
-                                  fontFamily: 'Inter',
-                                  fontWeight: FontWeight.w700,
+                            FollowButton(
+                              borderRadius: 16.0,
+                              customFollowWidget: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: isDark ? Colors.white : const Color(0xFF2D3435),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text(
+                                  'Follow',
+                                  style: TextStyle(
+                                    color: isDark ? Colors.black : const Color(0xFFF9F9F9),
+                                    fontSize: 12,
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ),

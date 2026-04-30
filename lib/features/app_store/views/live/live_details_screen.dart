@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:sphere/common/widgets/follow_button.dart';
 
 class LiveDetailsScreen extends StatelessWidget {
   const LiveDetailsScreen({super.key});
@@ -410,13 +411,16 @@ class LiveDetailsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF5E5E5E),
-            borderRadius: BorderRadius.circular(20),
+        FollowButton(
+          borderRadius: 20.0,
+          customFollowWidget: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF5E5E5E),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Text('Follow', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700)),
           ),
-          child: const Text('Follow', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700)),
         ),
       ],
     );
