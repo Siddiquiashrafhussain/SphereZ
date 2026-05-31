@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sphere/features/app_store/controllers/user_controller.dart';
 
 class FollowButton extends StatefulWidget {
   final bool initialIsFollowing;
@@ -7,6 +9,7 @@ class FollowButton extends StatefulWidget {
   final Widget? customFollowingWidget;
   final EdgeInsetsGeometry? padding;
   final double? borderRadius;
+  final String? userId;
 
   const FollowButton({
     super.key,
@@ -16,6 +19,7 @@ class FollowButton extends StatefulWidget {
     this.customFollowingWidget,
     this.padding,
     this.borderRadius,
+    this.userId,
   });
 
   @override
@@ -23,18 +27,32 @@ class FollowButton extends StatefulWidget {
 }
 
 class _FollowButtonState extends State<FollowButton> {
-  late bool _isFollowing;
+  late bool _localIsFollowing;
 
   @override
   void initState() {
     super.initState();
-    _isFollowing = widget.initialIsFollowing;
+    _localIsFollowing = widget.initialIsFollowing;
+    
+    // Sync initial state to controller if a userId is provided
+    if (widget.userId != null) {
+      if (widget.initialIsFollowing && !UserController.instance.isFollowing(widget.userId!)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          UserController.instance.followedUsers.add(widget.userId!);
+        });
+      }
+    }
   }
 
   void _toggle() {
-    setState(() {
-      _isFollowing = !_isFollowing;
-    });
+    if (widget.userId != null) {
+      UserController.instance.toggleFollow(widget.userId!);
+    } else {
+      setState(() {
+        _localIsFollowing = !_localIsFollowing;
+      });
+    }
+    
     if (widget.onToggle != null) {
       widget.onToggle!();
     }
@@ -42,9 +60,20 @@ class _FollowButtonState extends State<FollowButton> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.userId != null) {
+      return Obx(() {
+        final isFollowing = UserController.instance.isFollowing(widget.userId!);
+        return _buildButton(isFollowing, context);
+      });
+    } else {
+      return _buildButton(_localIsFollowing, context);
+    }
+  }
+
+  Widget _buildButton(bool isFollowing, BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    if (_isFollowing) {
+    if (isFollowing) {
       if (widget.customFollowingWidget != null) {
         return GestureDetector(
           onTap: _toggle,

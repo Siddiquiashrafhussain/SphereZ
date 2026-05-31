@@ -13,14 +13,32 @@ class OnBoardingNextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    THelperFunctions.isDarkMode(context);
+    final dark = THelperFunctions.isDarkMode(context);
     return Positioned(
       right: TSizes.defaultSpace,
       bottom: TDeviceUtils.getBottomNavigationBarHeight(),
-      child: ElevatedButton(
-        onPressed: () => OnBoardingController.instance.nextPage(),
-        style: ElevatedButton.styleFrom(shape: const CircleBorder(), backgroundColor: Colors.black),
-        child: const Icon(Iconsax.arrow_right_3),
+      child: Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: dark ? Colors.white.withOpacity(0.1) : Colors.black.withOpacity(0.15),
+              blurRadius: 15,
+              offset: const Offset(0, 5),
+            )
+          ],
+        ),
+        child: ElevatedButton(
+          onPressed: () => OnBoardingController.instance.nextPage(),
+          style: ElevatedButton.styleFrom(
+            shape: const CircleBorder(), 
+            backgroundColor: dark ? Colors.white : const Color(0xFF0F172A),
+            foregroundColor: dark ? Colors.black : Colors.white,
+            padding: const EdgeInsets.all(16),
+            elevation: 0,
+          ),
+          child: const Icon(Iconsax.arrow_right_3),
+        ),
       ),
     );
   }

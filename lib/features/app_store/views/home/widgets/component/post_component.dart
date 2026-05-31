@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
 import 'package:sphere/common/widgets/follow_button.dart';
+import 'package:sphere/features/app_store/controllers/feed_controller.dart';
 
 class PostComponent extends StatelessWidget {
+  final String id;
   final String profilePic;
   final String name;
   final String username;
@@ -18,6 +20,7 @@ class PostComponent extends StatelessWidget {
 
   const PostComponent({
     super.key,
+    this.id = 'default_post',
     this.profilePic = 'https://api.dicebear.com/7.x/avataaars/png?seed=TechEnthusiast',
     this.name = 'Tech Enthusiast',
     this.username = '@tech_guru',
@@ -108,6 +111,7 @@ class PostComponent extends StatelessWidget {
               ),
               if (showFollowButton)
                 FollowButton(
+                  userId: username,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   borderRadius: 9999.0,
                   customFollowWidget: Container(
@@ -181,7 +185,15 @@ class PostComponent extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _buildActionItem(Icons.visibility_outlined, views, secondaryTextColor),
-                _buildActionItem(Icons.favorite_border, likes, secondaryTextColor),
+                Obx(() {
+                  final isLiked = FeedController.instance.isLiked(id);
+                  return _buildActionItem(
+                    isLiked ? Icons.favorite : Icons.favorite_border,
+                    likes,
+                    isLiked ? Colors.red : secondaryTextColor,
+                    onTap: () => FeedController.instance.toggleLike(id),
+                  );
+                }),
                 _buildActionItem(Icons.chat_bubble_outline, comments, secondaryTextColor),
                 _buildActionItem(Icons.repeat, shares, secondaryTextColor),
                 InkWell(
@@ -203,9 +215,9 @@ class PostComponent extends StatelessWidget {
     );
   }
 
-  Widget _buildActionItem(IconData icon, String text, Color color) {
+  Widget _buildActionItem(IconData icon, String text, Color color, {VoidCallback? onTap}) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap ?? () {},
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 4.0),
         child: Row(

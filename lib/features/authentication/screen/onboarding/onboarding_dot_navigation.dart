@@ -21,11 +21,17 @@ class OnBoardingDotNavigation extends StatelessWidget {
       bottom: TDeviceUtils.getBottomNavigationBarHeight() + 25,
       left: TSizes.defaultSpace,
       child: SmoothPageIndicator(
-        count: 3,
+        count: 4,
         controller: controller.pageController,
         onDotClicked: controller.dotNavigationClick,
         effect: ExpandingDotsEffect(
-            activeDotColor: dark ? SColors.light : SColors.dark, dotHeight: 6),
+            activeDotColor: dark ? Colors.white : const Color(0xFF0F172A), 
+            dotColor: dark ? Colors.white.withOpacity(0.2) : Colors.black.withOpacity(0.1),
+            dotHeight: 6,
+            dotWidth: 8,
+            expansionFactor: 3,
+            spacing: 6,
+        ),
       ),
     );
   }

@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:get/get.dart';
+import 'package:sphere/features/app_store/views/search/search_screen.dart';
+import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
+import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
 import 'package:sphere/util/constants/image_strings.dart';
 
 class HeaderComponent extends StatelessWidget implements PreferredSizeWidget {
@@ -93,12 +97,12 @@ class HeaderComponent extends StatelessWidget implements PreferredSizeWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                InkWell(onTap: () {}, child: Icon(CupertinoIcons.search, color: textColor, size: 26)),
+                InkWell(onTap: () => Get.to(() => const SearchScreen()), child: Icon(CupertinoIcons.search, color: textColor, size: 26)),
                 const SizedBox(width: 14),
-                InkWell(onTap: () {}, child: Icon(CupertinoIcons.bell, color: textColor, size: 26)),
+                InkWell(onTap: () => Get.to(() => const NotificationScreen()), child: Icon(CupertinoIcons.bell, color: textColor, size: 26)),
                 const SizedBox(width: 14),
                 InkWell(
-                  onTap: () {},
+                  onTap: () => Get.to(() => const ChatListScreen()),
                   child: Icon(
                     CupertinoIcons.chat_bubble_text,
                     color: textColor,

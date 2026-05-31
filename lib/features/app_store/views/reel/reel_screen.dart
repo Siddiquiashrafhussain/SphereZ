@@ -4,6 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/common/widgets/follow_button.dart';
+import 'package:get/get.dart';
+import 'package:sphere/features/app_store/controllers/feed_controller.dart';
+import 'package:sphere/features/app_store/views/search/search_screen.dart';
+import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
+import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
+import 'package:sphere/features/app_store/views/create/create_screen.dart';
 
 class ReelsScreen extends StatefulWidget {
   const ReelsScreen({super.key});
@@ -133,7 +139,10 @@ class _ReelsScreenState extends State<ReelsScreen> {
           titleSpacing: 16,
           title: Row(
             children: [
-              const Icon(Icons.camera_alt_outlined, color: Colors.white),
+              GestureDetector(
+                onTap: () => Get.to(() => const CreateScreen()),
+                child: const Icon(Icons.camera_alt_outlined, color: Colors.white),
+              ),
               const SizedBox(width: 12),
               const Text(
                 'Reels',
@@ -149,15 +158,15 @@ class _ReelsScreenState extends State<ReelsScreen> {
           actions: [
             IconButton(
               icon: const Icon(Icons.search, color: Colors.white),
-              onPressed: () {},
+              onPressed: () => Get.to(() => const SearchScreen()),
             ),
             IconButton(
               icon: const Icon(Icons.notifications_none, color: Colors.white),
-              onPressed: () {},
+              onPressed: () => Get.to(() => const NotificationScreen()),
             ),
             IconButton(
               icon: const Icon(Icons.chat_bubble_outline, color: Colors.white),
-              onPressed: () {},
+              onPressed: () => Get.to(() => const ChatListScreen()),
             ),
             const SizedBox(width: 8),
           ],
@@ -231,7 +240,11 @@ class _InstagramReelItemState extends State<InstagramReelItem> {
     _videoController.initialize().then((_) {
       _videoController.setLooping(true);
       _videoController.play();
-      setState(() {});
+      if (mounted) {
+        setState(() {});
+      }
+    }).catchError((error) {
+      debugPrint("Video initialize error: $error");
     });
   }
 
@@ -347,17 +360,18 @@ class _BottomSection extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             FollowButton(
+              userId: reel.username,
               initialIsFollowing: reel.isFollowing,
               customFollowWidget: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.black,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Text(
                   'Follow',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Colors.black,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     fontFamily: 'Inter',
@@ -430,18 +444,20 @@ class _SideActions extends StatelessWidget {
 
   const _SideActions({Key? key, required this.reel}) : super(key: key);
 
-  Widget _buildAction(IconData icon, String text) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ClipOval(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-            child: Container(
-              width: 48,
-              height: 48,
-              color: Colors.black.withOpacity(0.2),
-              child: Icon(icon, color: Colors.white, size: 24),
+  Widget _buildAction(IconData icon, String text, {Color iconColor = Colors.white, VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ClipOval(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+              child: Container(
+                width: 48,
+                height: 48,
+                color: Colors.black.withOpacity(0.2),
+                child: Icon(icon, color: iconColor, size: 24),
             ),
           ),
         ),
@@ -458,6 +474,7 @@ class _SideActions extends StatelessWidget {
           ),
         ]
       ],
+      ),
     );
   }
 
@@ -466,13 +483,29 @@ class _SideActions extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _buildAction(CupertinoIcons.heart, _formatCount(reel.likes)),
+        Obx(() {
+          final isLiked = FeedController.instance.isLiked(reel.videoPath);
+          return _buildAction(
+            isLiked ? CupertinoIcons.heart_fill : CupertinoIcons.heart,
+            _formatCount(reel.likes + (isLiked ? 1 : 0)),
+            iconColor: isLiked ? Colors.red : Colors.white,
+            onTap: () => FeedController.instance.toggleLike(reel.videoPath),
+          );
+        }),
         const SizedBox(height: 20),
         _buildAction(CupertinoIcons.chat_bubble, _formatCount(reel.comments)),
         const SizedBox(height: 20),
         _buildAction(CupertinoIcons.paperplane, 'Share'),
         const SizedBox(height: 20),
-        _buildAction(CupertinoIcons.bookmark, 'Save'),
+        Obx(() {
+          final isSaved = FeedController.instance.isSaved(reel.videoPath);
+          return _buildAction(
+            isSaved ? CupertinoIcons.bookmark_fill : CupertinoIcons.bookmark,
+            'Save',
+            iconColor: isSaved ? Colors.yellow : Colors.white,
+            onTap: () => FeedController.instance.toggleSave(reel.videoPath),
+          );
+        }),
         const SizedBox(height: 20),
         _buildAction(CupertinoIcons.ellipsis_vertical, ''),
         const SizedBox(height: 20),

@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/videos/widgets/watch_video_card.dart';
+import 'package:sphere/features/app_store/views/search/search_screen.dart';
+import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
+import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
 
 class WatchScreen extends StatelessWidget {
   const WatchScreen({super.key});
@@ -62,11 +66,11 @@ class WatchScreen extends StatelessWidget {
                   onPressed: () => Navigator.of(context).pop(),
                 ),
                 actions: [
-                  _buildAppbarIcon(CupertinoIcons.search, iconBgColor, iconColor),
+                  _buildAppbarIcon(CupertinoIcons.search, iconBgColor, iconColor, () => Get.to(() => const SearchScreen())),
                   const SizedBox(width: 12),
-                  _buildAppbarIcon(CupertinoIcons.bell, iconBgColor, iconColor),
+                  _buildAppbarIcon(CupertinoIcons.bell, iconBgColor, iconColor, () => Get.to(() => const NotificationScreen())),
                   const SizedBox(width: 12),
-                  _buildAppbarIcon(CupertinoIcons.chat_bubble_text, iconBgColor, iconColor),
+                  _buildAppbarIcon(CupertinoIcons.chat_bubble_text, iconBgColor, iconColor, () => Get.to(() => const ChatListScreen())),
                   const SizedBox(width: 16),
                 ],
               ),
@@ -84,31 +88,32 @@ class WatchScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAppbarIcon(IconData icon, Color bgColor, Color iconColor) {
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: bgColor,
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: Icon(
-          icon,
-          color: iconColor,
-          size: 20,
+  Widget _buildAppbarIcon(IconData icon, Color bgColor, Color iconColor, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: bgColor,
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: Icon(
+            icon,
+            color: iconColor,
+            size: 20,
+          ),
         ),
       ),
     );
   }
 
   Widget _buildFeed(bool isDark) {
-    final dividerColor = isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9);
-    
     return ListView(
       padding: EdgeInsets.zero,
-      children: [
-        const WatchVideoCard(
+      children: const [
+        WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
           duration: '15:49',
           profileUrl: 'https://i.pravatar.cc/150?img=11',
@@ -117,8 +122,7 @@ class WatchScreen extends StatelessWidget {
           title: 'How to build a Modern Website\nWith Next.js & Tailwind',
           statsText: '1.2M views • 2 weeks ago',
         ),
-        Divider(height: 1, thickness: 1, color: dividerColor),
-        const WatchVideoCard(
+        WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
           duration: '10:20',
           profileUrl: 'https://i.pravatar.cc/150?img=12',
@@ -127,8 +131,7 @@ class WatchScreen extends StatelessWidget {
           title: 'Top 10 Gadgets of 2024: The\nUltimate Guide',
           statsText: '850K views • 3 days ago',
         ),
-        Divider(height: 1, thickness: 1, color: dividerColor),
-        const WatchVideoCard(
+        WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b',
           duration: '05:15',
           profileUrl: 'https://i.pravatar.cc/150?img=13',
@@ -137,8 +140,7 @@ class WatchScreen extends StatelessWidget {
           title: 'Hidden Gems: Travel the Swiss\nAlps on a Budget',
           statsText: '42K views • 5 hours ago',
         ),
-        Divider(height: 1, thickness: 1, color: dividerColor),
-        const SizedBox(height: 96), // Bottom padding
+        SizedBox(height: 96), // Bottom padding
       ],
     );
   }

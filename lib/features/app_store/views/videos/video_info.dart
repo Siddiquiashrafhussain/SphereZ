@@ -118,7 +118,7 @@ class _AuthorInfo extends StatelessWidget {
                 ),
                 Flexible(
                   child: Text(
-                    '1M subscribers',
+                    '1M followers',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)

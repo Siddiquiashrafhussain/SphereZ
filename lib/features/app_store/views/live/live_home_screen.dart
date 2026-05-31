@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/live/widgets/live_feed_card.dart';
+import 'package:sphere/features/app_store/views/search/search_screen.dart';
+import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
+import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
 
 class LiveHomeScreen extends StatelessWidget {
   const LiveHomeScreen({super.key});
@@ -37,11 +41,11 @@ class LiveHomeScreen extends StatelessWidget {
                   ),
                   Row(
                     children: [
-                      _buildHeaderIcon(CupertinoIcons.search, appBarIconBg, appBarIconColor),
+                      _buildHeaderIcon(CupertinoIcons.search, appBarIconBg, appBarIconColor, () => Get.to(() => const SearchScreen())),
                       const SizedBox(width: 10),
-                      _buildHeaderIcon(CupertinoIcons.bell, appBarIconBg, appBarIconColor),
+                      _buildHeaderIcon(CupertinoIcons.bell, appBarIconBg, appBarIconColor, () => Get.to(() => const NotificationScreen())),
                       const SizedBox(width: 10),
-                      _buildHeaderIcon(CupertinoIcons.chat_bubble_text, appBarIconBg, appBarIconColor),
+                      _buildHeaderIcon(CupertinoIcons.chat_bubble_text, appBarIconBg, appBarIconColor, () => Get.to(() => const ChatListScreen())),
                     ],
                   ),
                 ],
@@ -106,19 +110,22 @@ class LiveHomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeaderIcon(IconData icon, Color bgColor, Color iconColor) {
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: bgColor,
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: Icon(
-          icon,
-          color: iconColor,
-          size: 20,
+  Widget _buildHeaderIcon(IconData icon, Color bgColor, Color iconColor, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: bgColor,
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: Icon(
+            icon,
+            color: iconColor,
+            size: 20,
+          ),
         ),
       ),
     );

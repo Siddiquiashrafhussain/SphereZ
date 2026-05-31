@@ -73,34 +73,38 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildFeedList() {
     return ListView(
       padding: EdgeInsets.zero,
-      children: const [
+      children: [
         Padding(
-          padding: EdgeInsets.only(bottom: 8.0),
-          child: LiveVideoComponent(),
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: LiveVideoComponent(video: videos[1]),
         ),
         Padding(
-          padding: EdgeInsets.only(bottom: 8.0),
-          child: VideoComponent(),
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: VideoComponent(video: videos[0]),
         ),
-        Padding(
+        const Padding(
           padding: EdgeInsets.only(bottom: 8.0),
           child: PostComponent(),
         ),
-        Padding(
+        const Padding(
           padding: EdgeInsets.only(bottom: 8.0),
           child: ReelsComponent(),
         ),
         Padding(
-          padding: EdgeInsets.only(bottom: 8.0),
-          child: VideoComponent(),
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: VideoComponent(video: videos[2]),
         ),
         Padding(
-          padding: EdgeInsets.only(bottom: 8.0),
-          child: LiveVideoComponent(),
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: LiveVideoComponent(video: videos[1]),
         ),
-        Padding(
+        const Padding(
           padding: EdgeInsets.only(bottom: 8.0),
           child: PostComponent(),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: VideoComponent(video: videos[3]),
         ),
       ],
     );

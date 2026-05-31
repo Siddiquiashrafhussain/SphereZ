@@ -287,19 +287,27 @@ class _StoryViewScreenState extends State<StoryViewScreen> with SingleTickerProv
                       child: Row(
                         children: [
                           Expanded(
-                            child: Container(
+                            child: SizedBox(
                               height: 48,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.white.withOpacity(0.5)),
-                                borderRadius: BorderRadius.circular(24),
-                              ),
-                              child: const TextField(
-                                style: TextStyle(color: Colors.white),
+                              child: TextField(
+                                style: const TextStyle(color: Colors.white),
+                                textAlignVertical: TextAlignVertical.center,
                                 decoration: InputDecoration(
                                   hintText: 'Send message',
-                                  hintStyle: TextStyle(color: Colors.white70),
-                                  border: InputBorder.none,
-                                  contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                                  hintStyle: const TextStyle(color: Colors.white70),
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(24),
+                                    borderSide: BorderSide(color: Colors.white.withOpacity(0.5)),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(24),
+                                    borderSide: BorderSide(color: Colors.white.withOpacity(0.5)),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(24),
+                                    borderSide: const BorderSide(color: Colors.white),
+                                  ),
                                 ),
                               ),
                             ),

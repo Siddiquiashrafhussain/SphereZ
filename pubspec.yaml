@@ -56,6 +56,7 @@ dependencies:
   get: ^4.6.6
   get_storage: ^2.1.1
   google_fonts: ^6.3.2
+  camera: ^0.11.2+1
 
   #--------------- ./ PACKAGES END ---------------#
 
@@ -104,8 +105,13 @@ flutter:
           weight: 800
   #          style: italic
 
-
-
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Poppins (1)/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins (1)/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins (1)/Poppins-SemiBold.ttf
+          weight: 700
 
   #   - family: Trajan Pro
   #     fonts:

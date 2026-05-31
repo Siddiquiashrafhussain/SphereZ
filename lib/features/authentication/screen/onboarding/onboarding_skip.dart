@@ -15,7 +15,13 @@ class OnBoardingSkip extends StatelessWidget {
       right: TSizes.defaultSpace,
       child: TextButton(
           onPressed: () => OnBoardingController.instance.skipPage(),
-          child: const Text('skip')
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.black54,
+            textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          ),
+          child: const Text('Skip')
       ),
     );
   }

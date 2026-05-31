@@ -1,10 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:video_player/video_player.dart';
 import 'package:sphere/features/app_store/views/videos/widgets/up_next_video_card.dart';
 import 'package:sphere/common/widgets/follow_button.dart';
+import 'package:sphere/features/app_store/controllers/feed_controller.dart';
+import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
 
 class VideoDetailsScreen extends StatefulWidget {
-  const VideoDetailsScreen({super.key});
+  final String videoId;
+  const VideoDetailsScreen({super.key, this.videoId = 'video_tutorial_1'});
 
   @override
   State<VideoDetailsScreen> createState() => _VideoDetailsScreenState();
@@ -12,6 +17,42 @@ class VideoDetailsScreen extends StatefulWidget {
 
 class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
   bool isAutoplayEnabled = true;
+  late VideoPlayerController _videoController;
+  bool _isPlaying = true;
+  bool _showControls = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // High-quality mock video URL
+    _videoController = VideoPlayerController.networkUrl(
+      Uri.parse('https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-4171-large.mp4'),
+    )..initialize().then((_) {
+        setState(() {});
+        _videoController.setLooping(true);
+        _videoController.play();
+      });
+  }
+
+  @override
+  void dispose() {
+    _videoController.dispose();
+    super.dispose();
+  }
+
+  void _togglePlay() {
+    setState(() {
+      if (_videoController.value.isPlaying) {
+        _videoController.pause();
+        _isPlaying = false;
+        _showControls = true;
+      } else {
+        _videoController.play();
+        _isPlaying = true;
+        _showControls = false;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,65 +75,7 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
               surfaceColor: surfaceColor,
               textColor: textColor,
               onBack: () => Navigator.pop(context),
-              video: Container(
-                height: 220,
-                width: double.infinity,
-                color: Colors.black,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Opacity(
-                      opacity: 0.60,
-                      child: Image.network(
-                        'https://picsum.photos/seed/video1/600/337',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Container(
-                      color: Colors.black.withOpacity(0.30),
-                    ),
-                    // Progress Bar
-                    Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        height: 4,
-                        color: Colors.white.withOpacity(0.20),
-                        alignment: Alignment.centerLeft,
-                        child: Container(
-                          width: 130,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF5E5E5E),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.white.withOpacity(0.50),
-                                blurRadius: 8,
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    // Play Button
-                    Center(
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.20),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white.withOpacity(0.30)),
-                        ),
-                        child: const Center(
-                          child: Icon(Icons.play_arrow, color: Colors.white, size: 32),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              video: _buildVideoPlayer(),
             ),
           ),
           
@@ -154,61 +137,77 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                   ),
                   const SizedBox(height: 16),
                   
-                  // Action Row (Scrollable)
+                  // Action Row (Reactive)
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     clipBehavior: Clip.none,
                     child: Row(
                       children: [
                         // Like/Dislike Pill
-                        Container(
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: pillBgColor,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Row(
-                            children: [
-                              InkWell(
-                                onTap: () {},
-                                borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                                  child: Row(
-                                    children: [
-                                      Icon(CupertinoIcons.hand_thumbsup, size: 16, color: textColor),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        '124K',
-                                        style: TextStyle(
-                                          color: textColor,
-                                          fontSize: 12,
-                                          fontFamily: 'Inter',
-                                          fontWeight: FontWeight.w600,
+                        Obx(() {
+                          final isLiked = FeedController.instance.isLiked(widget.videoId);
+                          return Container(
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: pillBgColor,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Row(
+                              children: [
+                                InkWell(
+                                  onTap: () => FeedController.instance.toggleLike(widget.videoId),
+                                  borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          isLiked ? CupertinoIcons.hand_thumbsup_fill : CupertinoIcons.hand_thumbsup, 
+                                          size: 16, 
+                                          color: isLiked ? Colors.blue : textColor
                                         ),
-                                      ),
-                                    ],
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          isLiked ? '124K' : '123K',
+                                          style: TextStyle(
+                                            color: isLiked ? Colors.blue : textColor,
+                                            fontSize: 12,
+                                            fontFamily: 'Inter',
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                              Container(width: 1, height: 16, color: isDark ? Colors.grey[700] : Colors.grey[300]),
-                              InkWell(
-                                onTap: () {},
-                                borderRadius: const BorderRadius.horizontal(right: Radius.circular(16)),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                                  child: Icon(CupertinoIcons.hand_thumbsdown, size: 16, color: textColor),
+                                Container(width: 1, height: 16, color: isDark ? Colors.grey[700] : Colors.grey[300]),
+                                InkWell(
+                                  onTap: () {},
+                                  borderRadius: const BorderRadius.horizontal(right: Radius.circular(16)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                                    child: Icon(CupertinoIcons.hand_thumbsdown, size: 16, color: textColor),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
+                              ],
+                            ),
+                          );
+                        }),
                         const SizedBox(width: 8),
                         // Share Pill
-                        _buildActionPill(CupertinoIcons.arrow_turn_up_right, 'Share', pillBgColor, textColor),
+                        _buildActionPill(CupertinoIcons.arrow_turn_up_right, 'Share', pillBgColor, textColor, onTap: () {}),
                         const SizedBox(width: 8),
                         // Save Pill
-                        _buildActionPill(CupertinoIcons.bookmark, 'Save', pillBgColor, textColor),
+                        Obx(() {
+                          final isSaved = FeedController.instance.isSaved(widget.videoId);
+                          return _buildActionPill(
+                            isSaved ? CupertinoIcons.bookmark_fill : CupertinoIcons.bookmark, 
+                            'Save', 
+                            pillBgColor, 
+                            isSaved ? Colors.amber : textColor,
+                            onTap: () => FeedController.instance.toggleSave(widget.videoId),
+                          );
+                        }),
                         const SizedBox(width: 8),
                         // More Pill
                         Container(
@@ -236,64 +235,68 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: surfaceColor, width: 2),
+                          child: InkWell(
+                            onTap: () => Get.to(() => const UserProfileScreen()),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(color: surfaceColor, width: 2),
+                                  ),
+                                  clipBehavior: Clip.hardEdge,
+                                  child: Image.network(
+                                    'https://api.dicebear.com/7.x/micah/png?seed=TechInsights',
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
-                                clipBehavior: Clip.hardEdge,
-                                child: Image.network(
-                                  'https://api.dicebear.com/7.x/micah/png?seed=TechInsights',
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Flexible(
-                                          child: Text(
-                                            'Tech Insights',
-                                            style: TextStyle(
-                                              color: textColor,
-                                              fontSize: 14,
-                                              fontFamily: 'Inter',
-                                              fontWeight: FontWeight.w700,
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Flexible(
+                                            child: Text(
+                                              'Tech Insights',
+                                              style: TextStyle(
+                                                color: textColor,
+                                                fontSize: 14,
+                                                fontFamily: 'Inter',
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
                                             ),
-                                            overflow: TextOverflow.ellipsis,
                                           ),
-                                        ),
-                                        const SizedBox(width: 4),
-                                        const Icon(Icons.verified, size: 12, color: Color(0xFF5E5E5E)),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      '1.3M followers',
-                                      style: TextStyle(
-                                        color: secondaryTextColor,
-                                        fontSize: 11,
-                                        fontFamily: 'Inter',
-                                        fontWeight: FontWeight.w500,
+                                          const SizedBox(width: 4),
+                                          const Icon(Icons.verified, size: 12, color: Color(0xFF5E5E5E)),
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        '1.3M followers',
+                                        style: TextStyle(
+                                          color: secondaryTextColor,
+                                          fontSize: 11,
+                                          fontFamily: 'Inter',
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(width: 16),
                         Row(
                           children: [
                             FollowButton(
+                              userId: 'TechInsights',
                               borderRadius: 16.0,
                               customFollowWidget: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -305,6 +308,22 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                                   'Follow',
                                   style: TextStyle(
                                     color: isDark ? Colors.black : const Color(0xFFF9F9F9),
+                                    fontSize: 12,
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              customFollowingWidget: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: isDark ? Colors.grey[800] : Colors.grey[200],
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text(
+                                  'Following',
+                                  style: TextStyle(
+                                    color: isDark ? Colors.white : Colors.black,
                                     fontSize: 12,
                                     fontFamily: 'Inter',
                                     fontWeight: FontWeight.w700,
@@ -428,22 +447,28 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                   const SizedBox(height: 24),
                   
                   // Up Next List
-                  const UpNextVideoCard(
-                    thumbnailUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c',
-                    duration: '12:45',
-                    title: 'Mastering React Hooks in 2024',
-                    creatorName: 'Tech Insights',
-                    views: '850K views',
-                    profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=TechInsights',
+                  InkWell(
+                    onTap: () => Get.to(() => const VideoDetailsScreen(videoId: 'video_react_hooks')),
+                    child: const UpNextVideoCard(
+                      thumbnailUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c',
+                      duration: '12:45',
+                      title: 'Mastering React Hooks in 2024',
+                      creatorName: 'Tech Insights',
+                      views: '850K views',
+                      profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=TechInsights',
+                    ),
                   ),
                   const SizedBox(height: 24),
-                  const UpNextVideoCard(
-                    thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
-                    duration: '18:22',
-                    title: 'Advanced CSS Layouts with Grid',
-                    creatorName: 'Design Code',
-                    views: '2.1M views',
-                    profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=DesignCode',
+                  InkWell(
+                    onTap: () => Get.to(() => const VideoDetailsScreen(videoId: 'video_css_grid')),
+                    child: const UpNextVideoCard(
+                      thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
+                      duration: '18:22',
+                      title: 'Advanced CSS Layouts with Grid',
+                      creatorName: 'Design Code',
+                      views: '2.1M views',
+                      profileUrl: 'https://api.dicebear.com/7.x/micah/png?seed=DesignCode',
+                    ),
                   ),
                   const SizedBox(height: 64),
                 ],
@@ -455,28 +480,106 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
     );
   }
 
-  Widget _buildActionPill(IconData icon, String label, Color bgColor, Color textColor) {
-    return Container(
-      height: 32,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(16),
+  Widget _buildVideoPlayer() {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _showControls = !_showControls;
+        });
+      },
+      child: Container(
+        height: 220,
+        width: double.infinity,
+        color: Colors.black,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (_videoController.value.isInitialized)
+              FittedBox(
+                fit: BoxFit.cover,
+                child: SizedBox(
+                  width: _videoController.value.size.width,
+                  height: _videoController.value.size.height,
+                  child: VideoPlayer(_videoController),
+                ),
+              )
+            else
+              const Center(child: CircularProgressIndicator(color: Colors.white)),
+              
+            if (_showControls || !_isPlaying) ...[
+              Container(color: Colors.black.withOpacity(0.4)),
+              Center(
+                child: GestureDetector(
+                  onTap: _togglePlay,
+                  child: Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white.withOpacity(0.3)),
+                    ),
+                    child: Center(
+                      child: Icon(
+                        _isPlaying ? Icons.pause : Icons.play_arrow,
+                        color: Colors.white,
+                        size: 32,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            
+            // Progress Bar (Simple representation)
+            if (_videoController.value.isInitialized)
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: VideoProgressIndicator(
+                  _videoController,
+                  allowScrubbing: true,
+                  colors: VideoProgressColors(
+                    playedColor: Colors.red,
+                    bufferedColor: Colors.white.withOpacity(0.5),
+                    backgroundColor: Colors.transparent,
+                  ),
+                  padding: const EdgeInsets.only(top: 8),
+                ),
+              ),
+          ],
+        ),
       ),
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: textColor),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 12,
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w600,
+    );
+  }
+
+  Widget _buildActionPill(IconData icon, String label, Color bgColor, Color textColor, {VoidCallback? onTap}) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 16, color: textColor),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 12,
+                fontFamily: 'Inter',
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -504,18 +607,21 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: const Color(0xFFE4E9EA),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: Image.network(
-            avatarUrl,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => Container(),
+        InkWell(
+          onTap: () => Get.to(() => const UserProfileScreen()),
+          child: Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: const Color(0xFFE4E9EA),
+            ),
+            clipBehavior: Clip.hardEdge,
+            child: Image.network(
+              avatarUrl,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(),
+            ),
           ),
         ),
         const SizedBox(width: 16),
@@ -671,6 +777,6 @@ class _VideoDetailsHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(covariant _VideoDetailsHeaderDelegate oldDelegate) {
-    return true;
+    return true; // We want it to rebuild when video state changes
   }
 }

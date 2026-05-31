@@ -106,6 +106,7 @@ class TDeviceUtils {
 
   static Future<bool> hasInternetConnetion() async {
     try {
+      if (kIsWeb) return true;
       final result = await InternetAddress.lookup('example.com');
       return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
     } on SocketException catch (_) {
@@ -114,10 +115,12 @@ class TDeviceUtils {
   }
 
   static bool isIOS() {
+    if (kIsWeb) return false;
     return Platform.isIOS;
   }
 
   static bool isAndroid() {
+    if (kIsWeb) return false;
     return Platform.isAndroid;
   }
 

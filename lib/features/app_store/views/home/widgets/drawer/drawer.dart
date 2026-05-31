@@ -5,6 +5,14 @@ import 'package:sphere/features/app_store/views/videos/watch_screen.dart';
 import 'package:sphere/features/app_store/views/live/live_home_screen.dart';
 import 'package:sphere/features/app_store/views/music/music_discovery_screen.dart';
 import 'package:sphere/features/app_store/views/streaming/streaming_home_screen.dart';
+import 'package:sphere/features/app_store/views/trending/trending_screen.dart';
+import 'package:sphere/features/app_store/views/friends/friends_screen.dart';
+import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
+import 'package:sphere/features/app_store/views/history/history_screen.dart';
+import 'package:sphere/features/app_store/views/saved/saved_screen.dart';
+import 'package:sphere/features/app_store/views/downloads/downloads_screen.dart';
+
+import 'package:sphere/common/controllers/theme_controller.dart';
 
 class DrawerScreen extends StatefulWidget {
   final bool collapsed;
@@ -36,6 +44,18 @@ class _DrawerScreenState extends State<DrawerScreen> {
           Get.to(() => const MusicDiscoveryScreen());
         } else if (label == 'Streaming') {
           Get.to(() => const StreamingHomeScreen());
+        } else if (label == 'Trending') {
+          Get.to(() => const TrendingScreen());
+        } else if (label == 'Friends') {
+          Get.to(() => const FriendsScreen());
+        } else if (label == 'Messages') {
+          Get.to(() => const ChatListScreen());
+        } else if (label == 'History') {
+          Get.to(() => const HistoryScreen());
+        } else if (label == 'Saved') {
+          Get.to(() => const SavedScreen());
+        } else if (label == 'Downloads') {
+          Get.to(() => const DownloadsScreen());
         }
         // Add other navigation logic here based on 'label'
       }
@@ -75,9 +95,6 @@ class _DrawerScreenState extends State<DrawerScreen> {
                 _buildSectionTitle('DISCOVER', isDarkMode),
                 _buildMenuItem(context, icon: CupertinoIcons.person_2, label: 'Friends', showArrow: true),
                 _buildMenuItem(context, icon: CupertinoIcons.chat_bubble_2, label: 'Messages', showArrow: true),
-                _buildMenuItem(context, icon: CupertinoIcons.shuffle, label: 'Random Chat', showArrow: true),
-                _buildMenuItem(context, icon: CupertinoIcons.briefcase, label: 'Meetings', showArrow: true),
-                _buildMenuItem(context, icon: CupertinoIcons.book, label: 'Courses', showArrow: true),
                 
                 const SizedBox(height: 12),
                 _buildDivider(isDarkMode),
@@ -87,15 +104,12 @@ class _DrawerScreenState extends State<DrawerScreen> {
                 _buildMenuItem(context, icon: CupertinoIcons.clock, label: 'History'),
                 _buildMenuItem(context, icon: CupertinoIcons.bookmark, label: 'Saved'),
                 _buildMenuItem(context, icon: CupertinoIcons.cloud_download, label: 'Downloads'),
-                _buildMenuItem(context, icon: CupertinoIcons.play_rectangle, label: 'My Courses'),
                 
                 const SizedBox(height: 12),
                 _buildDivider(isDarkMode),
                 const SizedBox(height: 12),
                 
                 _buildSectionTitle('YOUR ACCOUNT', isDarkMode),
-                _buildMenuItem(context, icon: CupertinoIcons.bell, label: 'Notifications'),
-                _buildMenuItem(context, icon: CupertinoIcons.settings, label: 'Settings'),
                 _buildMenuItem(context, icon: CupertinoIcons.question_circle, label: 'Help'),
                 
                 const SizedBox(height: 24),
@@ -241,6 +255,45 @@ class _DrawerScreenState extends State<DrawerScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildThemeToggle(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDarkMode ? Colors.white.withOpacity(0.85) : Colors.black.withOpacity(0.75);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(isDarkMode ? CupertinoIcons.moon : CupertinoIcons.sun_max, color: textColor, size: 22),
+              const SizedBox(width: 16),
+              Text(
+                'Dark Mode',
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 15,
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.2,
+                ),
+              ),
+            ],
+          ),
+          Obx(() {
+            final themeController = Get.find<ThemeController>();
+            return CupertinoSwitch(
+              value: themeController.isDarkMode,
+              onChanged: (value) => themeController.toggleTheme(),
+              activeColor: isDarkMode ? Colors.white : Colors.black,
+              trackColor: isDarkMode ? Colors.white24 : Colors.black12,
+            );
+          }),
+        ],
       ),
     );
   }
