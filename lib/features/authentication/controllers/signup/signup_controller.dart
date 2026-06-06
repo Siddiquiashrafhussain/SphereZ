@@ -68,7 +68,7 @@ class SignupController extends GetxController {
 
       // save Authentication user data  in the Firebase Firestore
       final newUser = UserModel(
-        id: userCredential.user!.uid,
+        id: userCredential.user!.id,
         firstName: firstName.text.trim(),
         lastName: lastName.text.trim(),
         userName: userName.text.trim(),

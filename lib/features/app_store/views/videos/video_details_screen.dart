@@ -6,6 +6,9 @@ import 'package:sphere/features/app_store/views/videos/widgets/up_next_video_car
 import 'package:sphere/common/widgets/follow_button.dart';
 import 'package:sphere/features/app_store/controllers/feed_controller.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
+import 'package:sphere/common/widgets/video_options_bottom_sheet.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:flutter/services.dart';
 
 class VideoDetailsScreen extends StatefulWidget {
   final String videoId;
@@ -20,6 +23,7 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
   late VideoPlayerController _videoController;
   bool _isPlaying = true;
   bool _showControls = false;
+  bool _isDescriptionExpanded = false;
 
   @override
   void initState() {
@@ -146,6 +150,7 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                         // Like/Dislike Pill
                         Obx(() {
                           final isLiked = FeedController.instance.isLiked(widget.videoId);
+                          final isDisliked = FeedController.instance.isDisliked(widget.videoId);
                           return Container(
                             height: 32,
                             decoration: BoxDecoration(
@@ -182,11 +187,15 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                                 ),
                                 Container(width: 1, height: 16, color: isDark ? Colors.grey[700] : Colors.grey[300]),
                                 InkWell(
-                                  onTap: () {},
+                                  onTap: () => FeedController.instance.toggleDislike(widget.videoId),
                                   borderRadius: const BorderRadius.horizontal(right: Radius.circular(16)),
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                                    child: Icon(CupertinoIcons.hand_thumbsdown, size: 16, color: textColor),
+                                    child: Icon(
+                                      isDisliked ? CupertinoIcons.hand_thumbsdown_fill : CupertinoIcons.hand_thumbsdown, 
+                                      size: 16, 
+                                      color: isDisliked ? Colors.red : textColor
+                                    ),
                                   ),
                                 ),
                               ],
@@ -195,7 +204,19 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                         }),
                         const SizedBox(width: 8),
                         // Share Pill
-                        _buildActionPill(CupertinoIcons.arrow_turn_up_right, 'Share', pillBgColor, textColor, onTap: () {}),
+                        _buildActionPill(CupertinoIcons.arrow_turn_up_right, 'Share', pillBgColor, textColor, onTap: () async {
+                          const shareContent = 'Check out this awesome video on Sphere!';
+                          try {
+                            await Share.share(shareContent);
+                          } catch (e) {
+                            await Clipboard.setData(const ClipboardData(text: shareContent));
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Link copied to clipboard!')),
+                              );
+                            }
+                          }
+                        }),
                         const SizedBox(width: 8),
                         // Save Pill
                         Obx(() {
@@ -210,14 +231,18 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                         }),
                         const SizedBox(width: 8),
                         // More Pill
-                        Container(
-                          height: 32,
-                          width: 32,
-                          decoration: BoxDecoration(
-                            color: pillBgColor,
-                            shape: BoxShape.circle,
+                        InkWell(
+                          onTap: () => showVideoOptionsBottomSheet(context),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Container(
+                            height: 32,
+                            width: 32,
+                            decoration: BoxDecoration(
+                              color: pillBgColor,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(Icons.more_horiz, size: 16, color: textColor),
                           ),
-                          child: Icon(Icons.more_horiz, size: 16, color: textColor),
                         ),
                       ],
                     ),
@@ -355,53 +380,121 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                   const SizedBox(height: 16),
                   
                   // Description
-                  Text(
-                    'In this comprehensive tutorial, we dive deep into building a modern, responsive website using the power of Next.js 14 and Tailwind CSS. Learn how to leverage server components, optimized images, and utility-first styling for a professional-grade production site.',
-                    style: TextStyle(
-                      color: secondaryTextColor,
-                      fontSize: 13,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w400,
-                      height: 1.625, // 21.13 / 13
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _isDescriptionExpanded = !_isDescriptionExpanded;
+                      });
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'In this comprehensive tutorial, we dive deep into building a modern, responsive website using the power of Next.js 14 and Tailwind CSS. Learn how to leverage server components, optimized images, and utility-first styling for a professional-grade production site.',
+                          style: TextStyle(
+                            color: secondaryTextColor,
+                            fontSize: 13,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w400,
+                            height: 1.625, // 21.13 / 13
+                          ),
+                          maxLines: _isDescriptionExpanded ? null : 2,
+                          overflow: _isDescriptionExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+                        ),
+                        if (!_isDescriptionExpanded)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4.0),
+                            child: Text(
+                              'Read more',
+                              style: TextStyle(
+                                color: textColor,
+                                fontSize: 13,
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 24),
                   
-                  // Comments Section
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        '3 Comments',
-                        style: TextStyle(
-                          color: textColor,
-                          fontSize: 14,
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w700,
-                        ),
+                  // Comments Section Preview
+                  InkWell(
+                    onTap: () => _showCommentsBottomSheet(context, isDark, textColor, secondaryTextColor),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: pillBgColor,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      Icon(CupertinoIcons.arrow_up_down, size: 16, color: secondaryTextColor),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  _buildComment(
-                    'Marcus Chen',
-                    '2 days ago',
-                    'This is exactly what I needed for my portfolio project! The explanation of Tailwind\'s JIT mode was super helpful.',
-                    '42',
-                    'https://api.dicebear.com/7.x/micah/png?seed=Marcus',
-                    textColor,
-                    secondaryTextColor,
-                  ),
-                  const SizedBox(height: 24),
-                  _buildComment(
-                    'Sarah Smith',
-                    '1 week ago',
-                    'Could you do a follow-up on integrating this with a headless CMS like Contentful?',
-                    '12',
-                    'https://api.dicebear.com/7.x/micah/png?seed=Sarah',
-                    textColor,
-                    secondaryTextColor,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Comments',
+                                    style: TextStyle(
+                                      color: textColor,
+                                      fontSize: 14,
+                                      fontFamily: 'Inter',
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    '3',
+                                    style: TextStyle(
+                                      color: secondaryTextColor,
+                                      fontSize: 14,
+                                      fontFamily: 'Inter',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Icon(CupertinoIcons.chevron_up_chevron_down, size: 14, color: textColor),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Container(
+                                width: 24,
+                                height: 24,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: const Color(0xFFE4E9EA),
+                                  image: const DecorationImage(
+                                    image: NetworkImage('https://api.dicebear.com/7.x/micah/png?seed=Marcus'),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'This is exactly what I needed for my portfolio project!',
+                                  style: TextStyle(
+                                    color: textColor,
+                                    fontSize: 12,
+                                    fontFamily: 'Inter',
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 48),
                   
@@ -507,23 +600,43 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
               const Center(child: CircularProgressIndicator(color: Colors.white)),
               
             if (_showControls || !_isPlaying) ...[
-              Container(color: Colors.black.withOpacity(0.4)),
+              Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                      Colors.black.withOpacity(0.7),
+                      Colors.black.withOpacity(0.0),
+                    ],
+                  ),
+                ),
+              ),
               Center(
                 child: GestureDetector(
                   onTap: _togglePlay,
-                  child: Container(
-                    width: 64,
-                    height: 64,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeInOut,
+                    width: _isPlaying ? 56 : 72,
+                    height: _isPlaying ? 56 : 72,
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.2),
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white.withOpacity(0.3)),
+                      border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          blurRadius: 8,
+                          spreadRadius: 2,
+                        ),
+                      ],
                     ),
                     child: Center(
                       child: Icon(
-                        _isPlaying ? Icons.pause : Icons.play_arrow,
+                        _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                         color: Colors.white,
-                        size: 32,
+                        size: _isPlaying ? 32 : 40,
                       ),
                     ),
                   ),
@@ -695,6 +808,142 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  void _showCommentsBottomSheet(BuildContext context, bool isDark, Color textColor, Color secondaryTextColor) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.7,
+          maxChildSize: 0.9,
+          minChildSize: 0.5,
+          builder: (context, scrollController) {
+            return Container(
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 4,
+                    margin: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[500],
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Comments',
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 18,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () => Navigator.pop(context),
+                          child: Icon(CupertinoIcons.xmark, size: 20, color: textColor),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(),
+                  Expanded(
+                    child: ListView(
+                      controller: scrollController,
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                      children: [
+                        _buildComment(
+                          'Marcus Chen',
+                          '2 days ago',
+                          'This is exactly what I needed for my portfolio project! The explanation of Tailwind\'s JIT mode was super helpful.',
+                          '42',
+                          'https://api.dicebear.com/7.x/micah/png?seed=Marcus',
+                          textColor,
+                          secondaryTextColor,
+                        ),
+                        const SizedBox(height: 24),
+                        _buildComment(
+                          'Sarah Smith',
+                          '1 week ago',
+                          'Could you do a follow-up on integrating this with a headless CMS like Contentful?',
+                          '12',
+                          'https://api.dicebear.com/7.x/micah/png?seed=Sarah',
+                          textColor,
+                          secondaryTextColor,
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Add comment input
+                  Container(
+                    padding: EdgeInsets.only(
+                      left: 16,
+                      right: 16,
+                      top: 12,
+                      bottom: MediaQuery.of(context).viewInsets.bottom + 12,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                      border: Border(top: BorderSide(color: Colors.grey.withOpacity(0.2))),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.grey[300],
+                            image: const DecorationImage(
+                              image: NetworkImage('https://api.dicebear.com/7.x/avataaars/png?seed=CurrentUser'),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Container(
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                            ),
+                            child: TextField(
+                              decoration: InputDecoration(
+                                hintText: 'Add a comment...',
+                                hintStyle: TextStyle(color: secondaryTextColor, fontSize: 13),
+                                border: InputBorder.none,
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                              ),
+                              style: TextStyle(color: textColor, fontSize: 13),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Icon(CupertinoIcons.paperplane_fill, color: Colors.blue, size: 24),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

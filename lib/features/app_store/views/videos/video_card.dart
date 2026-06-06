@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:miniplayer/miniplayer.dart';
 import 'package:riverpod/src/state_provider.dart';
 import 'package:sphere/features/app_store/views/videos/video_screen.dart';
+import 'package:sphere/common/widgets/video_options_bottom_sheet.dart';
 
 import 'data.dart';
 
@@ -220,12 +221,15 @@ class VideoCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8.0),
-                    child: Icon(
-                      Icons.more_vert_rounded,
-                      color: video.isLive ? const Color(0xFF94A3B8) : const Color(0xFF475569),
-                      size: 20,
+                  InkWell(
+                    onTap: () => showVideoOptionsBottomSheet(context),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Icon(
+                        Icons.more_vert_rounded,
+                        color: video.isLive ? const Color(0xFF94A3B8) : const Color(0xFF475569),
+                        size: 20,
+                      ),
                     ),
                   ),
                 ],

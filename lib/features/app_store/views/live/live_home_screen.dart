@@ -5,6 +5,7 @@ import 'package:sphere/features/app_store/views/live/widgets/live_feed_card.dart
 import 'package:sphere/features/app_store/views/search/search_screen.dart';
 import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
 import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
+import 'package:sphere/features/app_store/views/random_chat/random_chat_screen.dart';
 
 class LiveHomeScreen extends StatelessWidget {
   const LiveHomeScreen({super.key});
@@ -70,7 +71,7 @@ class LiveHomeScreen extends StatelessWidget {
             // Feed
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 100),
+                padding: const EdgeInsets.fromLTRB(0, 16, 0, 100),
                 children: const [
                   LiveFeedCard(
                     thumbnailUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c',

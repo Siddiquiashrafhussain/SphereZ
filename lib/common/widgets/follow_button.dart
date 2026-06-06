@@ -89,22 +89,15 @@ class _FollowButtonState extends State<FollowButton> {
             color: isDark ? const Color(0xFF262626) : const Color(0xFFEFEFEF),
             borderRadius: BorderRadius.circular(widget.borderRadius ?? 8.0),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Following',
-                style: TextStyle(
-                  color: isDark ? Colors.white : Colors.black,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Inter',
-                ),
-              ),
-              const SizedBox(width: 4),
-              Icon(Icons.keyboard_arrow_down, size: 16, color: isDark ? Colors.white : Colors.black),
-            ],
+          child: Text(
+            'Following',
+            style: TextStyle(
+              color: isDark ? Colors.white : Colors.black,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              fontFamily: 'Inter',
+            ),
+            textAlign: TextAlign.center,
           ),
         ),
       );

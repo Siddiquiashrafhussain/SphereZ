@@ -65,19 +65,13 @@ class SocialMediaPost extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            customFollowingWidget: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  "Following",
-                                  style: TextStyle(
-                                    color: Colors.green,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.green),
-                              ],
+                            customFollowingWidget: Text(
+                              "Following",
+                              style: TextStyle(
+                                color: Colors.green,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],

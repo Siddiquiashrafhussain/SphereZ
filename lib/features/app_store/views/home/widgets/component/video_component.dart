@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
 import 'package:sphere/features/app_store/views/videos/video_details_screen.dart';
 import 'package:sphere/features/app_store/views/videos/data.dart';
+import 'package:sphere/common/widgets/video_options_bottom_sheet.dart';
 
 class VideoComponent extends StatelessWidget {
   final Video video;
@@ -16,10 +17,10 @@ class VideoComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      margin: const EdgeInsets.only(bottom: 8),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.zero,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.15),
@@ -202,7 +203,7 @@ class VideoComponent extends StatelessWidget {
                           ),
                           // More Options Icon
                           InkWell(
-                            onTap: () {},
+                            onTap: () => showVideoOptionsBottomSheet(context),
                             child: const Padding(
                               padding: EdgeInsets.only(left: 8.0),
                               child: Icon(

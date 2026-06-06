@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
 import 'package:sphere/features/app_store/views/videos/video_details_screen.dart';
+import 'package:sphere/common/widgets/video_options_bottom_sheet.dart';
 
 class WatchVideoCard extends StatelessWidget {
   final String thumbnailUrl;
@@ -26,14 +27,14 @@ class WatchVideoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.only(bottom: 8),
       child: GestureDetector(
         onTap: () => Get.to(() => const VideoDetailsScreen()),
         child: AspectRatio(
           aspectRatio: 16 / 10,
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.zero,
               color: const Color(0xFFE2E8F0),
               image: DecorationImage(
                 image: NetworkImage(thumbnailUrl),
@@ -186,12 +187,15 @@ class WatchVideoCard extends StatelessWidget {
                       const SizedBox(width: 8),
 
                       // More Icon
-                      const Padding(
-                        padding: EdgeInsets.only(bottom: 6),
-                        child: Icon(
-                          Icons.more_vert,
-                          color: Colors.white,
-                          size: 20,
+                      GestureDetector(
+                        onTap: () => showVideoOptionsBottomSheet(context),
+                        child: const Padding(
+                          padding: EdgeInsets.only(bottom: 6, left: 8, right: 8),
+                          child: Icon(
+                            Icons.more_vert,
+                            color: Colors.white,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ],

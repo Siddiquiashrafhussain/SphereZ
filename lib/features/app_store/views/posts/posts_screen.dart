@@ -7,6 +7,8 @@ import 'package:sphere/util/constants/colors.dart';
 import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
 import 'package:sphere/common/widgets/follow_button.dart';
+import 'package:sphere/features/app_store/controllers/post_controller.dart';
+import 'package:sphere/features/app_store/views/posts/create_post_screen.dart';
 
 class PostsScreen extends StatefulWidget {
   const PostsScreen({super.key});
@@ -16,50 +18,8 @@ class PostsScreen extends StatefulWidget {
 }
 
 class _PostsScreenState extends State<PostsScreen> {
-  final List<Map<String, dynamic>> posts = [
-    {
-      'id': 1,
-      'profilePic': 'https://i.pravatar.cc/150?img=3',
-      'name': 'Tech Insights',
-      'username': '@techinsights12',
-      'content':
-          'India-based YouTube channel has become the world’s most-watched AI slop channel, with over 2.07 billion views.',
-      'views': '95K',
-      'likes': '50K',
-      'shares': '5K',
-      'comments': '85K',
-      'media': 'https://picsum.photos/seed/ai_news/600/337',
-      'time': '50m',
-    },
-    {
-      'id': 2,
-      'profilePic': 'https://i.pravatar.cc/150?img=5',
-      'name': 'Design Daily',
-      'username': '@ui_ux_daily',
-      'content':
-          'Just wrapped up a new concept for a minimal banking app. Clean lines and subtle gradients are the way to go! Thoughts? 🎨💳',
-      'views': '12.4K',
-      'likes': '2.1K',
-      'shares': '142',
-      'comments': '320',
-      'media': 'https://picsum.photos/seed/ui_design/600/600',
-      'time': '2h',
-    },
-    {
-      'id': 3,
-      'profilePic': 'https://i.pravatar.cc/150?img=8',
-      'name': 'Code With Chris',
-      'username': '@cwchris',
-      'content':
-          'Pro tip: When using Flutter, always try to use const constructors wherever possible. It significantly reduces memory usage and improves rendering performance. #FlutterDev #Dart',
-      'views': '45K',
-      'likes': '8.2K',
-      'shares': '1.1K',
-      'comments': '420',
-      'media': '',
-      'time': '5h',
-    },
-  ];
+  final postController = Get.put(PostController());
+
 
   String formatNumber(int n) {
     if (n >= 1000000) return '${(n / 1000000).toStringAsFixed(1)}M';
@@ -98,15 +58,22 @@ class _PostsScreenState extends State<PostsScreen> {
           body: TabBarView(children: [_postList(), _postList(), _postList()]),
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Get.to(() => const CreatePostScreen());
+        },
+        backgroundColor: isDark ? SColors.white : SColors.black,
+        child: Icon(Icons.add, color: isDark ? SColors.black : SColors.white),
+      ),
     );
   }
 
   Widget _postList() {
-    return ListView.builder(
+    return Obx(() => ListView.builder(
       padding: EdgeInsets.zero,
-      itemCount: posts.length,
+      itemCount: postController.posts.length,
       itemBuilder: (_, i) {
-        final post = posts[i];
+        final post = postController.posts[i];
         return PostComponent(
           profilePic: post['profilePic'],
           name: post['name'],
@@ -114,13 +81,15 @@ class _PostsScreenState extends State<PostsScreen> {
           time: post['time'],
           content: post['content'],
           mediaUrl: post['media'] == '' ? null : post['media'],
+          isLocalMedia: post['isLocalMedia'] ?? false,
+          isVideo: post['isVideo'] ?? false,
           views: post['views'],
           likes: post['likes'],
           comments: post['comments'],
           shares: post['shares'],
         );
       },
-    );
+    ));
   }
 
   Widget _header(Map<String, dynamic> post) {

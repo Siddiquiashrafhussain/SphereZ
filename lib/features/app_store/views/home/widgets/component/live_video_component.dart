@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/user_profile/user_profile.dart';
 import 'package:sphere/features/app_store/views/live/live_details_screen.dart';
 import 'package:sphere/features/app_store/views/videos/data.dart';
+import 'package:sphere/common/widgets/video_options_bottom_sheet.dart';
 
 class LiveVideoComponent extends StatelessWidget {
   final Video video;
@@ -16,10 +17,10 @@ class LiveVideoComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      margin: const EdgeInsets.only(bottom: 8),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.zero,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.15),
@@ -29,7 +30,7 @@ class LiveVideoComponent extends StatelessWidget {
         ],
       ),
       child: InkWell(
-        onTap: () => Get.to(() => const LiveDetailsScreen()),
+        onTap: () => Get.to(() => const LiveDetailsScreen(videoId: 'sample_live_1')),
         child: AspectRatio(
           aspectRatio: 4 / 3, // Taller ratio for immersive card
           child: Stack(
@@ -243,7 +244,7 @@ class LiveVideoComponent extends StatelessWidget {
                           ),
                           // More Options Icon
                           InkWell(
-                            onTap: () {},
+                            onTap: () => showLiveVideoOptionsBottomSheet(context),
                             child: const Padding(
                               padding: EdgeInsets.only(left: 8.0),
                               child: Icon(

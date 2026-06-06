@@ -41,7 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         },
       ),
       body: DefaultTabController(
-        length: 4,
+        length: 5,
         child: NestedScrollView(
           headerSliverBuilder: (_, __) => [
             SliverToBoxAdapter(
@@ -108,6 +108,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ],
                       ),
                     ),
+                    Tab(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.live_tv_outlined, size: 18),
+                          SizedBox(width: 8),
+                          Text('Live'),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -119,6 +129,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               _buildPostsList(),
               _buildVideoList(),
               _buildReelsGrid(),
+              _buildLiveVideoList(),
             ],
           ),
         ),
@@ -611,6 +622,132 @@ class _ProfileScreenState extends State<ProfileScreen> {
           comments: post['comments'],
           shares: post['shares'],
           showFollowButton: false,
+        );
+      },
+    );
+  }
+
+  Widget _buildLiveVideoList() {
+    final List<Map<String, String>> videos = [
+      {
+        'title': 'Live: Exploring the Hidden Mountains',
+        'author': 'Alex Rivera',
+        'viewers': '1.2K watching',
+        'image': 'https://picsum.photos/seed/live1/320/192'
+      },
+      {
+        'title': 'Q&A Session - Ask Me Anything!',
+        'author': 'Alex Rivera',
+        'viewers': '856 watching',
+        'image': 'https://picsum.photos/seed/live2/320/192'
+      },
+    ];
+
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      itemCount: videos.length,
+      itemBuilder: (context, index) {
+        final video = videos[index];
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final textColor = isDark ? Colors.white : const Color(0xFF2A3435);
+        final secondaryTextColor = isDark ? Colors.grey[400]! : const Color(0xFF566162);
+        
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 160,
+                height: 96,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE1EAEB),
+                  borderRadius: BorderRadius.circular(12),
+                  image: DecorationImage(
+                    image: NetworkImage(video['image']!),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      bottom: 8,
+                      right: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Text(
+                          'LIVE',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            video['title']!,
+                            style: TextStyle(
+                              color: textColor,
+                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w600,
+                              height: 1.25,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(Icons.more_vert, size: 20, color: secondaryTextColor),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      video['author']!,
+                      style: TextStyle(
+                        color: secondaryTextColor,
+                        fontSize: 14,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w500,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      video['viewers']!,
+                      style: const TextStyle(
+                        color: Colors.red,
+                        fontSize: 12,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         );
       },
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/live/live_details_screen.dart';
+import 'package:sphere/common/widgets/video_options_bottom_sheet.dart';
 
 class LiveFeedCard extends StatelessWidget {
   final String thumbnailUrl;
@@ -25,12 +26,12 @@ class LiveFeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.to(() => const LiveDetailsScreen()),
+      onTap: () => Get.to(() => const LiveDetailsScreen(videoId: 'sample_live_1')),
       child: AspectRatio(
         aspectRatio: 4 / 3,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.zero,
             color: const Color(0xFFE2E8F0),
             image: DecorationImage(
               image: NetworkImage(thumbnailUrl),
@@ -233,12 +234,15 @@ class LiveFeedCard extends StatelessWidget {
                     const SizedBox(width: 8),
 
                     // More Icon
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 8),
-                      child: Icon(
-                        Icons.more_vert,
-                        color: Colors.white,
-                        size: 20,
+                    GestureDetector(
+                      onTap: () => showLiveVideoOptionsBottomSheet(context),
+                      child: const Padding(
+                        padding: EdgeInsets.only(bottom: 8, left: 8, right: 8),
+                        child: Icon(
+                          Icons.more_vert,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                     ),
                   ],

@@ -1,9 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../features/authentication/controllers/model/user_model.dart';
-import '../../util/exceptions/firebase_exceptions.dart';
 import '../../util/exceptions/format_exceptions.dart';
 import '../../util/exceptions/platform_exceptions.dart';
 
@@ -11,16 +9,16 @@ import '../../util/exceptions/platform_exceptions.dart';
 class UserRepository extends GetxController {
   static UserRepository get instance => Get.find();
 
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  final _supabase = Supabase.instance.client;
 
 
-/// Function to save user data to Firestore.
+/// Function to save user data to Supabase.
   Future<void> saveUserRecord( UserModel user) async {
 
     try{
-      return await _db.collection("Usres").doc(user.id).set(user.toJson());
-    } on FirebaseException catch(e) {
-      throw TFirebaseException(e.code).message;
+      await _supabase.from("users").insert(user.toJson());
+    } on PostgrestException catch(e) {
+      throw e.message;
     } on FormatException catch (_) {
       throw const TFormatException();
     }  on PlatformException catch (e) {

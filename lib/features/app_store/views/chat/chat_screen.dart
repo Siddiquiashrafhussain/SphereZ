@@ -1,13 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sphere/features/app_store/controllers/chat_controller.dart';
 
-class ChatMessage {
-  final String text;
-  final bool isMe;
-  final String time;
-
-  ChatMessage({required this.text, required this.isMe, required this.time});
-}
+// Removed duplicate ChatMessage model, using MessageModel via Controller
 
 class ChatScreen extends StatefulWidget {
   final String username;
@@ -27,23 +23,24 @@ class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _textController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   
-  final List<ChatMessage> _messages = [
-    ChatMessage(text: 'Hey! How are you doing?', isMe: false, time: '10:00 AM'),
-    ChatMessage(text: 'I\'m doing great, thanks for asking! You?', isMe: true, time: '10:05 AM'),
-    ChatMessage(text: 'Just working on this amazing app design.', isMe: false, time: '10:06 AM'),
-  ];
+  // Initialize Controller
+  final ChatController chatController = Get.put(ChatController());
+  
+  // Temporary mock chatId based on username for demonstration
+  late final String chatId;
+
+  @override
+  void initState() {
+    super.initState();
+    // In a real app, this would be a proper UUID representing the room between two users
+    chatId = 'chat_with_${widget.username}';
+    chatController.loadChat(chatId);
+  }
 
   void _sendMessage() {
     if (_textController.text.trim().isEmpty) return;
     
-    setState(() {
-      _messages.add(ChatMessage(
-        text: _textController.text.trim(),
-        isMe: true,
-        time: 'Now', // In a real app, use DateTime.now() format
-      ));
-    });
-    
+    chatController.sendMessage(chatId, _textController.text);
     _textController.clear();
     
     // Scroll to bottom
@@ -121,15 +118,29 @@ class _ChatScreenState extends State<ChatScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.all(16),
-              itemCount: _messages.length,
-              itemBuilder: (context, index) {
-                final message = _messages[index];
-                return _buildMessageBubble(message, isDark);
-              },
-            ),
+            child: Obx(() {
+              if (chatController.isLoading.value) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              
+              if (chatController.messages.isEmpty) {
+                return const Center(child: Text("Say hi!"));
+              }
+              
+              // To scroll to bottom on new messages automatically, 
+              // we could use a reverse list view, but for now we keep builder.
+              return ListView.builder(
+                controller: _scrollController,
+                padding: const EdgeInsets.all(16),
+                itemCount: chatController.messages.length,
+                itemBuilder: (context, index) {
+                  final message = chatController.messages[index];
+                  // Determine if the message is from current user
+                  final isMe = message.senderId == chatController.currentUserId;
+                  return _buildMessageBubble(message, isMe, isDark);
+                },
+              );
+            }),
           ),
           _buildMessageInput(isDark),
         ],
@@ -137,25 +148,25 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  Widget _buildMessageBubble(ChatMessage message, bool isDark) {
-    final bubbleColor = message.isMe 
+  Widget _buildMessageBubble(dynamic message, bool isMe, bool isDark) {
+    final bubbleColor = isMe 
         ? (isDark ? Colors.white : Colors.black)
         : (isDark ? const Color(0xFF262626) : const Color(0xFFEFEFEF));
         
-    final textColor = message.isMe 
+    final textColor = isMe 
         ? (isDark ? Colors.black : Colors.white)
         : (isDark ? Colors.white : Colors.black);
 
     return Align(
-      alignment: message.isMe ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: bubbleColor,
           borderRadius: BorderRadius.circular(18).copyWith(
-            bottomLeft: message.isMe ? const Radius.circular(18) : const Radius.circular(4),
-            bottomRight: message.isMe ? const Radius.circular(4) : const Radius.circular(18),
+            bottomLeft: isMe ? const Radius.circular(18) : const Radius.circular(4),
+            bottomRight: isMe ? const Radius.circular(4) : const Radius.circular(18),
           ),
         ),
         constraints: BoxConstraints(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:sphere/util/helpers/helper_functions.dart';
+import 'package:sphere/features/app_store/views/reels/reels_screen.dart';
 
 class ReelsComponent extends StatelessWidget {
   const ReelsComponent({Key? key}) : super(key: key);
@@ -49,14 +51,17 @@ class ReelsComponent extends StatelessWidget {
                     ),
                   ],
                 ),
-                Text(
-                  'WATCH ALL',
-                  style: TextStyle(
-                    color: linkColor,
-                    fontSize: 12,
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.60,
+                GestureDetector(
+                  onTap: () => Get.to(() => ReelsScreen()),
+                  child: Text(
+                    'WATCH ALL',
+                    style: TextStyle(
+                      color: linkColor,
+                      fontSize: 12,
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.60,
+                    ),
                   ),
                 ),
               ],
@@ -71,7 +76,10 @@ class ReelsComponent extends StatelessWidget {
               children: List.generate(reelsData.length, (index) {
                 return Padding(
                   padding: EdgeInsets.only(right: index == reelsData.length - 1 ? 0 : 12),
-                  child: _buildReelCard(reelsData[index]['views']!, reelsData[index]['seed']!),
+                  child: GestureDetector(
+                    onTap: () => Get.to(() => ReelsScreen()),
+                    child: _buildReelCard(reelsData[index]['views']!, reelsData[index]['seed']!),
+                  ),
                 );
               }),
             ),
