@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sphere/features/app_store/views/home/widgets/drawer/drawer.dart';
 import 'package:sphere/features/app_store/views/home/widgets/story_items.dart';
+import 'package:sphere/features/app_store/views/videos/widgets/watch_video_card.dart';
 import '../videos/data.dart';
 import '../videos/video_card.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/header_component.dart';
@@ -101,6 +102,20 @@ class _HomeScreenState extends State<HomeScreen> {
           comments: post['comments'],
         );
       }).toList();
+
+      final userVideoPosts = postController.posts
+          .where((p) => p['isVideo'] == true)
+          .map((post) {
+        return WatchVideoCard(
+          thumbnailUrl: post['media'] != null && post['media'] != '' ? post['media'] : 'https://images.unsplash.com/photo-1611162617474-5b21e879e113',
+          duration: post['duration'] ?? '0:00',
+          profileUrl: post['profilePic'] ?? 'https://i.pravatar.cc/150?img=11',
+          creatorName: post['name'] ?? 'Current User',
+          isVerified: false,
+          title: post['title'] ?? 'Untitled Video',
+          statsText: '${post['views'] ?? '0'} views • ${post['time'] ?? 'Just now'}',
+        );
+      }).toList();
       
       final dynamicPosts = feedController.posts.map((post) {
         return Padding(
@@ -124,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
       List<Widget> combinedFeed = [];
       
       // Put user-created posts at the very top
+      combinedFeed.addAll(userVideoPosts);
       combinedFeed.addAll(userImagePosts);
       
       List<Widget> staticComponents = [

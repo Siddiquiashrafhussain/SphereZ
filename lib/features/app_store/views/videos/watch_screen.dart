@@ -5,12 +5,14 @@ import 'package:sphere/features/app_store/views/videos/widgets/watch_video_card.
 import 'package:sphere/features/app_store/views/search/search_screen.dart';
 import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
 import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
+import 'package:sphere/features/app_store/controllers/post_controller.dart';
 
 class WatchScreen extends StatelessWidget {
   const WatchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final postController = Get.put(PostController());
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF0F172A) : Colors.white;
     final appBarBorderColor = isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9);
@@ -78,9 +80,9 @@ class WatchScreen extends StatelessWidget {
           },
           body: TabBarView(
             children: [
-              _buildFeed(isDark),
-              _buildFeed(isDark), // Same placeholder data for now
-              _buildFeed(isDark),
+              _buildFeed(isDark, postController),
+              _buildFeed(isDark, postController), // Same placeholder data for now
+              _buildFeed(isDark, postController),
             ],
           ),
         ),
@@ -109,11 +111,25 @@ class WatchScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFeed(bool isDark) {
-    return ListView(
-      padding: EdgeInsets.zero,
-      children: const [
-        WatchVideoCard(
+  Widget _buildFeed(bool isDark, PostController postController) {
+    return Obx(() {
+      final userVideos = postController.posts.where((p) => p['isVideo'] == true).map((post) {
+        return WatchVideoCard(
+          thumbnailUrl: post['media'] != null && post['media'] != '' ? post['media'] : 'https://images.unsplash.com/photo-1611162617474-5b21e879e113', // default placeholder
+          duration: post['duration'] ?? '0:00',
+          profileUrl: post['profilePic'] ?? 'https://i.pravatar.cc/150?img=11',
+          creatorName: post['name'] ?? 'Current User',
+          isVerified: false,
+          title: post['title'] ?? 'Untitled Video',
+          statsText: '${post['views'] ?? '0'} views • ${post['time'] ?? 'Just now'}',
+        );
+      }).toList();
+
+      return ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          ...userVideos,
+          const WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
           duration: '15:49',
           profileUrl: 'https://i.pravatar.cc/150?img=11',
@@ -140,8 +156,9 @@ class WatchScreen extends StatelessWidget {
           title: 'Hidden Gems: Travel the Swiss\nAlps on a Budget',
           statsText: '42K views • 5 hours ago',
         ),
-        SizedBox(height: 96), // Bottom padding
+        const SizedBox(height: 96), // Bottom padding
       ],
     );
+    });
   }
 }

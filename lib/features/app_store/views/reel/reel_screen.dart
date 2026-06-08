@@ -6,13 +6,13 @@ import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/common/widgets/follow_button.dart';
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/controllers/feed_controller.dart';
-import 'package:sphere/features/app_store/views/search/search_screen.dart';
-import 'package:sphere/features/app_store/views/notifications/notification_screen.dart';
-import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
 import 'package:sphere/features/app_store/views/create/create_screen.dart';
-
+import 'package:sphere/features/app_store/views/reel/widgets/comment_bottom_sheet.dart';
+import 'package:sphere/features/app_store/views/reel/widgets/share_bottom_sheet.dart';
 class ReelsScreen extends StatefulWidget {
-  const ReelsScreen({super.key});
+  final bool showBackButton;
+
+  const ReelsScreen({super.key, this.showBackButton = false});
 
   @override
   _ReelsScreenState createState() => _ReelsScreenState();
@@ -132,64 +132,49 @@ class _ReelsScreenState extends State<ReelsScreen> {
       child: Scaffold(
         backgroundColor: Colors.black,
         extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          titleSpacing: 16,
-          title: Row(
-            children: [
-              GestureDetector(
-                onTap: () => Get.to(() => const CreateScreen()),
-                child: const Icon(Icons.camera_alt_outlined, color: Colors.white),
-              ),
-              const SizedBox(width: 12),
-              const Text(
-                'Reels',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Inter',
+        body: Stack(
+          children: [
+            PageView.builder(
+              controller: _pageController,
+              scrollDirection: Axis.vertical,
+              itemCount: reels.length + 1, // +1 for loading indicator
+              onPageChanged: (index) {
+                // Load more reels when the user reaches the end
+                if (index == reels.length - 1) {
+                  _loadMoreReels();
+                }
+              },
+              itemBuilder: (context, index) {
+                if (index == reels.length) {
+                  // Show a loading indicator at the end
+                  return const Center(
+                    child: CircularProgressIndicator(color: Colors.white),
+                  );
+                }
+                return InstagramReelItem(reel: reels[index]);
+              },
+            ),
+            if (widget.showBackButton)
+              Positioned(
+                top: MediaQuery.of(context).padding.top + 16,
+                left: 16,
+                child: GestureDetector(
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.4),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.arrow_back,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                  ),
                 ),
               ),
-            ],
-          ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.search, color: Colors.white),
-              onPressed: () => Get.to(() => const SearchScreen()),
-            ),
-            IconButton(
-              icon: const Icon(Icons.notifications_none, color: Colors.white),
-              onPressed: () => Get.to(() => const NotificationScreen()),
-            ),
-            IconButton(
-              icon: const Icon(Icons.chat_bubble_outline, color: Colors.white),
-              onPressed: () => Get.to(() => const ChatListScreen()),
-            ),
-            const SizedBox(width: 8),
           ],
-        ),
-        body: PageView.builder(
-          controller: _pageController,
-          scrollDirection: Axis.vertical,
-          itemCount: reels.length + 1, // +1 for loading indicator
-          onPageChanged: (index) {
-            // Load more reels when the user reaches the end
-            if (index == reels.length - 1) {
-              _loadMoreReels();
-            }
-          },
-          itemBuilder: (context, index) {
-            if (index == reels.length) {
-              // Show a loading indicator at the end
-              return const Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              );
-            }
-            return InstagramReelItem(reel: reels[index]);
-          },
         ),
       ),
     );
@@ -384,21 +369,14 @@ class _BottomSection extends StatelessWidget {
                   color: Colors.white.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text(
-                      'Following',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Inter',
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    const Icon(Icons.keyboard_arrow_down, size: 14, color: Colors.white),
-                  ],
+                child: const Text(
+                  'Following',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'Inter',
+                  ),
                 ),
               ),
             ),
@@ -493,9 +471,30 @@ class _SideActions extends StatelessWidget {
           );
         }),
         const SizedBox(height: 20),
-        _buildAction(CupertinoIcons.chat_bubble, _formatCount(reel.comments)),
+        _buildAction(
+          CupertinoIcons.chat_bubble, 
+          _formatCount(reel.comments),
+          onTap: () {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (context) => CommentBottomSheet(initialCommentCount: reel.comments),
+            );
+          },
+        ),
         const SizedBox(height: 20),
-        _buildAction(CupertinoIcons.paperplane, 'Share'),
+        _buildAction(
+          CupertinoIcons.paperplane, 
+          'Share',
+          onTap: () {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: Colors.transparent,
+              builder: (context) => ShareBottomSheet(videoUrl: reel.videoPath),
+            );
+          },
+        ),
         const SizedBox(height: 20),
         Obx(() {
           final isSaved = FeedController.instance.isSaved(reel.videoPath);

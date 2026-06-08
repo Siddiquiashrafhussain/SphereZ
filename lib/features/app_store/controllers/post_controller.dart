@@ -52,13 +52,15 @@ class PostController extends GetxController {
     ]);
   }
 
-  void addPost(String content, String? mediaPath, {bool isVideo = false}) {
+  void addPost(String content, String? mediaPath, {bool isVideo = false, String title = '', String duration = ''}) {
     final newPost = {
       'id': DateTime.now().millisecondsSinceEpoch,
       'profilePic': 'https://i.pravatar.cc/150?img=11', // Dummy profile pic
       'name': 'Current User', // You can replace this with actual user data
       'username': '@currentuser',
       'content': content,
+      'title': title,
+      'duration': duration,
       'views': '0',
       'likes': '0',
       'shares': '0',

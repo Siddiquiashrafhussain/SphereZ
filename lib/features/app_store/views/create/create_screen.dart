@@ -9,6 +9,7 @@ import 'package:uuid/uuid.dart';
 import 'media_preview_screen.dart';
 import 'package:sphere/features/app_store/controllers/live_stream_controller.dart';
 import 'package:sphere/features/app_store/views/live/live_details_screen.dart';
+import 'package:sphere/features/creator_studio/views/creator_studio_gallery_screen.dart';
 import 'post_flow_container.dart';
 
 class CreateScreen extends StatefulWidget {
@@ -584,6 +585,15 @@ class _CreateScreenState extends State<CreateScreen> with SingleTickerProviderSt
               _selectedTabIndex = 2; // Default back to STORY on cancel
             });
           },
+        ),
+      );
+    }
+
+    if (currentTab == 'VIDEO') {
+      return Scaffold(
+        backgroundColor: Colors.black,
+        body: CreatorStudioGalleryScreen(
+          tabsScroller: _buildTabsScroller(),
         ),
       );
     }
