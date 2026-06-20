@@ -83,7 +83,7 @@ class _PostFlowContainerState extends State<PostFlowContainer> {
                final file = await _selectedMedia.first.file;
                mediaPath = file?.path;
              }
-             Get.put(PostController()).addPost(caption, mediaPath);
+             Get.put(PostController()).addPost(caption, mediaPath, isInstagramStyle: true);
              
              // Reset create state
              setState(() {

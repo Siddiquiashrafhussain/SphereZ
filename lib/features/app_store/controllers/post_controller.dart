@@ -52,7 +52,7 @@ class PostController extends GetxController {
     ]);
   }
 
-  void addPost(String content, String? mediaPath, {bool isVideo = false, String title = '', String duration = ''}) {
+  void addPost(String content, String? mediaPath, {bool isVideo = false, String title = '', String duration = '', bool isInstagramStyle = false}) {
     final newPost = {
       'id': DateTime.now().millisecondsSinceEpoch,
       'profilePic': 'https://i.pravatar.cc/150?img=11', // Dummy profile pic
@@ -68,6 +68,7 @@ class PostController extends GetxController {
       'media': mediaPath ?? '',
       'isLocalMedia': mediaPath != null && mediaPath.isNotEmpty,
       'isVideo': isVideo,
+      'isInstagramStyle': isInstagramStyle,
       'time': 'Just now',
     };
     

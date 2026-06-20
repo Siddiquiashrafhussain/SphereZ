@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,9 @@ class ReelsScreen extends StatefulWidget {
 }
 
 class _ReelsScreenState extends State<ReelsScreen> {
-  final List<ReelData> reels = [
+  final FeedController feedController = Get.put(FeedController());
+
+  final List<ReelData> mockReels = [
     ReelData(
       videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4',
       username: '@nature_lover',
@@ -84,7 +87,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
   // Simulate loading more reels dynamically
   void _loadMoreReels() {
     setState(() {
-      reels.addAll([
+      mockReels.addAll([
         ReelData(
           videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4',
           username: '@nature_lover',
@@ -125,6 +128,24 @@ class _ReelsScreenState extends State<ReelsScreen> {
     });
   }
 
+  List<ReelData> get combinedReels {
+    final userVideoPosts = feedController.posts.where((p) {
+      if (p.mediaUrls.isEmpty) return false;
+      final path = p.mediaUrls.first.toLowerCase();
+      return path.endsWith('.mp4') || path.endsWith('.mov') || path.endsWith('.avi');
+    }).map((p) => ReelData(
+      videoPath: p.mediaUrls.first,
+      username: p.authorName ?? '@current_user',
+      userAvatar: p.authorAvatar ?? 'https://i.pravatar.cc/150?img=11',
+      caption: p.content,
+      likes: p.likesCount,
+      comments: p.commentsCount,
+      isFollowing: false,
+    )).toList();
+    
+    return [...userVideoPosts, ...mockReels];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -134,26 +155,29 @@ class _ReelsScreenState extends State<ReelsScreen> {
         extendBodyBehindAppBar: true,
         body: Stack(
           children: [
-            PageView.builder(
+            Obx(() {
+              final currentReels = combinedReels;
+              return PageView.builder(
               controller: _pageController,
               scrollDirection: Axis.vertical,
-              itemCount: reels.length + 1, // +1 for loading indicator
+              itemCount: currentReels.length + 1, // +1 for loading indicator
               onPageChanged: (index) {
                 // Load more reels when the user reaches the end
-                if (index == reels.length - 1) {
+                if (index == currentReels.length - 1) {
                   _loadMoreReels();
                 }
               },
               itemBuilder: (context, index) {
-                if (index == reels.length) {
+                if (index == currentReels.length) {
                   // Show a loading indicator at the end
                   return const Center(
                     child: CircularProgressIndicator(color: Colors.white),
                   );
                 }
-                return InstagramReelItem(reel: reels[index]);
+                return InstagramReelItem(reel: currentReels[index]);
               },
-            ),
+            );
+            }),
             if (widget.showBackButton)
               Positioned(
                 top: MediaQuery.of(context).padding.top + 16,
@@ -218,9 +242,15 @@ class _InstagramReelItemState extends State<InstagramReelItem> {
   void initState() {
     super.initState();
     bool isNetwork = widget.reel.videoPath.startsWith('http');
-    _videoController = isNetwork
-        ? VideoPlayerController.networkUrl(Uri.parse(widget.reel.videoPath))
-        : VideoPlayerController.asset(widget.reel.videoPath);
+    bool isAbsolute = widget.reel.videoPath.startsWith('/') || widget.reel.videoPath.contains(':\\');
+    
+    if (isNetwork) {
+      _videoController = VideoPlayerController.networkUrl(Uri.parse(widget.reel.videoPath));
+    } else if (isAbsolute) {
+      _videoController = VideoPlayerController.file(File(widget.reel.videoPath));
+    } else {
+      _videoController = VideoPlayerController.asset(widget.reel.videoPath);
+    }
         
     _videoController.initialize().then((_) {
       _videoController.setLooping(true);

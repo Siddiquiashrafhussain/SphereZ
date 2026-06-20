@@ -191,8 +191,9 @@ class _CreateScreenState extends State<CreateScreen> with SingleTickerProviderSt
     final camera = _cameras![_selectedCameraIndex];
     _cameraController = CameraController(
       camera,
-      ResolutionPreset.high,
+      ResolutionPreset.medium,
       enableAudio: true,
+      imageFormatGroup: ImageFormatGroup.yuv420,
     );
 
     try {

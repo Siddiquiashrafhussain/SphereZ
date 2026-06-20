@@ -84,23 +84,41 @@ class _HomeScreenState extends State<HomeScreen> {
         return const Center(child: CircularProgressIndicator());
       }
       
-      // Get user-created image posts from PostController
-      final userImagePosts = postController.posts
-          .where((p) => p['media'] != null && p['media'] != '' && p['isVideo'] != true)
+      // Get user-created text and image posts from PostController
+      final userNonVideoPosts = postController.posts
+          .where((p) => p['isVideo'] != true)
           .map((post) {
-        return ImagePostComponent(
-          id: post['id'].toString(),
-          isVideo: post['isVideo'] ?? false,
-          profilePic: post['profilePic'],
-          name: post['name'],
-          username: post['username'],
-          time: post['time'],
-          content: post['content'],
-          mediaUrl: post['media'],
-          isLocalMedia: post['isLocalMedia'] ?? false,
-          likes: post['likes'],
-          comments: post['comments'],
-        );
+        if (post['isInstagramStyle'] == true) {
+          return ImagePostComponent(
+            id: post['id'].toString(),
+            isVideo: post['isVideo'] ?? false,
+            profilePic: post['profilePic'],
+            name: post['name'],
+            username: post['username'],
+            time: post['time'],
+            content: post['content'],
+            mediaUrl: (post['media'] == null || post['media'] == '') ? null : post['media'],
+            isLocalMedia: post['isLocalMedia'] ?? false,
+            likes: post['likes']?.toString() ?? '0',
+            comments: post['comments']?.toString() ?? '0',
+          ) as Widget;
+        } else {
+          return PostComponent(
+            id: post['id'].toString(),
+            profilePic: post['profilePic'],
+            name: post['name'],
+            username: post['username'],
+            time: post['time'],
+            content: post['content'],
+            mediaUrl: (post['media'] == null || post['media'] == '') ? null : post['media'],
+            isLocalMedia: post['isLocalMedia'] ?? false,
+            isVideo: post['isVideo'] ?? false,
+            views: post['views']?.toString() ?? '0',
+            likes: post['likes']?.toString() ?? '0',
+            comments: post['comments']?.toString() ?? '0',
+            shares: post['shares']?.toString() ?? '0',
+          ) as Widget;
+        }
       }).toList();
 
       final userVideoPosts = postController.posts
@@ -140,7 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
       
       // Put user-created posts at the very top
       combinedFeed.addAll(userVideoPosts);
-      combinedFeed.addAll(userImagePosts);
+      combinedFeed.addAll(userNonVideoPosts);
       
       List<Widget> staticComponents = [
         const Padding(
