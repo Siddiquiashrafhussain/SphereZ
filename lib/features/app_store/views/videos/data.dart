@@ -12,7 +12,7 @@ class User {
 
 const User currentUser = User(
   username: 'Marcus Ng',
-  profileImageUrl: 'https://i.pravatar.cc/150?img=11',
+  profileImageUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
 );
 
 class Video {
@@ -44,7 +44,7 @@ class Video {
 final List<Video> videos = [
   Video(
     id: '1',
-    author: const User(username: 'TechDaily', profileImageUrl: 'https://i.pravatar.cc/150?img=12'),
+    author: const User(username: 'TechDaily', profileImageUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'),
     title: 'The ultimate 2024 minimalist\nworkstation setup guide',
     thumbnailUrl: 'https://picsum.photos/400/220?random=1',
     duration: '12:45',
@@ -53,7 +53,7 @@ final List<Video> videos = [
   ),
   Video(
     id: '2',
-    author: const User(username: 'Code With Me', profileImageUrl: 'https://i.pravatar.cc/150?img=13', isVerified: true),
+    author: const User(username: 'Code With Me', profileImageUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150', isVerified: true),
     title: 'Live Coding: Building a Twitter...',
     thumbnailUrl: 'https://picsum.photos/id/11/400/220',
     duration: '',
@@ -65,7 +65,7 @@ final List<Video> videos = [
   ),
   Video(
     id: '3',
-    author: const User(username: 'M_Travels', profileImageUrl: 'https://i.pravatar.cc/150?img=14'),
+    author: const User(username: 'M_Travels', profileImageUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'),
     title: 'Hidden Gems: Traveling across\nSwitzerland on a budget',
     thumbnailUrl: 'https://picsum.photos/400/220?random=1',
     duration: '08:22',
@@ -74,7 +74,7 @@ final List<Video> videos = [
   ),
   Video(
     id: '4',
-    author: const User(username: 'Alex_Cooks', profileImageUrl: 'https://i.pravatar.cc/150?img=15'),
+    author: const User(username: 'Alex_Cooks', profileImageUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'),
     title: 'Sourdough Mastery: The only\nrecipe you\'ll ever need',
     thumbnailUrl: 'https://picsum.photos/400/220?random=1',
     duration: '15:10',

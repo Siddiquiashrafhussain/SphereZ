@@ -7,6 +7,8 @@ import 'package:sphere/features/app_store/views/notifications/notification_scree
 import 'package:sphere/features/app_store/views/chat/chat_list_screen.dart';
 import 'package:sphere/features/app_store/views/random_chat/random_chat_screen.dart';
 
+import 'package:sphere/features/app_store/views/profile/profile_screen.dart';
+
 class LiveHomeScreen extends StatelessWidget {
   const LiveHomeScreen({super.key});
 
@@ -46,7 +48,13 @@ class LiveHomeScreen extends StatelessWidget {
                       const SizedBox(width: 10),
                       _buildHeaderIcon(CupertinoIcons.bell, appBarIconBg, appBarIconColor, () => Get.to(() => const NotificationScreen())),
                       const SizedBox(width: 10),
-                      _buildHeaderIcon(CupertinoIcons.chat_bubble_text, appBarIconBg, appBarIconColor, () => Get.to(() => const ChatListScreen())),
+                      GestureDetector(
+                        onTap: () => Get.to(() => const ProfileScreen()),
+                        child: const CircleAvatar(
+                          radius: 20,
+                          backgroundImage: NetworkImage('https://api.dicebear.com/7.x/avataaars/png?seed=You'),
+                        ),
+                      ),
                     ],
                   ),
                 ],

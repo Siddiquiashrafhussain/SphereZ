@@ -240,9 +240,26 @@ class PostComponent extends StatelessWidget {
                 ),
                 Obx(() {
                   final isLiked = FeedController.instance.isLiked(id);
+                  
+                  String displayLikes = likes;
+                  if (isLiked) {
+                    final cleanStr = likes.replaceAll(',', '');
+                    final intValue = int.tryParse(cleanStr);
+                    if (intValue != null) {
+                      final newCount = intValue + 1;
+                      if (newCount >= 1000) {
+                        displayLikes = newCount.toString().replaceAllMapped(
+                            RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+                            (Match m) => '${m[1]},');
+                      } else {
+                        displayLikes = newCount.toString();
+                      }
+                    }
+                  }
+
                   return _buildActionItem(
                     isLiked ? Icons.favorite : Icons.favorite_border,
-                    likes,
+                    displayLikes,
                     isLiked ? Colors.red : secondaryTextColor,
                     onTap: () => FeedController.instance.toggleLike(id),
                   );
@@ -410,7 +427,7 @@ class PostComponent extends StatelessWidget {
                             ),
                             clipBehavior: Clip.hardEdge,
                             child: Image.network(
-                              'https://i.pravatar.cc/150?img=${index + 20}',
+                              'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150${index + 20}',
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -505,7 +522,7 @@ class PostComponent extends StatelessWidget {
                       ),
                       clipBehavior: Clip.hardEdge,
                       child: Image.network(
-                        'https://i.pravatar.cc/150?img=12',
+                        'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
                         fit: BoxFit.cover,
                       ),
                     ),

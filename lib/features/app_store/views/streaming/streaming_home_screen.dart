@@ -60,262 +60,309 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ─── Auto-scrolling hero banner ────────
-                FeaturedHeader(
-                  items: _bannerItems.map((item) => FeaturedItem(
-                    tag: item.tag,
-                    title: item.title,
-                    description: item.description,
-                    playLabel: item.playLabel,
-                    imageUrl: item.imageUrl,
-                    onPlay: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const VideoPlayerScreen()));
-                    },
-                    onWatchlist: item.onWatchlist,
-                  )).toList(),
-                ),
+                Builder(
+                  builder: (context) {
+                    final currentType = _selectedNavIndex == 0 ? 'all' : (_selectedNavIndex == 1 ? 'movie' : 'tv_show');
+                    
+                    final filteredBannerItems = currentType == 'all'
+                        ? _bannerItems
+                        : _bannerItems.where((item) => item.type == currentType).toList();
 
-                const SizedBox(height: 40),
+                    final filteredUpNextItems = currentType == 'all'
+                        ? _upNextItems
+                        : _upNextItems.where((item) => item['type'] == currentType).toList();
+
+                    final filteredKidsItems = currentType == 'all'
+                        ? _kidsItems
+                        : _kidsItems.where((item) => item['type'] == currentType).toList();
+
+                    final filteredActionItems = currentType == 'all'
+                        ? _actionItems
+                        : _actionItems.where((item) => item['type'] == currentType).toList();
+
+                    final filteredNextWatchItems = currentType == 'all'
+                        ? _nextWatchItems
+                        : _nextWatchItems.where((item) => item['type'] == currentType).toList();
+
+                    final showTop10 = currentType == 'all' || currentType == 'tv_show';
+                    final showForYou = currentType == 'all' || currentType == 'tv_show';
+                    final showNewReleases = currentType == 'all' || currentType == 'movie';
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // ─── Auto-scrolling hero banner ────────
+                        if (filteredBannerItems.isNotEmpty)
+                          FeaturedHeader(
+                            key: ValueKey(currentType), // Force rebuild on tab change
+                            items: filteredBannerItems.map((item) => FeaturedItem(
+                              tag: item.tag,
+                              title: item.title,
+                              description: item.description,
+                              playLabel: item.playLabel,
+                              imageUrl: item.imageUrl,
+                              type: item.type,
+                              onPlay: () {
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => const VideoPlayerScreen()));
+                              },
+                              onWatchlist: item.onWatchlist,
+                            )).toList(),
+                          ),
+
+                        if (filteredBannerItems.isNotEmpty)
+                          const SizedBox(height: 40),
 
                 // ─── Up Next ───────────────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: SectionHeader( 
-                    title: 'Up Next',
-                    showSeeAll: true,
-                    onSeeAll: () {},
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 226,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    physics: const BouncingScrollPhysics(),
+                if (filteredUpNextItems.isNotEmpty) ...[
+                  Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 28),
-                    itemCount: _upNextItems.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 20),
-                    itemBuilder: (context, index) {
-                      final item = _upNextItems[index];
-                      return UpNextCard(
-                        imageUrl: item['image']!,
-                        title: item['title']!,
-                        subtitle: item['subtitle']!,
-                        progress: double.parse(item['progress']!),
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen()));
-                        },
-                      );
-                    },
+                    child: SectionHeader( 
+                      title: 'Up Next',
+                      showSeeAll: true,
+                      onSeeAll: () {},
+                    ),
                   ),
-                ),
-
-                const SizedBox(height: 48),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 226,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      itemCount: filteredUpNextItems.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 20),
+                      itemBuilder: (context, index) {
+                        final item = filteredUpNextItems[index];
+                        return UpNextCard(
+                          imageUrl: item['image']!,
+                          title: item['title']!,
+                          subtitle: item['subtitle']!,
+                          progress: double.parse(item['progress']!),
+                          onTap: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen()));
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 48),
+                ],
 
                 // ─── Top 10 Today ──────────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: SectionHeader(title: 'Top 10 Today'),
-                ),
-                const SizedBox(height: 20),
-                Top10List(
-                  items: [
-                    Top10Item(
-                      imageUrl: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
-                    ),
-                    Top10Item(
-                      imageUrl: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
-                    ),
-                    Top10Item(
-                      imageUrl: 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
-                    ),
-                    Top10Item(
-                      imageUrl: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400',
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 48),
-
-                // ─── All Kids & Family ─────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: SectionHeader(
-                    title: 'All Kids & Family',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    showSeeAll: true,
-                    onSeeAll: () {},
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 290,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    physics: const BouncingScrollPhysics(),
+                if (showTop10) ...[
+                  Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 28),
-                    itemCount: _kidsItems.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 16),
-                    itemBuilder: (context, index) {
-                      final item = _kidsItems[index];
-                      return PosterCard(
-                        imageUrl: item['image']!,
-                        title: item['title']!,
-                        width: 155,
-                        imageHeight: 232,
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen()));
-                        },
-                      );
-                    },
+                    child: SectionHeader(title: 'Top 10 Today'),
                   ),
-                ),
-
-                const SizedBox(height: 48),
-
-                // ─── Big-Time Action ───────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: Text(
-                    'Big-Time Action',
-                    style: TextStyle(
-                      color: sectionTitleColor,
-                      fontSize: 28,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w800,
-                      height: 1.2,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 400,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
-                    itemCount: _actionItems.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 20),
-                    itemBuilder: (context, index) {
-                      final item = _actionItems[index];
-                      return ActionPosterCard(
-                        imageUrl: item['image']!,
-                        title: item['title']!,
-                        genre: item['genre']!,
-                        onTap: () {},
-                      );
-                    },
-                  ),
-                ),
-
-                const SizedBox(height: 48),
-
-                // ─── Your Next Watch ───────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: SectionHeader(
-                    title: 'Your Next Watch',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 310,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
-                    itemCount: _nextWatchItems.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 14),
-                    itemBuilder: (context, index) {
-                      final item = _nextWatchItems[index];
-                      return PosterCard(
-                        imageUrl: item['image']!,
-                        title: item['title']!,
-                        subtitle: item['subtitle'],
-                        width: 155,
-                        imageHeight: 240,
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen()));
-                        },
-                      );
-                    },
-                  ),
-                ),
-
-                const SizedBox(height: 48),
-
-                // ─── For You ───────────────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: SectionHeader(
-                    title: 'For You',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: Column(
-                    children: const [
-                      ForYouCard(
-                        imageUrl:
-                            'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800',
-                        title: 'Steel & Fire',
-                        badge: 'TRENDING NOW',
-                        qualityBadge: '4K ULTRA HD',
+                  const SizedBox(height: 20),
+                  Top10List(
+                    items: [
+                      Top10Item(
+                        imageUrl: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400',
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
                       ),
-                      ForYouCard(
-                        imageUrl:
-                            'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800',
-                        title: 'The Night Realm',
-                        badge: 'NEW EPISODE',
-                        qualityBadge: 'DOLBY ATMOS',
+                      Top10Item(
+                        imageUrl: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400',
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
+                      ),
+                      Top10Item(
+                        imageUrl: 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400',
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
+                      ),
+                      Top10Item(
+                        imageUrl: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400',
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen())),
                       ),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 48),
+                ],
 
-                const SizedBox(height: 56),
-
-                // ─── New Releases ──────────────────────
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: Text(
-                    'New Releases',
-                    style: TextStyle(
-                      color: sectionTitleColor,
-                      fontSize: 28,
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w800,
-                      height: 1.2,
-                      letterSpacing: -0.5,
+                // ─── All Kids & Family ─────────────────
+                if (filteredKidsItems.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: SectionHeader(
+                      title: 'All Kids & Family',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      showSeeAll: true,
+                      onSeeAll: () {},
                     ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  child: NewReleaseBanner(
-                    imageUrl:
-                        'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800',
-                    title: 'The Art of Color',
-                    tag: 'ORIGINAL FILM',
-                    onPlay: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => const VideoPlayerScreen()));
-                    },
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 290,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      itemCount: filteredKidsItems.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 16),
+                      itemBuilder: (context, index) {
+                        final item = filteredKidsItems[index];
+                        return PosterCard(
+                          imageUrl: item['image']!,
+                          title: item['title']!,
+                          width: 155,
+                          imageHeight: 232,
+                          onTap: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen()));
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 48),
+                ],
+
+                // ─── Big-Time Action ───────────────────
+                if (filteredActionItems.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: Text(
+                      'Big-Time Action',
+                      style: TextStyle(
+                        color: sectionTitleColor,
+                        fontSize: 28,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w800,
+                        height: 1.2,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 400,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      itemCount: filteredActionItems.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 20),
+                      itemBuilder: (context, index) {
+                        final item = filteredActionItems[index];
+                        return ActionPosterCard(
+                          imageUrl: item['image']!,
+                          title: item['title']!,
+                          genre: item['genre']!,
+                          onTap: () {},
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 48),
+                ],
+
+                // ─── Your Next Watch ───────────────────
+                if (filteredNextWatchItems.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: SectionHeader(
+                      title: 'Your Next Watch',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 310,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      itemCount: filteredNextWatchItems.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 14),
+                      itemBuilder: (context, index) {
+                        final item = filteredNextWatchItems[index];
+                        return PosterCard(
+                          imageUrl: item['image']!,
+                          title: item['title']!,
+                          subtitle: item['subtitle'],
+                          width: 155,
+                          imageHeight: 240,
+                          onTap: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => const MovieDetailsScreen()));
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 48),
+                ],
+
+                // ─── For You ───────────────────────────
+                if (showForYou) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: SectionHeader(
+                      title: 'For You',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: Column(
+                      children: const [
+                        ForYouCard(
+                          imageUrl:
+                              'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800',
+                          title: 'Steel & Fire',
+                          badge: 'TRENDING NOW',
+                          qualityBadge: '4K ULTRA HD',
+                        ),
+                        ForYouCard(
+                          imageUrl:
+                              'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800',
+                          title: 'The Night Realm',
+                          badge: 'NEW EPISODE',
+                          qualityBadge: 'DOLBY ATMOS',
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 56),
+                ],
+
+                // ─── New Releases ──────────────────────
+                if (showNewReleases) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: Text(
+                      'New Releases',
+                      style: TextStyle(
+                        color: sectionTitleColor,
+                        fontSize: 28,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w800,
+                        height: 1.2,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    child: NewReleaseBanner(
+                      imageUrl:
+                          'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800',
+                      title: 'The Art of Color',
+                      tag: 'ORIGINAL FILM',
+                      onPlay: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const VideoPlayerScreen()));
+                      },
+                    ),
+                  ),
+                ],
 
                 const SizedBox(height: 100),
+              ],
+            );
+          },
+        ),
               ],
             ),
           ),
@@ -462,6 +509,26 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
 
   static final List<FeaturedItem> _bannerItems = [
     const FeaturedItem(
+      tag: 'NEW MOVIE',
+      title: 'Extraction 2',
+      description:
+          'Back from the brink of death, highly skilled commando Tyler Rake takes on another dangerous mission.',
+      playLabel: 'Play Movie',
+      imageUrl:
+          'https://images.unsplash.com/photo-1534809027769-b00d750a6bac?w=900',
+      type: 'movie',
+    ),
+    const FeaturedItem(
+      tag: 'ORIGINAL FILM',
+      title: 'The Art of Color',
+      description:
+          'A visual journey through the history of color and its impact on human emotion.',
+      playLabel: 'Play Movie',
+      imageUrl:
+          'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900',
+      type: 'movie',
+    ),
+    const FeaturedItem(
       tag: 'S3 NOW STREAMING',
       title: 'Slow Horses',
       description:
@@ -469,6 +536,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       playLabel: 'Play S3, E1',
       imageUrl:
           'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900',
+      type: 'tv_show',
     ),
     const FeaturedItem(
       tag: 'NEW SEASON',
@@ -478,6 +546,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       playLabel: 'Play S4, E1',
       imageUrl:
           'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900',
+      type: 'tv_show',
     ),
     const FeaturedItem(
       tag: 'PREMIERE',
@@ -487,6 +556,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       playLabel: 'Play S2, E1',
       imageUrl:
           'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900',
+      type: 'tv_show',
     ),
     const FeaturedItem(
       tag: 'TRENDING',
@@ -496,6 +566,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       playLabel: 'Play S1, E1',
       imageUrl:
           'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900',
+      type: 'tv_show',
     ),
   ];
 
@@ -506,6 +577,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       'title': 'Foundation',
       'subtitle': 'S2, E8 · 12m remaining',
       'progress': '0.75',
+      'type': 'tv_show',
     },
     {
       'image':
@@ -513,6 +585,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       'title': 'The Morning Show',
       'subtitle': 'S3, E4 · 45m remaining',
       'progress': '0.33',
+      'type': 'tv_show',
     },
     {
       'image':
@@ -520,6 +593,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       'title': 'Severance',
       'subtitle': 'S1, E9 · 15m remaining',
       'progress': '0.66',
+      'type': 'tv_show',
     },
     {
       'image':
@@ -527,6 +601,7 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       'title': 'Hijack',
       'subtitle': 'S1, E7 · 52m remaining',
       'progress': '0.25',
+      'type': 'tv_show',
     },
   ];
 
@@ -535,26 +610,31 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
       'image':
           'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300',
       'title': 'Wonder Islands',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=300',
       'title': 'The Blue Journey',
+      'type': 'tv_show',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=300',
       'title': 'Magic Kitchen',
+      'type': 'tv_show',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300',
       'title': 'Forest Friends',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=300',
       'title': 'Starry Night',
+      'type': 'movie',
     },
   ];
 
@@ -564,30 +644,35 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
           'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400',
       'title': 'Velocity',
       'genre': 'Action · Thriller',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400',
       'title': 'Deep Space',
       'genre': 'Sci-Fi · Action',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400',
       'title': 'Neon Syndicate',
       'genre': 'Crime · Action',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=400',
       'title': 'Extraction Point',
       'genre': 'War · Action',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?w=400',
       'title': 'Desert Run',
       'genre': 'Action · Racing',
+      'type': 'movie',
     },
   ];
 
@@ -597,24 +682,28 @@ class _StreamingHomeScreenState extends State<StreamingHomeScreen> {
           'https://images.unsplash.com/photo-1534809027769-b00d750a6bac?w=300',
       'title': 'Ascension',
       'subtitle': 'Action · 2024',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1532978379173-523e16f371f2?w=300',
       'title': 'Pale Moon',
       'subtitle': 'Mystery · 2023',
+      'type': 'movie',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300',
       'title': 'The Gilded Age',
       'subtitle': 'Drama · Series',
+      'type': 'tv_show',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=300',
       'title': 'Into The Wild',
       'subtitle': 'Documentary · 2024',
+      'type': 'movie',
     },
   ];
 }

@@ -94,7 +94,7 @@ class TrendingScreen extends StatelessWidget {
                   const WatchVideoCard(
                     thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
                     duration: '15:49',
-                    profileUrl: 'https://i.pravatar.cc/150?img=11',
+                    profileUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
                     creatorName: 'Tech Insights',
                     isVerified: true,
                     title: 'How to build a Modern Website\nWith Next.js & Tailwind',

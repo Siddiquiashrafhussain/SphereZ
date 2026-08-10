@@ -211,7 +211,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                             ),
                             clipBehavior: Clip.hardEdge,
                             child: Image.network(
-                              'https://i.pravatar.cc/150?img=11',
+                              'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
                               fit: BoxFit.cover,
                             ),
                           ),

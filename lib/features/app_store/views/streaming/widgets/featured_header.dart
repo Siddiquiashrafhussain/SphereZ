@@ -353,6 +353,7 @@ class FeaturedItem {
   final String description;
   final String playLabel;
   final String imageUrl;
+  final String type; // 'movie' or 'tv_show'
   final VoidCallback? onPlay;
   final VoidCallback? onWatchlist;
 
@@ -362,6 +363,7 @@ class FeaturedItem {
     required this.description,
     required this.playLabel,
     required this.imageUrl,
+    this.type = 'movie',
     this.onPlay,
     this.onWatchlist,
   });

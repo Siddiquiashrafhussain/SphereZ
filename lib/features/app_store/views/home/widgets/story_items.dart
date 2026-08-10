@@ -9,7 +9,7 @@ class StoryScreen extends StatelessWidget {
   static const List<StoryUser> _mockUsers = [
     StoryUser(
       username: 'You',
-      avatarUrl: 'https://i.pravatar.cc/150?img=12',
+      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       stories: [
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=1', duration: const Duration(seconds: 5), timeAgo: '1h'),
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=2', duration: const Duration(seconds: 3), timeAgo: '2h'),
@@ -17,14 +17,14 @@ class StoryScreen extends StatelessWidget {
     ),
     StoryUser(
       username: 'Alex_Cooks',
-      avatarUrl: 'https://i.pravatar.cc/150?img=14',
+      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       stories: [
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=3', duration: const Duration(seconds: 4), timeAgo: '3h'),
       ],
     ),
     StoryUser(
       username: 'TechDaily',
-      avatarUrl: 'https://i.pravatar.cc/150?img=15',
+      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       stories: [
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=4', duration: const Duration(seconds: 5), timeAgo: '4h'),
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=5', duration: const Duration(seconds: 5), timeAgo: '4h'),
@@ -32,21 +32,21 @@ class StoryScreen extends StatelessWidget {
     ),
     StoryUser(
       username: 'YogaFlow',
-      avatarUrl: 'https://i.pravatar.cc/150?img=16',
+      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       stories: [
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=6', duration: const Duration(seconds: 6), timeAgo: '5h'),
       ],
     ),
     StoryUser(
       username: 'Sarah_J',
-      avatarUrl: 'https://i.pravatar.cc/150?img=17',
+      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       stories: [
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=7', duration: const Duration(seconds: 5), timeAgo: '6h'),
       ],
     ),
     StoryUser(
       username: 'M_Travels',
-      avatarUrl: 'https://i.pravatar.cc/150?img=18',
+      avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       stories: [
         StoryItem(mediaUrl: 'https://picsum.photos/400/800?random=8', duration: const Duration(seconds: 4), timeAgo: '8h'),
       ],

@@ -36,62 +36,47 @@ class HeaderComponent extends StatelessWidget implements PreferredSizeWidget {
               onTap: () {
                 Scaffold.of(context).openDrawer();
               },
-              child: SizedBox(
-                width: 130, // expanded slightly for better font fitting
-                height: 37,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: 0,
-                      top: 0,
-                      child: Image.asset(
-                        isDark ? TImages.darkAppLogo : TImages.lightAppLogo,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    isDark ? TImages.darkAppLogo : TImages.lightAppLogo,
+                    width: 42,
+                    height: 37,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
                         width: 42,
                         height: 37,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            width: 42,
-                            height: 37,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: textColor,
-                            ),
-                            child: Center(
-                              child: Text(
-                                'S',
-                                style: TextStyle(
-                                  color: bgColor,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 24,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    Positioned(
-                      left: 46, // slight offset to give breathing room from logo
-                      top: 0,
-                      child: SizedBox(
-                        height: 37,
-                        child: Align(
-                          alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: textColor,
+                        ),
+                        child: Center(
                           child: Text(
-                            'Shere',
-                            style: GoogleFonts.luxuriousScript(
-                              color: textColor,
-                              fontSize: 32,
-                              fontWeight: FontWeight.w400,
-                              height: 1.0,
+                            'S',
+                            style: TextStyle(
+                              color: bgColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 24,
                             ),
                           ),
                         ),
-                      ),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Spherez',
+                    style: GoogleFonts.luxuriousScript(
+                      color: textColor,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w400,
+                      height: 1.0,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             Row(

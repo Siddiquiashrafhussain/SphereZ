@@ -205,7 +205,7 @@ class _VideoDetailsScreenState extends State<VideoDetailsScreen> {
                         const SizedBox(width: 8),
                         // Share Pill
                         _buildActionPill(CupertinoIcons.arrow_turn_up_right, 'Share', pillBgColor, textColor, onTap: () async {
-                          const shareContent = 'Check out this awesome video on Sphere!';
+                          const shareContent = 'Check out this awesome video on Spherez!';
                           try {
                             await Share.share(shareContent);
                           } catch (e) {

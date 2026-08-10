@@ -11,12 +11,12 @@ class ShareBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     // Dummy friends list
     final List<Map<String, String>> friends = [
-      {'name': 'Alex', 'avatar': 'https://i.pravatar.cc/150?img=1'},
-      {'name': 'Sarah', 'avatar': 'https://i.pravatar.cc/150?img=2'},
-      {'name': 'Mike', 'avatar': 'https://i.pravatar.cc/150?img=3'},
-      {'name': 'Emma', 'avatar': 'https://i.pravatar.cc/150?img=4'},
-      {'name': 'John', 'avatar': 'https://i.pravatar.cc/150?img=5'},
-      {'name': 'Lisa', 'avatar': 'https://i.pravatar.cc/150?img=6'},
+      {'name': 'Alex', 'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'},
+      {'name': 'Sarah', 'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'},
+      {'name': 'Mike', 'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'},
+      {'name': 'Emma', 'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'},
+      {'name': 'John', 'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'},
+      {'name': 'Lisa', 'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'},
     ];
 
     return Container(
@@ -134,7 +134,7 @@ class ShareBottomSheet extends StatelessWidget {
                   label: 'Share to...',
                   onTap: () async {
                     Navigator.pop(context);
-                    await Share.share('Check out this awesome reel on Sphere! $videoUrl');
+                    await Share.share('Check out this awesome reel on Spherez! $videoUrl');
                   },
                 ),
                 _buildActionItem(
@@ -143,7 +143,7 @@ class ShareBottomSheet extends StatelessWidget {
                   label: 'SMS',
                   onTap: () async {
                     Navigator.pop(context);
-                    await Share.share('Check out this awesome reel on Sphere! $videoUrl');
+                    await Share.share('Check out this awesome reel on Spherez! $videoUrl');
                   },
                 ),
                 _buildActionItem(

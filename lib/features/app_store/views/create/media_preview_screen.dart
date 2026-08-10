@@ -51,14 +51,14 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen> {
   final List<String> _mockLocations = [
     'San Francisco, CA',
     'New York, NY',
-    'Sphere Headquarters',
+    'Spherez Headquarters',
     'Silicon Valley',
     'Paris, France',
     'Tokyo, Japan'
   ];
 
   final List<String> _suggestedHashtags = [
-    '#Sphere', '#Reel', '#Creative', '#Life', '#Tech', '#Trending'
+    '#Spherez', '#Reel', '#Creative', '#Life', '#Tech', '#Trending'
   ];
 
   final List<String> _filterNames = ['NORMAL', 'CLARENDON', 'GINGHAM', 'MOON', 'LARK', 'CYBER', 'GLOW'];
@@ -163,7 +163,7 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen> {
     // Step 2: Render/Filter
     await Future.delayed(const Duration(milliseconds: 700));
     setState(() {
-      _publishingStep = 'Sharing to Sphere World...';
+      _publishingStep = 'Sharing to Spherez World...';
       _publishingProgress = 0.8;
     });
 
@@ -171,7 +171,7 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen> {
     final _supabase = Supabase.instance.client;
     final currentUser = _supabase.auth.currentUser;
     final String currentUserId = currentUser?.id ?? const Uuid().v4();
-    final String currentUserName = currentUser?.userMetadata?['username'] ?? 'Sphere Creator';
+    final String currentUserName = currentUser?.userMetadata?['username'] ?? 'Spherez Creator';
     final String currentUserAvatar = currentUser?.userMetadata?['avatar_url'] ?? 'https://api.dicebear.com/7.x/avataaars/png?seed=Marcus';
 
     // Build the caption content

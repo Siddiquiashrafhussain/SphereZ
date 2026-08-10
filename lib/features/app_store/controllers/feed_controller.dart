@@ -43,7 +43,7 @@ class FeedController extends GetxController {
     if (likedPosts.contains(id)) {
       likedPosts.remove(id);
     } else {
-      likedPosts.add(id);
+      likedPosts.add(id); 
       dislikedPosts.remove(id); // Mutually exclusive
     }
   }

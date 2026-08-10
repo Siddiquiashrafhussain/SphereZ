@@ -133,7 +133,7 @@ class SettingsAndActivityScreen extends StatelessWidget {
                                     color: const Color(0xFF0F6DF0).withOpacity(0.10),
                                     shape: BoxShape.circle,
                                     image: const DecorationImage(
-                                      image: NetworkImage('https://i.pravatar.cc/150?img=12'),
+                                      image: NetworkImage('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'),
                                       fit: BoxFit.cover,
                                     ),
                                   ),
@@ -178,9 +178,9 @@ class SettingsAndActivityScreen extends StatelessWidget {
                         ),
                       ),
 
-                      // How You Use Sphere Section
+                      // How You Use Spherez Section
                       _buildSection(
-                        title: 'How you use Sphere',
+                        title: 'How you use Spherez',
                         items: [
                           _SettingsItemData(icon: Icons.bookmark_border, title: 'Saved'),
                           _SettingsItemData(icon: Icons.file_download_outlined, title: 'Downloads'),
@@ -199,7 +199,7 @@ class SettingsAndActivityScreen extends StatelessWidget {
                       _buildSection(
                         title: 'For professionals',
                         items: [
-                          _SettingsItemData(icon: Icons.work_outline, title: 'Sphere Studio'),
+                          _SettingsItemData(icon: Icons.work_outline, title: 'Spherez Studio'),
                           _SettingsItemData(icon: Icons.insert_chart_outlined, title: 'Insights'),
                         ],
                         textColor: textColor,

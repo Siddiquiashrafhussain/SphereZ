@@ -17,7 +17,7 @@ class TTexts {
   static const String onBoardingTitle4 = "Videos";
   static const String onBoardingTitle3 = "Reels";
 
-  static const String onBoardingSubTitle1 = "Welcome to the World of Sphere – Where Connections Come to Life!";
+  static const String onBoardingSubTitle1 = "Welcome to the World of Spherez – Where Connections Come to Life!";
   static const String onBoardingSubTitle2 = "For Seamless Transactions, Chose Your Payment Path - Your Convenience, Our Priority!";
   static const String onBoardingSubTitle3 = "From Our DoorStep To Yours - Swift, Secure, And Contactless Delivery";
 
@@ -61,7 +61,7 @@ class TTexts {
   static const String confirmEmailSubTitle = "Congratulations! your Account Awaits: Verify your Email to Start to watching video and connecting People.";
   static const String emailNotReceivedMessage = "Didn't get the email? Check your junk/spam or resend it.";
   static const String yourAccountCreatedTitle = "Your account successfully created!";
-  static const String yourAccountCreatedSubTitle= "Welcome to your Sphere world";
+  static const String yourAccountCreatedSubTitle= "Welcome to your Spherez world";
 
 
 // -- Home

@@ -117,7 +117,7 @@ class WatchScreen extends StatelessWidget {
         return WatchVideoCard(
           thumbnailUrl: post['media'] != null && post['media'] != '' ? post['media'] : 'https://images.unsplash.com/photo-1611162617474-5b21e879e113', // default placeholder
           duration: post['duration'] ?? '0:00',
-          profileUrl: post['profilePic'] ?? 'https://i.pravatar.cc/150?img=11',
+          profileUrl: post['profilePic'] ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           creatorName: post['name'] ?? 'Current User',
           isVerified: false,
           title: post['title'] ?? 'Untitled Video',
@@ -132,7 +132,7 @@ class WatchScreen extends StatelessWidget {
           const WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085',
           duration: '15:49',
-          profileUrl: 'https://i.pravatar.cc/150?img=11',
+          profileUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           creatorName: 'Tech Insights',
           isVerified: true,
           title: 'How to build a Modern Website\nWith Next.js & Tailwind',
@@ -141,7 +141,7 @@ class WatchScreen extends StatelessWidget {
         WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
           duration: '10:20',
-          profileUrl: 'https://i.pravatar.cc/150?img=12',
+          profileUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           creatorName: 'Future Tech',
           isVerified: false,
           title: 'Top 10 Gadgets of 2024: The\nUltimate Guide',
@@ -150,7 +150,7 @@ class WatchScreen extends StatelessWidget {
         WatchVideoCard(
           thumbnailUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b',
           duration: '05:15',
-          profileUrl: 'https://i.pravatar.cc/150?img=13',
+          profileUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           creatorName: 'Wanderlust Vlogs',
           isVerified: true,
           title: 'Hidden Gems: Travel the Swiss\nAlps on a Budget',

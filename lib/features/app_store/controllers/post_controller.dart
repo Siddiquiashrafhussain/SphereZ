@@ -12,7 +12,7 @@ class PostController extends GetxController {
     posts.assignAll([
       {
         'id': 1,
-        'profilePic': 'https://i.pravatar.cc/150?img=3',
+        'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'name': 'Tech Insights',
         'username': '@techinsights12',
         'content': 'India-based YouTube channel has become the world’s most-watched AI slop channel, with over 2.07 billion views.',
@@ -25,7 +25,7 @@ class PostController extends GetxController {
       },
       {
         'id': 2,
-        'profilePic': 'https://i.pravatar.cc/150?img=5',
+        'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'name': 'Design Daily',
         'username': '@ui_ux_daily',
         'content': 'Just wrapped up a new concept for a minimal banking app. Clean lines and subtle gradients are the way to go! Thoughts? 🎨💳',
@@ -38,7 +38,7 @@ class PostController extends GetxController {
       },
       {
         'id': 3,
-        'profilePic': 'https://i.pravatar.cc/150?img=8',
+        'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'name': 'Code With Chris',
         'username': '@cwchris',
         'content': 'Pro tip: When using Flutter, always try to use const constructors wherever possible. It significantly reduces memory usage and improves rendering performance. #FlutterDev #Dart',
@@ -55,7 +55,7 @@ class PostController extends GetxController {
   void addPost(String content, String? mediaPath, {bool isVideo = false, String title = '', String duration = '', bool isInstagramStyle = false}) {
     final newPost = {
       'id': DateTime.now().millisecondsSinceEpoch,
-      'profilePic': 'https://i.pravatar.cc/150?img=11', // Dummy profile pic
+      'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150', // Dummy profile pic
       'name': 'Current User', // You can replace this with actual user data
       'username': '@currentuser',
       'content': content,

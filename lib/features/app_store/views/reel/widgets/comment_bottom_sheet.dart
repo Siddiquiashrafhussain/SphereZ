@@ -20,7 +20,7 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
     _comments.addAll([
       {
         'username': 'user123',
-        'avatar': 'https://i.pravatar.cc/150?img=11',
+        'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'text': 'This reel is amazing! 🔥',
         'likes': 12,
         'isLiked': false,
@@ -28,7 +28,7 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
       },
       {
         'username': 'nature_fan',
-        'avatar': 'https://i.pravatar.cc/150?img=5',
+        'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'text': 'Wow, great capture! 😍',
         'likes': 5,
         'isLiked': true,
@@ -36,7 +36,7 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
       },
       {
         'username': 'john_doe',
-        'avatar': 'https://i.pravatar.cc/150?img=3',
+        'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'text': 'Where is this?',
         'likes': 0,
         'isLiked': false,
@@ -57,7 +57,7 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
       setState(() {
         _comments.insert(0, {
           'username': 'current_user',
-          'avatar': 'https://i.pravatar.cc/150?img=8',
+          'avatar': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           'text': text,
           'likes': 0,
           'isLiked': false,
@@ -204,7 +204,7 @@ class _CommentBottomSheetState extends State<CommentBottomSheet> {
                     children: [
                       const CircleAvatar(
                         radius: 18,
-                        backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=8'),
+                        backgroundImage: NetworkImage('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

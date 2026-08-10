@@ -127,7 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return WatchVideoCard(
           thumbnailUrl: post['media'] != null && post['media'] != '' ? post['media'] : 'https://images.unsplash.com/photo-1611162617474-5b21e879e113',
           duration: post['duration'] ?? '0:00',
-          profileUrl: post['profilePic'] ?? 'https://i.pravatar.cc/150?img=11',
+          profileUrl: post['profilePic'] ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           creatorName: post['name'] ?? 'Current User',
           isVerified: false,
           title: post['title'] ?? 'Untitled Video',
@@ -164,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const Padding(
           padding: EdgeInsets.only(bottom: 8.0),
           child: ImagePostComponent(
-            profilePic: 'https://i.pravatar.cc/150?img=47',
+            profilePic: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
             name: 'Photography Daily',
             username: '@photo_daily',
             time: '2h',
@@ -182,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const Padding(
           padding: EdgeInsets.only(bottom: 8.0),
           child: ImagePostComponent(
-            profilePic: 'https://i.pravatar.cc/150?img=33',
+            profilePic: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
             name: 'Travel Vibes',
             username: '@traveler',
             time: '5h',
@@ -205,7 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const Padding(
           padding: EdgeInsets.only(bottom: 8.0),
           child: ImagePostComponent(
-            profilePic: 'https://i.pravatar.cc/150?img=12',
+            profilePic: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
             name: 'Foodie Heaven',
             username: '@food_heaven',
             time: '8h',

@@ -6,6 +6,7 @@ import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
 
 import 'package:get/get.dart';
+import 'package:sphere/features/app_store/views/profile/connections_screen.dart';
 import 'package:sphere/features/app_store/views/profile/widgets/profile munu/setting_and_activity/setting_and_activity.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -174,7 +175,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
                   child: Image.network(
-                    'https://i.pravatar.cc/150?img=12',
+                    'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -237,9 +238,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   _buildStatItem('142', 'POSTS', textColor, secondaryTextColor),
                   const SizedBox(width: 32),
-                  _buildStatItem('52.8K', 'FOLLOWERS', textColor, secondaryTextColor),
+                  _buildStatItem('52.8K', 'FOLLOWERS', textColor, secondaryTextColor, onTap: () {
+                    Get.to(() => const ConnectionsScreen(initialIndex: 0));
+                  }),
                   const SizedBox(width: 32),
-                  _buildStatItem('842', 'FOLLOWING', textColor, secondaryTextColor),
+                  _buildStatItem('842', 'FOLLOWING', textColor, secondaryTextColor, onTap: () {
+                    Get.to(() => const ConnectionsScreen(initialIndex: 1));
+                  }),
                 ],
               ),
               const SizedBox(height: 24),
@@ -250,10 +255,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildStatItem(String value, String label, Color valueColor, Color labelColor) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
+  Widget _buildStatItem(String value, String label, Color valueColor, Color labelColor, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
         Text(
           value,
           style: TextStyle(
@@ -275,6 +283,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ],
+      ),
     );
   }
 
@@ -563,7 +572,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final List<Map<String, dynamic>> posts = [
       {
         'id': 1,
-        'profilePic': 'https://i.pravatar.cc/150?img=12',
+        'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'name': 'Alex Rivera',
         'username': '@alex_explorer',
         'content':
@@ -577,7 +586,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       },
       {
         'id': 2,
-        'profilePic': 'https://i.pravatar.cc/150?img=12',
+        'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'name': 'Alex Rivera',
         'username': '@alex_explorer',
         'content':
@@ -591,7 +600,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       },
       {
         'id': 3,
-        'profilePic': 'https://i.pravatar.cc/150?img=12',
+        'profilePic': 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
         'name': 'Alex Rivera',
         'username': '@alex_explorer',
         'content':

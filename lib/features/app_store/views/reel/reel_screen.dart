@@ -26,7 +26,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
     ReelData(
       videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4',
       username: '@nature_lover',
-      userAvatar: 'https://i.pravatar.cc/150?img=12',
+      userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       caption: 'Capturing the magic of the golden hour in\nthe mountains. This is one of my favorite…',
       likes: 1200000,
       comments: 45000,
@@ -35,7 +35,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
     ReelData(
       videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-mother-with-her-little-daughter-eating-a-marshmallow-in-nature-39764-large.mp4',
       username: '@family_time',
-      userAvatar: 'https://i.pravatar.cc/150?img=22',
+      userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       caption: 'Sweet moments in nature! 🏕️🍡',
       likes: 3456,
       comments: 512,
@@ -44,7 +44,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
     ReelData(
       videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-taking-photos-from-different-angles-of-a-model-34421-large.mp4',
       username: '@photo_pro',
-      userAvatar: 'https://i.pravatar.cc/150?img=32',
+      userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       caption: 'Behind the scenes of today\'s photoshoot 📸',
       likes: 98765,
       comments: 1234,
@@ -53,7 +53,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
     ReelData(
       videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-1232-large.mp4',
       username: '@city_vibes',
-      userAvatar: 'https://i.pravatar.cc/150?img=42',
+      userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       caption: 'Neon lights and city nights 🌃✨',
       likes: 45678,
       comments: 890,
@@ -62,7 +62,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
     ReelData(
       videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-winter-fashion-cold-season-1615-large.mp4',
       username: '@fashion_daily',
-      userAvatar: 'https://i.pravatar.cc/150?img=52',
+      userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       caption: 'Winter fashion essentials ❄️🧣',
       likes: 234567,
       comments: 5678,
@@ -91,7 +91,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
         ReelData(
           videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4',
           username: '@nature_lover',
-          userAvatar: 'https://i.pravatar.cc/150?img=12',
+          userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           caption: 'Capturing the magic of the golden hour in\nthe mountains. This is one of my favorite…',
           likes: 1200000,
           comments: 45000,
@@ -100,7 +100,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
         ReelData(
           videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-mother-with-her-little-daughter-eating-a-marshmallow-in-nature-39764-large.mp4',
           username: '@family_time',
-          userAvatar: 'https://i.pravatar.cc/150?img=22',
+          userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           caption: 'Sweet moments in nature! 🏕️🍡',
           likes: 3456,
           comments: 512,
@@ -109,7 +109,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
         ReelData(
           videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-taking-photos-from-different-angles-of-a-model-34421-large.mp4',
           username: '@photo_pro',
-          userAvatar: 'https://i.pravatar.cc/150?img=32',
+          userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           caption: 'Behind the scenes of today\'s photoshoot 📸',
           likes: 98765,
           comments: 1234,
@@ -118,7 +118,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
         ReelData(
           videoPath: 'https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-1232-large.mp4',
           username: '@city_vibes',
-          userAvatar: 'https://i.pravatar.cc/150?img=42',
+          userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
           caption: 'Neon lights and city nights 🌃✨',
           likes: 45678,
           comments: 890,
@@ -136,7 +136,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
     }).map((p) => ReelData(
       videoPath: p.mediaUrls.first,
       username: p.authorName ?? '@current_user',
-      userAvatar: p.authorAvatar ?? 'https://i.pravatar.cc/150?img=11',
+      userAvatar: p.authorAvatar ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
       caption: p.content,
       likes: p.likesCount,
       comments: p.commentsCount,

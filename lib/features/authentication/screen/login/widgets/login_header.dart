@@ -24,7 +24,7 @@ class TLoginHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Text('Sphere',
+            Text('Spherez',
               style: GoogleFonts.luxuriousScript(
                 fontSize: 64,
                 color: dark ? Colors.white : Colors.black,
