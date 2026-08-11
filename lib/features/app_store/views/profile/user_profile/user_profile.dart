@@ -5,6 +5,7 @@ import 'package:sphere/util/helpers/helper_functions.dart';
 import 'package:sphere/features/app_store/views/home/widgets/component/post_component.dart';
 import 'package:sphere/common/widgets/follow_button.dart';
 import 'package:sphere/features/app_store/views/profile/connections_screen.dart';
+import 'package:sphere/features/app_store/views/reel/reel_screen.dart';
 
 class UserProfileScreen extends StatefulWidget {
   const UserProfileScreen({super.key});
@@ -543,16 +544,18 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       itemCount: reels.length,
       itemBuilder: (context, index) {
         final reel = reels[index];
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            Container(
-              color: const Color(0xFFE2E8F0),
-              child: Image.network(
-                reel['image']!,
-                fit: BoxFit.cover,
+        return GestureDetector(
+          onTap: () => Get.to(() => ReelsScreen(showBackButton: true, initialIndex: index)),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Container(
+                color: const Color(0xFFE2E8F0),
+                child: Image.network(
+                  reel['image']!,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
             Positioned(
               left: 0,
               right: 0,
@@ -596,6 +599,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               ),
             ),
           ],
+        ),
         );
       },
     );

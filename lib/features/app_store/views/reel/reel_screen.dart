@@ -12,8 +12,9 @@ import 'package:sphere/features/app_store/views/reel/widgets/comment_bottom_shee
 import 'package:sphere/features/app_store/views/reel/widgets/share_bottom_sheet.dart';
 class ReelsScreen extends StatefulWidget {
   final bool showBackButton;
+  final int initialIndex;
 
-  const ReelsScreen({super.key, this.showBackButton = false});
+  const ReelsScreen({super.key, this.showBackButton = false, this.initialIndex = 0});
 
   @override
   _ReelsScreenState createState() => _ReelsScreenState();
@@ -75,7 +76,7 @@ class _ReelsScreenState extends State<ReelsScreen> {
   @override
   void initState() {
     super.initState();
-    _pageController = PageController();
+    _pageController = PageController(initialPage: widget.initialIndex);
   }
 
   @override

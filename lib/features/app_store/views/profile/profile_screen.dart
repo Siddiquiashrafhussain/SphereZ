@@ -8,6 +8,7 @@ import 'package:sphere/features/app_store/views/home/widgets/component/post_comp
 import 'package:get/get.dart';
 import 'package:sphere/features/app_store/views/profile/connections_screen.dart';
 import 'package:sphere/features/app_store/views/profile/widgets/profile munu/setting_and_activity/setting_and_activity.dart';
+import 'package:sphere/features/app_store/views/reel/reel_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -510,16 +511,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
       itemCount: reels.length,
       itemBuilder: (context, index) {
         final reel = reels[index];
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            Container(
-              color: const Color(0xFFE2E8F0),
-              child: Image.network(
-                reel['image']!,
-                fit: BoxFit.cover,
+        return GestureDetector(
+          onTap: () => Get.to(() => ReelsScreen(showBackButton: true, initialIndex: index)),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Container(
+                color: const Color(0xFFE2E8F0),
+                child: Image.network(
+                  reel['image']!,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
             Positioned(
               left: 0,
               right: 0,
@@ -563,6 +566,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ],
+        ),
         );
       },
     );

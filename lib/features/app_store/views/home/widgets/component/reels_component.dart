@@ -77,7 +77,7 @@ class ReelsComponent extends StatelessWidget {
                 return Padding(
                   padding: EdgeInsets.only(right: index == reelsData.length - 1 ? 0 : 12),
                   child: GestureDetector(
-                    onTap: () => Get.to(() => const ReelsScreen(showBackButton: true)),
+                    onTap: () => Get.to(() => ReelsScreen(showBackButton: true, initialIndex: index)),
                     child: _buildReelCard(reelsData[index]['views']!, reelsData[index]['seed']!),
                   ),
                 );
